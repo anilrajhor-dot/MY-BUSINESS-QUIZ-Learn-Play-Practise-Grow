@@ -239,16 +239,16 @@ const SECTIONS = {
   S: L('Smart Decisions', 'स्मार्ट निर्णय')
 };
 
-/* Special challenges.  A challenge with fewer than 3 matching questions is shown as "coming soon". */
+/* Special challenges.  A challenge with fewer than 3 matching questions stays disabled. */
 const CHALLENGES = [
   { id: 'acc', icon: '🧾', name: L('Accounting Master', 'अकाउंटिंग मास्टर'), desc: L('Practical accounting & finance questions', 'व्यावहारिक लेखांकन और वित्त प्रश्न'), tag: 'acc' },
   { id: 'det', icon: '🕵️', name: L('Financial Detective', 'फाइनेंशियल डिटेक्टिव'), desc: L('Spot the mistake in the accounts', 'लेखे की गलती पहचानें'), type: 'mistake' },
   { id: 'dec', icon: '🧭', name: L('Business Decision Maker', 'बिज़नेस डिसीज़न मेकर'), desc: L('What would you do? Choose the best decision', 'आप क्या करेंगे? सबसे अच्छा निर्णय चुनें'), tag: 'dec' },
   { id: 'loan', icon: '🏦', name: L('Bank Loan Challenge', 'बैंक ऋण चुनौती'), desc: L('Interest, repayment and DSCR', 'ब्याज, अदायगी और DSCR'), tag: 'loan' },
-  { id: 'act', icon: '🛠️', name: L('Business Activity Expert', 'बिज़नेस एक्टिविटी एक्सपर्ट'), desc: L('Business activities and examples', 'व्यावसायिक गतिविधियाँ और उदाहरण'), tag: 'act' },
-  { id: 'con', icon: '📜', name: L('Know Your Business Constitution', 'अपने व्यवसाय का संविधान जानें'), desc: L('Legal forms and formalities', 'कानूनी स्वरूप और औपचारिकताएँ'), tag: 'con' },
+  { id: 'act', icon: '🛠️', name: L('Business Activity Expert', 'बिज़नेस एक्टिविटी एक्सपर्ट'), desc: L('Business activities and examples', 'व्यावसायिक गतिविधियाँ और उदाहरण'), subjects: ['S02','S10'] },
+  { id: 'con', icon: '📜', name: L('Know Your Business Constitution', 'अपने व्यवसाय का संविधान जानें'), desc: L('Legal forms and formalities', 'कानूनी स्वरूप और औपचारिकताएँ'), subjects: ['S09'] },
   { id: 'dig', icon: '🔐', name: L('Digital Safety Challenge', 'डिजिटल सुरक्षा चुनौती'), desc: L('Digital payments and cyber safety', 'डिजिटल भुगतान और साइबर सुरक्षा'), tag: 'dig' },
-  { id: 'ent', icon: '🌟', name: L('Become an Entrepreneur', 'उद्यमी बनें'), desc: L('Mindset and first steps', 'सोच और पहले कदम'), tag: 'ent' }
+  { id: 'ent', icon: '🌟', name: L('Become an Entrepreneur', 'उद्यमी बनें'), desc: L('Mindset and first steps', 'सोच और पहले कदम'), subjects: ['S01'] }
 ];
 
 /* Gamification levels (points: +10 per correct answer, +5 bonus when 3 or more in a row) */
@@ -314,7 +314,7 @@ UI.en = {
   welcome: 'Welcome! 🙏',
   about: 'Practise business and accounting ideas through short quizzes. Listen to questions, answer by tapping or speaking, and learn from every mistake.',
   startQuiz: '▶ Start Quiz', selectLanguage: 'Select Language', language: 'Language',
-  subjects: 'Subject-wise Learning', moreSubjects: 'More book subjects (questions to be added)', comingSoon: 'Coming soon',
+  subjects: 'Subject-wise Learning', moreSubjects: 'Book chapters and learning topics – ready for practice', comingSoon: 'Coming soon',
   myProgress: 'My Progress', dailyChallenge: 'Daily Challenge', instructions: 'How to Use', trainerMode: 'Trainer Mode',
   specialChallenges: 'Special Challenges', settings: 'Settings', formulas: 'Learn Important Business Formulas', formulasShort: '📐 Formulas',
   home: 'Home', back: '← Back', next: 'Next Question ➜', finish: 'Finish Quiz ✔', endQuiz: 'End quiz', endConfirm: 'End this quiz now? Unanswered questions will not get marks.',
@@ -366,7 +366,7 @@ UI.hi = {
   welcome: 'स्वागत है! 🙏',
   about: 'छोटी क्विज़ के ज़रिए व्यवसाय और लेखांकन की अवधारणाओं का अभ्यास करें। प्रश्न सुनें, छूकर या बोलकर उत्तर दें और हर गलती से सीखें।',
   startQuiz: '▶ क्विज़ शुरू करें', selectLanguage: 'भाषा चुनें', language: 'भाषा',
-  subjects: 'विषयवार सीखें', moreSubjects: 'पुस्तक के अन्य विषय (प्रश्न जोड़े जाने हैं)', comingSoon: 'जल्द आ रहा है',
+  subjects: 'विषयवार सीखें', moreSubjects: 'पुस्तक के अध्याय और सीखने के विषय – अभ्यास के लिए तैयार', comingSoon: 'जल्द आ रहा है',
   myProgress: 'मेरी प्रगति', dailyChallenge: 'दैनिक चुनौती', instructions: 'उपयोग कैसे करें', trainerMode: 'प्रशिक्षक मोड',
   specialChallenges: 'विशेष चुनौतियाँ', settings: 'सेटिंग्स', formulas: 'महत्वपूर्ण व्यावसायिक सूत्र सीखें', formulasShort: '📐 सूत्र',
   home: 'होम', back: '← वापस', next: 'अगला प्रश्न ➜', finish: 'क्विज़ पूरी करें ✔', endQuiz: 'क्विज़ समाप्त करें', endConfirm: 'क्या अभी क्विज़ समाप्त करें? बिना उत्तर वाले प्रश्नों पर अंक नहीं मिलेंगे।',
@@ -1385,7 +1385,7 @@ CQ(7, [
   [2, 'mcq', 37, 'the school is the biggest order, but it needs the most working capital', 'In Geeta’s customer table, which customer needs the most working capital?', 'गीता की ग्राहक-तालिका में किस ग्राहक को सबसे अधिक कार्यशील पूँजी चाहिए?',
     ['Households', 'Village shops', 'School canteen', 'None'], ['परिवार', 'गाँव की दुकानें', 'स्कूल कैंटीन', 'कोई नहीं'], 2,
     'The school takes 100 packs a week but pays after 30 days.', 'स्कूल सप्ताह में 100 पैक लेता है पर 30 दिन बाद भुगतान करता है।'],
-  [2, 'calc', 37, '100 packs a week', 'The school canteen takes 100 packs a week and pays after 30 days. Village shops take 20 packs a week. How many times more does the school take?', 'स्कूल कैंटीन सप्ताह में 100 पैक लेती है और गाँव की दुकानें 20। स्कूल कितने गुना अधिक लेता है?',
+  [2, 'calc', 37, '100 packs a week', 'The school canteen takes 100 packs a week and pays after 30 days. Village shops take 20 packs a week. How many times more does the school take?', 'स्कूल कैंटीन सप्ताह में 100 पैक लेती है और 30 दिन बाद भुगतान करती है। गाँव की दुकानें सप्ताह में 20 पैक लेती हैं। स्कूल कितने गुना अधिक लेता है?',
     ['2 times', '5 times', '10 times', '20 times'], null, 1,
     'Divide the school’s order by the shops’ order.', 'स्कूल के ऑर्डर को दुकानों के ऑर्डर से भाग दें।', '100 ÷ 20 = 5'],
   [1, 'mcq', 37, 'to design the offer, price and service around actual buyers', 'Why identify a specific customer group?', 'किसी विशेष ग्राहक समूह की पहचान क्यों करें?',
@@ -4201,7 +4201,7 @@ CS(15,2,309,'both hosts and guests','What did the Stayzilla founder say about ho
 CS(16,2,309,'dense market','What lesson does the book draw from Stayzilla?','पुस्तक स्टेज़िला से क्या सबक लेती है?',['Build a dense market in one area before spreading out','Open in as many towns as possible at once','Ignore customers','Spend only on travel'],['फैलने से पहले एक क्षेत्र में घना बाज़ार बनाएँ','एक साथ अधिक से अधिक शहरों में खुलें','ग्राहकों को अनदेखा करें','केवल यात्रा पर खर्च करें'],0,'Many locations multiply marketing, travel, quality and support costs.','कई स्थान विपणन, यात्रा, गुणवत्ता और सहायता लागत बढ़ाते हैं।');
 CS(17,2,309,'stopped operations in May 2025','According to the book, what did Mint report about Otipy?','पुस्तक के अनुसार मिंट ने ओटिपी के बारे में क्या रिपोर्ट किया?',['It stopped operations in May 2025 after cash-flow problems and a funding round that did not come through','It was acquired at a profit','It opened new cities in 2025','It repaid all loans and expanded'],['नकदी की समस्याओं और न हो पाए फंडिंग दौर के बाद उसने मई 2025 में संचालन बंद किया','उसे लाभ पर खरीद लिया गया','उसने 2025 में नए शहर खोले','उसने सारे ऋण चुकाकर विस्तार किया'],0,'The book adds that no single decision is shown to have caused the closure.','पुस्तक जोड़ती है कि किसी एक निर्णय को कारण नहीं दिखाया गया।');
 CS(18,3,309,'revenue is not liquidity','What is the lesson of the Otipy case?','ओटिपी केस का सबक क्या है?',['Revenue is not liquidity; make a cash plan that does not depend on uncertain future money','Revenue growth guarantees cash','Funding rounds are always certain','Ignore supplier payment dates'],['राजस्व तरलता नहीं है; ऐसी नकदी योजना बनाएँ जो अनिश्चित भावी धन पर निर्भर न हो','राजस्व वृद्धि नकदी की गारंटी है','फंडिंग दौर हमेशा पक्के होते हैं','आपूर्तिकर्ता भुगतान तिथियाँ अनदेखा करें'],0,'Watch revenue, margin, collection, supplier dates and fixed costs separately.','राजस्व, मार्जिन, वसूली, आपूर्तिकर्ता तिथियाँ और स्थिर लागत अलग-अलग देखें।');
-CS(19,2,310,'several causes','What does the book say about why businesses close, in its Part VII summary?','Part VII के सारांश में पुस्तक व्यवसाय बंद होने के बारे में क्या कहती है?',['A closure usually has several causes, so learn from the pattern, not one name','It is always one cause','It is always bad luck','It is always the owner’s fault'],['बंदी के सामान्यतः कई कारण होते हैं, इसलिए पैटर्न से सीखें, किसी एक नाम से नहीं','हमेशा एक ही कारण','हमेशा दुर्भाग्य','हमेशा मालिक की गलती'],0,'Use cases to practise questions, not to blame.','केस से प्रश्न का अभ्यास करें, दोष देने का नहीं।');
+CS(19,2,310,'several causes','What does the book say about why businesses close, in its Part VII summary?','भाग VII के सारांश में पुस्तक व्यवसाय बंद होने के बारे में क्या कहती है?',['A closure usually has several causes, so learn from the pattern, not one name','It is always one cause','It is always bad luck','It is always the owner’s fault'],['बंदी के सामान्यतः कई कारण होते हैं, इसलिए पैटर्न से सीखें, किसी एक नाम से नहीं','हमेशा एक ही कारण','हमेशा दुर्भाग्य','हमेशा मालिक की गलती'],0,'Use cases to practise questions, not to blame.','केस से प्रश्न का अभ्यास करें, दोष देने का नहीं।');
 CS(20,2,310,'Rules and quality checks','In the book’s table of what the cases teach, which case is linked to “Rules and quality checks”?','पुस्तक की तालिका में “नियम और गुणवत्ता जाँच” किस केस से जुड़ा है?',['Lijjat Papad','Stayzilla','Otipy','Subhiksha'],['लिज्जत पापड़','स्टेज़िला','ओटिपी','सुभिक्षा'],0,'Lijjat is linked to Chapters 25, 36 and 39.','लिज्जत अध्याय 25, 36 और 39 से जुड़ा है।');
 /* ===== FINAL ASSESSMENT: a fixed paper of 50 questions (FA-001..FA-050) =====
    Kept in its own list FINAL_Q. These questions are NOT part of BANK, are never drawn into other quizzes,
@@ -4596,7 +4596,7 @@ function labelObj(cfg) {
 }
 function subjName(id) { const s = SUBJECTS.find(x => x.id === id); return s ? X(s.name) : id; }
 function activeSubjects() { return SUBJECTS.filter(s => subjectHasQuestions(s.id)); }
-function chalCount(c) { return countFor({ tag: c.tag, type: c.type }); }
+function chalCount(c) { return countFor({ tag: c.tag, type: c.type, subjects: c.subjects }); }
 function bar(p, cls) { return `<div class="bar ${cls || ''}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`; }
 function levelChips() {
   return `<div class="choice" role="group" aria-label="${T('difficulty')}">` + [0, 1, 2, 3].map(v => `<button data-act="level" data-v="${v}" aria-pressed="${store.level === v}">${v ? T('lv' + v) : T('allLevels')}</button>`).join('') + '</div>';
@@ -5163,7 +5163,7 @@ const ACT = {
   confirmYes() { const cb = confirmCb; closeModal(); if (cb) cb(); },
   mode(b) { startMode(b.dataset.id); },
   subj(b) { S.setupMode = 'subject'; S.setup.subjects = [b.dataset.id]; go('setup'); },
-  chal(b) { const c = CHALLENGES.find(x => x.id === b.dataset.id); const f = { level: store.level }; if (c.tag) f.tag = c.tag; if (c.type) f.type = c.type; startQuiz({ mode: 'chal-' + c.id, labelObjs: [c.name], filter: f, count: 10 }); },
+  chal(b) { const c = CHALLENGES.find(x => x.id === b.dataset.id); const f = { level: store.level }; if (c.tag) f.tag = c.tag; if (c.type) f.type = c.type; if (c.subjects) f.subjects = c.subjects; startQuiz({ mode: 'chal-' + c.id, labelObjs: [c.name], filter: f, count: 10 }); },
   level(b) { store.level = +b.dataset.v; saveStore(); keepScroll(render); },
   lang(b) { store.lang = b.dataset.l; saveStore(); stopSpeak(); keepScroll(render); },
   setupAll() { S.setup.subjects = activeSubjects().map(s => s.id); keepScroll(render); },
@@ -5513,11 +5513,11 @@ DIAG.forEach((d, i) => { const t = [1, 3, 0, 2][i % 4], sh = (t - d.a + 4) % 4, 
 
 /* ---------- UI ---------- */
 Object.assign(UI.en, { diagTitle: 'BUSINESS DIAGNOSIS – Identify the Problem Before It Becomes a Crisis', diagShort: 'Business Diagnosis', diagD: '15 warning-sign situations to diagnose',
-  diagIntro: 'Each situation shows a warning sign in a small business. Choose the most likely cause and best first step, then read the full diagnosis. These are original learning situations with assumed figures; they are not taken from the book and not audited cases.',
+  diagIntro: 'Each situation shows a warning sign in a small business. Choose the most likely cause and best first step, then read the full diagnosis. These are original learning situations based on assumptions, for learning purposes only; they are not taken from the book and are not audited cases.',
   diagProg: 'diagnosed correctly', diagSign: 'Warning sign', diagCause: 'Possible cause', diagRecord: 'Record to examine', diagAction: 'Best corrective action', diagConseq: 'If ignored', diagAsk: 'Which is the most likely cause and the best first step?',
   diagRight: 'Correct – well diagnosed.', diagWrong: 'Not quite. Read the diagnosis below.', diagNext: 'Next situation ➜', diagTry: 'Try again', diagBack: '← All situations', diagDone: '✅ Diagnosed', diagPick: 'Choose one option' });
 Object.assign(UI.hi, { diagTitle: 'व्यवसाय निदान – संकट बनने से पहले समस्या पहचानें', diagShort: 'व्यवसाय निदान', diagD: 'निदान के लिए 15 चेतावनी-संकेत वाली स्थितियाँ',
-  diagIntro: 'हर स्थिति छोटे व्यवसाय में एक चेतावनी-संकेत दिखाती है। सबसे संभावित कारण और सबसे अच्छा पहला कदम चुनें, फिर पूरा निदान पढ़ें। ये मान्य आँकड़ों वाली मौलिक सीख की स्थितियाँ हैं; ये पुस्तक से नहीं ली गईं और न ही लेखा-परीक्षित प्रकरण हैं।',
+  diagIntro: 'हर स्थिति छोटे व्यवसाय में एक चेतावनी-संकेत दिखाती है। सबसे संभावित कारण और सबसे अच्छा पहला कदम चुनें, फिर पूरा निदान पढ़ें। ये केवल सीखने के उद्देश्य से मान्यताओं पर आधारित मौलिक परिस्थितियाँ हैं; ये पुस्तक से नहीं ली गई हैं और न ही लेखा-परीक्षित प्रकरण हैं।',
   diagProg: 'सही निदान', diagSign: 'चेतावनी का संकेत', diagCause: 'संभावित कारण', diagRecord: 'जाँचने योग्य रिकॉर्ड', diagAction: 'सर्वोत्तम सुधारात्मक कदम', diagConseq: 'अनदेखा करने पर', diagAsk: 'सबसे संभावित कारण और सबसे अच्छा पहला कदम कौन-सा है?',
   diagRight: 'सही – अच्छा निदान।', diagWrong: 'बिल्कुल सही नहीं। नीचे निदान पढ़ें।', diagNext: 'अगली स्थिति ➜', diagTry: 'फिर कोशिश करें', diagBack: '← सभी स्थितियाँ', diagDone: '✅ निदान हुआ', diagPick: 'एक विकल्प चुनें' });
 S.diag = { sel: null, pick: -1 };
