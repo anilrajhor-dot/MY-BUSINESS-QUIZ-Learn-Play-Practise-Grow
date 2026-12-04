@@ -874,6 +874,174 @@ function resolveQ(id) {
   return BANK.find(q => q.id === id) || null;
 }
 
+/* ===================== PART 3B – BOOK CHAPTERS, NEW SUBJECT, NEW STRINGS (v2) ===================== */
+/* The 41 numbered chapters of "My Business, My Future" (titles as supplied). A chapter becomes playable
+   automatically as soon as questions with chNo: <number> are added to BANK. */
+const PARTS = {
+  1: L('Part I – Becoming an Entrepreneur', 'भाग I – उद्यमी बनना'),
+  2: L('Part II – Turning an Idea into a Business Plan', 'भाग II – विचार से व्यवसाय योजना तक'),
+  3: L('Part III – Finance, Banking and Government Support', 'भाग III – वित्त, बैंकिंग और सरकारी सहायता'),
+  4: L('Part IV – Establishing and Running the Business', 'भाग IV – व्यवसाय की स्थापना और संचालन'),
+  5: L('Part V – Selling, Accounts and Growth', 'भाग V – बिक्री, लेखा और विकास'),
+  6: L('Part VI – Practical Handbook for SHG Women', 'भाग VI – SHG महिलाओं के लिए व्यावहारिक पुस्तिका'),
+  7: L('Part VII – Learning from Real Enterprises', 'भाग VII – वास्तविक उद्यमों से सीख')
+};
+const CHAPTERS = [
+  [1, 1, 'Why Start Your Own Business?', 'व्यवसाय क्यों शुरू करें?'],
+  [2, 1, 'Understanding Entrepreneurship: From Earning a Living to Building an Enterprise', 'उद्यमिता को समझें: रोज़ी कमाने से उद्यम बनाने तक'],
+  [3, 1, 'Know Yourself Before Starting a Business', 'व्यवसाय शुरू करने से पहले स्वयं को जानें'],
+  [4, 1, 'Finding the Right Business Idea', 'सही व्यवसाय विचार खोजना'],
+  [5, 1, 'Choosing the Right Business: Matching Your Ability with Market Opportunity', 'सही व्यवसाय चुनना: अपनी क्षमता को बाज़ार के अवसर से मिलाना'],
+  [6, 1, 'Is Your Business Idea Viable? Test Before You Invest', 'क्या आपका व्यवसाय विचार व्यावहारिक है? निवेश से पहले परखें'],
+  [7, 2, 'Know Your Customers', 'अपने ग्राहकों को जानें'],
+  [8, 2, 'Study Your Market', 'अपने बाज़ार का अध्ययन करें'],
+  [9, 2, 'How Much Money Do You Need? Calculating Your Business Investment', 'आपको कितने धन की ज़रूरत है? व्यवसाय निवेश की गणना'],
+  [10, 2, 'Understanding Cost, Selling Price and Profit', 'लागत, विक्रय मूल्य और लाभ को समझना'],
+  [11, 2, 'Preparing Your Business Plan', 'अपनी व्यवसाय योजना तैयार करना'],
+  [12, 2, 'Preparing a Project Report', 'परियोजना रिपोर्ट तैयार करना'],
+  [13, 3, 'Financial Literacy: Making Informed Money Decisions', 'वित्तीय साक्षरता: समझदारी से धन के फ़ैसले'],
+  [14, 3, 'How to Arrange Finance for Your Business', 'अपने व्यवसाय के लिए वित्त का प्रबंध कैसे करें'],
+  [15, 3, 'Understanding Banks and Bank Loans', 'बैंक और बैंक ऋण को समझना'],
+  [16, 3, 'Government Schemes and Financial Support for Women Entrepreneurs', 'महिला उद्यमियों के लिए सरकारी योजनाएँ और वित्तीय सहायता'],
+  [17, 3, 'Government Schemes at a Glance', 'एक नज़र में सरकारी योजनाएँ'],
+  [18, 3, 'Special Financial and Enterprise Support for Women SHG Members', 'महिला SHG सदस्यों के लिए विशेष वित्तीय और उद्यम सहायता'],
+  [19, 3, 'How to Approach a Bank and Obtain Business Finance', 'बैंक से संपर्क कैसे करें और व्यवसाय के लिए वित्त कैसे पाएँ'],
+  [20, 3, 'How Banks Evaluate a Business Loan', 'बैंक व्यवसाय ऋण का मूल्यांकन कैसे करते हैं'],
+  [21, 4, 'Give Your Business a Name and Identity: Ownership and Basic Formalities', 'अपने व्यवसाय को नाम और पहचान दें: स्वामित्व और बुनियादी औपचारिकताएँ'],
+  [22, 4, 'Licences and Registrations: Understanding Legal Requirements', 'लाइसेंस और पंजीकरण: कानूनी आवश्यकताओं को समझें'],
+  [23, 4, 'Selecting Business Premises and Arranging Equipment', 'व्यावसायिक परिसर का चयन और उपकरणों की व्यवस्था'],
+  [24, 4, 'Purchasing Raw Materials and Managing Stock', 'कच्चे माल की खरीद और स्टॉक का प्रबंधन'],
+  [25, 4, 'Production, Quality and Packaging', 'उत्पादन, गुणवत्ता और पैकेजिंग'],
+  [26, 4, 'Daily Business Management', 'दैनिक व्यवसाय प्रबंधन'],
+  [27, 5, 'How to Sell Your Products and Services', 'अपने उत्पाद और सेवाएँ कैसे बेचें'],
+  [28, 5, 'Digital Marketing, UPI, WhatsApp Business and Online Selling', 'डिजिटल मार्केटिंग, UPI, व्हाट्सऐप बिज़नेस और ऑनलाइन बिक्री'],
+  [29, 5, 'Cybercrime and Digital Fraud: Protecting Your Business, Money and Customers', 'साइबर अपराध और डिजिटल धोखाधड़ी: अपने व्यवसाय, धन और ग्राहकों की सुरक्षा'],
+  [30, 5, 'Maintaining Your Business Accounts: From Daily Transactions to Proper Records', 'व्यवसाय के खाते रखना: रोज़ के लेन-देन से उचित रिकॉर्ड तक'],
+  [31, 5, 'Understanding Financial Statements', 'वित्तीय विवरणों को समझना'],
+  [32, 5, 'Manage Cash, Working Capital and Bank Loan Repayment', 'नकदी, कार्यशील पूँजी और बैंक ऋण की अदायगी का प्रबंधन'],
+  [33, 5, 'When Repayment Gets Difficult: SMA, NPA and Staying in Control', 'जब अदायगी कठिन हो जाए: SMA, NPA और नियंत्रण में रहना'],
+  [34, 5, 'Grow, Diversify and Build a Sustainable Enterprise', 'बढ़ें, विविधता लाएँ और टिकाऊ उद्यम बनाएँ'],
+  [35, 6, 'From SHG Member to Businesswoman', 'SHG सदस्य से व्यवसायी महिला तक'],
+  [36, 6, 'Starting an Individual or Group Enterprise', 'व्यक्तिगत या समूह उद्यम शुरू करना'],
+  [37, 6, 'Using SHG Finance Responsibly', 'SHG वित्त का ज़िम्मेदारी से उपयोग'],
+  [38, 6, 'Enterprise Finance through Vitta Sakhis', 'वित्त सखियों के माध्यम से उद्यम वित्त'],
+  [39, 6, 'Collective Marketing and Building a Brand', 'सामूहिक विपणन और ब्रांड बनाना'],
+  [40, 6, 'Becoming a Lakhpati Didi', 'लखपति दीदी बनना'],
+  [41, 6, 'SHG Finance Step by Step: From Group Savings to Bank Loan', 'SHG वित्त चरण-दर-चरण: समूह बचत से बैंक ऋण तक']
+].map(c => ({ no: c[0], part: c[1], title: L(c[2], c[3]) }));
+const chapterTitle = no => { const c = CHAPTERS.find(x => x.no === no); return c ? c.title : null; };
+
+/* New subject: Accounting treatment (built from the accounting principles listed in the upgrade brief) */
+SUBJECTS.splice(2, 0, { id: 'AC', icon: '📒', name: L('Accounting and Financial Statements', 'लेखांकन और वित्तीय विवरण'), desc: L('Correct accounting treatment of everyday transactions', 'रोज़मर्रा के लेन-देन का सही लेखांकन व्यवहार') });
+SECTIONS.L = L('Accounting Treatment of Transactions', 'लेन-देन का लेखांकन व्यवहार');
+CHALLENGES.splice(1, 0, { id: 'trt', icon: '🧮', name: L('Accounting Treatment Challenge', 'लेखांकन व्यवहार चुनौती'), desc: L('Capital, drawings, debtors, accruals and more', 'पूँजी, आहरण, देनदार, उपार्जन और अन्य'), tag: 'trt' });
+
+const ACS = 'Accounting principles (upgrade brief)';
+const AQ = (id, lvl, tags, q, o, a, e, c) => B({ id, subject: 'AC', part: 'L', type: 'mcq', level: lvl, tags: ['acc', 'trt'].concat(tags), q, o, a, e, c, src: ACS });
+AQ('AC-001', 1, [], L('The owner brings ₹50,000 of her own money into the business. How is this treated?', 'मालिक अपने ₹50,000 व्यवसाय में लगाती है। इसे कैसे माना जाएगा?'),
+  OL(['As owner’s capital, not business revenue', 'As sales revenue', 'As business profit', 'As other income of the business'], ['मालिक की पूँजी के रूप में, व्यावसायिक आय नहीं', 'बिक्री की आय के रूप में', 'व्यवसाय के लाभ के रूप में', 'व्यवसाय की अन्य आय के रूप में']), 0,
+  L('Money put in by the owner is capital. It increases cash and capital, but it is not earned from customers, so it is not revenue or profit.', 'मालिक द्वारा लगाया गया धन पूँजी है। इससे नकद और पूँजी बढ़ती है, पर यह ग्राहकों से कमाया नहीं गया, इसलिए आय या लाभ नहीं है।'));
+AQ('AC-002', 1, [], L('The owner takes ₹3,000 from the shop cash for household use. How is this treated?', 'मालिक घर के खर्च के लिए दुकान के नकद से ₹3,000 लेती है। इसे कैसे माना जाएगा?'),
+  OL(['As drawings, which reduce capital and are not a business expense', 'As a rent expense of the business', 'As purchase of goods', 'As a business expense in the Profit & Loss Account'], ['आहरण (ड्रॉइंग्स) के रूप में, जो पूँजी घटाता है और व्यावसायिक खर्च नहीं है', 'व्यवसाय के किराये के खर्च के रूप में', 'माल की खरीद के रूप में', 'लाभ-हानि खाते के व्यावसायिक खर्च के रूप में']), 0,
+  L('Money taken by the owner for personal use is drawings. It reduces cash and the owner’s capital but is not charged to the Profit & Loss Account.', 'मालिक द्वारा निजी उपयोग के लिए निकाला गया धन आहरण है। इससे नकद और पूँजी घटती है, पर इसे लाभ-हानि खाते में खर्च नहीं लिखा जाता।'));
+AQ('AC-003', 2, ['loan'], L('A loan instalment of ₹1,100 comprises ₹950 principal and ₹150 interest. Which part is an expense in the Profit & Loss Account?', '₹1,100 की ऋण किस्त में ₹950 मूलधन और ₹150 ब्याज है। लाभ-हानि खाते का खर्च कौन-सा भाग है?'),
+  OL(['Only the ₹150 interest', 'The whole ₹1,100', 'Only the ₹950 principal', 'Neither part'], ['केवल ₹150 का ब्याज', 'पूरे ₹1,100', 'केवल ₹950 का मूलधन', 'कोई भी भाग नहीं']), 0,
+  L('Interest is a finance expense. Principal repayment only reduces the loan outstanding; it is a cash payment, not an expense.', 'ब्याज एक वित्तीय खर्च है। मूलधन की अदायगी केवल बकाया ऋण घटाती है; यह नकद भुगतान है, खर्च नहीं।'),
+  L('Expense = ₹150 (interest)\nLoan reduces by ₹950 (principal)\nCash paid = ₹150 + ₹950 = ₹1,100'));
+AQ('AC-004', 1, ['loan'], L('Interest paid on a business loan is shown as:', 'व्यावसायिक ऋण पर चुकाया गया ब्याज कैसे दिखाया जाता है?'),
+  OL(['A finance expense in the Profit & Loss Account', 'A reduction of the loan principal only', 'Owner’s drawings', 'An addition to sales'], ['लाभ-हानि खाते में वित्तीय खर्च', 'केवल ऋण के मूलधन में कमी', 'मालिक का आहरण', 'बिक्री में वृद्धि']), 0,
+  L('Interest is the cost of using borrowed money, so it is a finance expense and reduces profit.', 'ब्याज उधार के धन के उपयोग की लागत है, इसलिए यह वित्तीय खर्च है और लाभ घटाता है।'));
+AQ('AC-005', 1, [], L('Customers owe ₹12,000 for goods sold on credit. How is this shown in the Balance Sheet?', 'ग्राहकों पर उधार बेचे गए माल के ₹12,000 बकाया हैं। तुलन पत्र में यह कैसे दिखेगा?'),
+  OL(['As debtors, a current asset', 'As a current liability', 'As owner’s capital', 'As an expense'], ['देनदार के रूप में, एक चालू संपत्ति', 'चालू देनदारी के रूप में', 'मालिक की पूँजी के रूप में', 'खर्च के रूप में']), 0,
+  L('Amounts to be received from customers are debtors. They are expected to turn into cash soon, so they are current assets.', 'ग्राहकों से मिलने वाली राशि देनदार है। इसके जल्दी नकद में बदलने की आशा है, इसलिए यह चालू संपत्ति है।'));
+AQ('AC-006', 1, [], L('A supplier must be paid ₹20,000 within 30 days for goods bought on credit. How is this shown?', 'उधार खरीदे माल के ₹20,000 आपूर्तिकर्ता को 30 दिन में चुकाने हैं। यह कैसे दिखेगा?'),
+  OL(['As creditors, a current liability', 'As debtors, a current asset', 'As owner’s capital', 'As sales'], ['लेनदार के रूप में, एक चालू देनदारी', 'देनदार के रूप में, एक चालू संपत्ति', 'मालिक की पूँजी के रूप में', 'बिक्री के रूप में']), 0,
+  L('Money the business must pay soon to suppliers is creditors, a current liability.', 'आपूर्तिकर्ताओं को जल्दी चुकाई जाने वाली राशि लेनदार है, जो चालू देनदारी है।'));
+AQ('AC-007', 2, [], L('Closing stock of ₹25,000 remains at the end of the year. How does it affect the accounts?', 'वर्ष के अंत में ₹25,000 का अंतिम स्टॉक बचा है। लेखों पर इसका क्या असर होगा?'),
+  OL(['It reduces cost of goods sold and is shown as a current asset in the Balance Sheet', 'It is only an expense in the Profit & Loss Account', 'It is only a liability in the Balance Sheet', 'It is only part of the owner’s capital'], ['यह बेचे गए माल की लागत घटाता है और तुलन पत्र में चालू संपत्ति के रूप में दिखता है', 'यह केवल लाभ-हानि खाते का खर्च है', 'यह तुलन पत्र में केवल देनदारी है', 'यह केवल मालिक की पूँजी का भाग है']), 0,
+  L('Cost of goods sold = Opening stock + Purchases − Closing stock. The unsold stock is still owned by the business, so it appears as an asset.', 'बेचे गए माल की लागत = प्रारंभिक स्टॉक + खरीद − अंतिम स्टॉक। बिना बिका स्टॉक अब भी व्यवसाय का है, इसलिए यह संपत्ति के रूप में दिखता है।'));
+AQ('AC-008', 2, [], L('Depreciation of ₹2,000 is charged on equipment. What is its treatment?', 'उपकरण पर ₹2,000 मूल्यह्रास लगाया गया है। इसका व्यवहार क्या है?'),
+  OL(['An expense in the Profit & Loss Account that reduces the carrying value of the equipment', 'A cash payment that reduces the bank balance', 'An addition to the owner’s capital', 'A repayment of the loan'], ['लाभ-हानि खाते का खर्च, जो उपकरण के बही मूल्य को घटाता है', 'नकद भुगतान, जो बैंक शेष घटाता है', 'मालिक की पूँजी में वृद्धि', 'ऋण की अदायगी']), 0,
+  L('Depreciation spreads the fall in value of a fixed asset over its life. It is charged to profit and reduces the asset’s value in the Balance Sheet. No cash leaves the business.', 'मूल्यह्रास स्थायी संपत्ति के मूल्य में कमी को उसकी आयु में बाँटता है। इसे लाभ में खर्च माना जाता है और तुलन पत्र में संपत्ति का मूल्य घटाता है। इसमें नकद बाहर नहीं जाता।'));
+AQ('AC-009', 2, [], L('A debtor of ₹3,000 is certain not to pay, and the amount is written off as a bad debt. What is the effect?', '₹3,000 का एक देनदार निश्चित रूप से भुगतान नहीं करेगा और राशि डूबत ऋण के रूप में बट्टे खाते डाली जाती है। असर क्या होगा?'),
+  OL(['A loss in the Profit & Loss Account, and debtors reduce by ₹3,000', 'An increase in sales of ₹3,000', 'A reduction in creditors of ₹3,000', 'No effect, because no cash was paid'], ['लाभ-हानि खाते में हानि, और देनदार ₹3,000 घटते हैं', '₹3,000 की बिक्री में वृद्धि', '₹3,000 के लेनदारों में कमी', 'कोई असर नहीं, क्योंकि नकद नहीं दिया गया']), 0,
+  L('The sale was already recorded, but the money will never come. The loss is charged to profit and the asset (debtors) falls.', 'बिक्री पहले ही दर्ज हो चुकी है, पर धन कभी नहीं आएगा। हानि लाभ में खर्च होती है और संपत्ति (देनदार) घटती है।'));
+AQ('AC-010', 2, [], L('A trader collects ₹1,800 GST from customers on sales and has not yet deposited it with the government. How is it treated?', 'एक व्यापारी ने बिक्री पर ग्राहकों से ₹1,800 GST वसूला है और अभी सरकार को जमा नहीं किया है। इसे कैसे माना जाएगा?'),
+  OL(['As a liability to be paid, not business revenue', 'As sales revenue', 'As business profit', 'As owner’s capital'], ['चुकाई जाने वाली देनदारी के रूप में, व्यावसायिक आय नहीं', 'बिक्री की आय के रूप में', 'व्यवसाय के लाभ के रूप में', 'मालिक की पूँजी के रूप में']), 0,
+  L('GST collected belongs to the government. Until it is deposited, the business owes it, so it is a liability.', 'वसूला गया GST सरकार का है। जमा करने तक व्यवसाय पर इसकी देनदारी है, इसलिए यह देनदारी है।'));
+AQ('AC-011', 2, [], L('Salary of ₹8,000 for the month is due but has not been paid. What is the treatment?', 'महीने का ₹8,000 वेतन देय है पर चुकाया नहीं गया है। इसका व्यवहार क्या है?'),
+  OL(['An expense of the month and also a payable (liability)', 'No entry until it is paid', 'Owner’s drawings', 'A reduction of debtors'], ['उस महीने का खर्च और साथ ही देय राशि (देनदारी)', 'चुकाने तक कोई प्रविष्टि नहीं', 'मालिक का आहरण', 'देनदारों में कमी']), 0,
+  L('The work was done in the month, so the expense belongs to that month. Because it is unpaid, the business owes it.', 'काम उसी महीने हुआ, इसलिए खर्च उसी महीने का है। चुकाया नहीं गया, इसलिए व्यवसाय पर देनदारी है।'));
+AQ('AC-012', 2, ['loan'], L('Loan interest of ₹1,500 for the month has accrued but is not yet paid. What is the treatment?', 'महीने का ₹1,500 ऋण ब्याज उपार्जित हुआ है पर अभी चुकाया नहीं गया है। इसका व्यवहार क्या है?'),
+  OL(['A finance expense and also a liability (interest payable)', 'Not recorded until paid', 'A reduction of the loan principal', 'Owner’s drawings'], ['वित्तीय खर्च और साथ ही देनदारी (देय ब्याज)', 'चुकाने तक दर्ज नहीं किया जाता', 'ऋण के मूलधन में कमी', 'मालिक का आहरण']), 0,
+  L('Interest for the period is a cost of that period. Until paid, the business owes it.', 'अवधि का ब्याज उसी अवधि की लागत है। चुकाने तक व्यवसाय पर इसकी देनदारी रहती है।'));
+AQ('AC-013', 3, [], L('Insurance of ₹12,000 was paid for 12 months from 1 October. Accounts are closed on 31 December. How much is shown as prepaid insurance (an asset)?', '1 अक्टूबर से 12 महीने के लिए ₹12,000 का बीमा चुकाया गया। खाते 31 दिसंबर को बंद होते हैं। पूर्वदत्त बीमा (संपत्ति) कितना दिखेगा?'),
+  OL(['₹3,000', '₹9,000', '₹12,000', '₹0'], ['₹3,000', '₹9,000', '₹12,000', '₹0']), 1,
+  L('Only the unexpired part of the premium is an asset. The expired part is an expense.', 'प्रीमियम का केवल अनसमाप्त भाग संपत्ति है। समाप्त भाग खर्च है।'),
+  L('Monthly cost = ₹12,000 ÷ 12 = ₹1,000\nExpired (Oct–Dec) = 3 × ₹1,000 = ₹3,000 (expense)\nUnexpired = 9 × ₹1,000 = ₹9,000 (prepaid asset)'));
+AQ('AC-014', 3, [], L('A customer pays ₹10,000 in advance for goods that have not yet been delivered. How is this generally treated?', 'एक ग्राहक ने ऐसे माल के लिए ₹10,000 अग्रिम दिए हैं जो अभी दिया नहीं गया। इसे सामान्यतः कैसे माना जाता है?'),
+  OL(['As a liability until the goods are delivered', 'As sales revenue immediately', 'As business profit', 'As owner’s capital'], ['माल देने तक देनदारी के रूप में', 'तुरंत बिक्री की आय के रूप में', 'व्यवसाय के लाभ के रूप में', 'मालिक की पूँजी के रूप में']), 0,
+  L('The business has received cash but still owes the goods. Generally it becomes revenue only when the goods are delivered.', 'व्यवसाय को नकद मिल गया है पर माल देना बाकी है। सामान्यतः माल देने पर ही यह आय बनती है।'));
+AQ('AC-015', 3, [], L('A business pays a refundable security deposit of ₹20,000 to its landlord. How is this generally treated?', 'एक व्यवसाय मकान मालिक को ₹20,000 की वापसी योग्य सुरक्षा जमा देता है। इसे सामान्यतः कैसे माना जाता है?'),
+  OL(['As an asset (recoverable), subject to recoverability', 'As a rent expense', 'As owner’s drawings', 'As a liability'], ['संपत्ति के रूप में (वापस मिलने योग्य), वसूली की संभावना के अधीन', 'किराये के खर्च के रूप में', 'मालिक के आहरण के रूप में', 'देनदारी के रूप में']), 0,
+  L('A deposit that will be returned is money the business can get back, so it is generally an asset. If recovery is doubtful, the treatment must be reviewed.', 'जो जमा वापस मिलेगा वह व्यवसाय को वापस मिलने वाला धन है, इसलिए सामान्यतः संपत्ति है। वसूली संदिग्ध हो तो व्यवहार की समीक्षा करनी चाहिए।'));
+AQ('AC-016', 3, [], L('A workshop paid ₹30,000 as wages to production workers. Some of the goods made are still unsold at the year-end. Which statement is correct?', 'एक कार्यशाला ने उत्पादन श्रमिकों को ₹30,000 मजदूरी दी। वर्ष के अंत में बनाए गए कुछ माल बिना बिके हैं। कौन-सा कथन सही है?'),
+  OL(['Wages for goods sold are part of cost of goods sold; wages for unsold goods are included in the value of closing stock', 'All production wages are always an expense of the year', 'All production wages always go into closing stock', 'Production wages never form part of the cost of goods'], ['बिके माल की मजदूरी बेचे गए माल की लागत में आती है; बिना बिके माल की मजदूरी अंतिम स्टॉक के मूल्य में शामिल होती है', 'सभी उत्पादन मजदूरी हमेशा उसी वर्ष का खर्च होती है', 'सभी उत्पादन मजदूरी हमेशा अंतिम स्टॉक में जाती है', 'उत्पादन मजदूरी कभी माल की लागत का भाग नहीं होती']), 0,
+  L('Production wages are a cost of making the goods. The part linked to goods sold is charged against sales; the part linked to unsold goods stays in inventory (an asset) until they are sold.', 'उत्पादन मजदूरी माल बनाने की लागत है। बिके माल से जुड़ा भाग बिक्री के विरुद्ध खर्च होता है; बिना बिके माल से जुड़ा भाग बिकने तक स्टॉक (संपत्ति) में रहता है।'));
+AQ('AC-017', 1, [], L('A shop sells goods for ₹5,000 on credit. What is recorded?', 'एक दुकान ₹5,000 का माल उधार बेचती है। क्या दर्ज होगा?'),
+  OL(['Sales of ₹5,000 and a debtor of ₹5,000; no cash is received yet', 'Cash of ₹5,000 received', 'A creditor of ₹5,000', 'Nothing until the customer pays'], ['₹5,000 की बिक्री और ₹5,000 का देनदार; अभी नकद नहीं मिला', '₹5,000 नकद प्राप्त', '₹5,000 का लेनदार', 'ग्राहक के भुगतान तक कुछ नहीं']), 0,
+  L('A credit sale creates revenue and a debtor. Cash comes only when the customer pays.', 'उधार बिक्री से आय और देनदार बनता है। नकद तभी आता है जब ग्राहक भुगतान करे।'));
+
+/* ===================== PART 3C – ADDITIONAL UI TEXT (v2) ===================== */
+Object.assign(UI.en, {
+  len: 'Quiz length', lenAll: 'All available', bookmark: '☆ Bookmark', bookmarked: '★ Bookmarked', bookmarks: 'Bookmarked questions', mBook: 'Bookmarked Questions', mBookD: 'Practise the questions you saved',
+  exitMenu: 'Exit to main menu', exitConfirm: 'Leave this quiz and go to the main menu? Answers given in this quiz will not appear in your scorecard or history.', exitYes: 'Exit quiz',
+  unanswered: 'Unanswered', reviewUnans: 'Review Unanswered', downloadReport: 'Download Report', topicPerf: 'Chapter / topic performance',
+  weakAreas: 'Weak areas', recommended: 'Recommended for revision', noRecommend: 'No area is below 60% in this quiz. Well done!', recoBody: 'Practise these again:',
+  rewardTitle: 'How points work', rewardPolicy: ['You earn 10 points the first time you answer a particular question correctly. A streak of 3 or more correct answers in a row adds 5 bonus points on such first-time correct answers.', 'Repeating a question you have already answered correctly earns no further points, so points show real learning, not repetition.', 'Fresh practice calculation questions count once per question type.', 'Levels are based on total points. Badges are awarded for good scores across your quizzes.', 'Marks in a quiz are separate from points and are always one mark per correct answer.'],
+  pointsNone: 'No new points (already earned for this question)', pointsGot: 'points earned',
+  exportP: 'Export progress (JSON)', importP: 'Import progress', exported: 'Progress file downloaded.', importBad: 'This file cannot be used: ', importConfirm: 'Importing will replace the progress saved on this device with the progress in the file. Your language setting stays as it is now. Continue?', importYes: 'Yes, import', importOk: 'Progress imported.', importSummary: 'File contains', importHint: 'Choose a file that you exported earlier from this app.',
+  clearHist: 'Clear quiz history only', clearHistConfirm: 'Delete the list of past quizzes and best score? Points, badges and bookmarks stay.', histCleared: 'Quiz history cleared.', clearAllConfirm2: 'Delete ALL saved progress on this device? Your language choice is kept. This cannot be undone.',
+  contentCheck: 'Content check', contentOk: 'questions checked – no problems found', contentBad: 'questions were removed because of problems', manage: 'Manage progress', storageNote: 'Your progress is stored only in this browser on this device. It does not synchronise with other devices. Use Export and Import to move it.',
+  chBook: 'Book chapters', chBookNote: 'Questions for these chapters are being added. They will become playable automatically.', chNoQ: 'No questions yet', topicSections: 'Topic sections with questions available now',
+  tLevel: 'Difficulty', tSections: 'Limit to topics (optional)', tPrev: '← Previous', tBigger: 'A+', tSmaller: 'A−', tNoteCentral: 'Trainer Mode works on this device only. It does not collect learners’ individual results centrally. Note the count for each question and use the printed summary.', tShowAll: 'Group answered', tHide: 'Hide answer',
+  updAvail: 'A new version of the app is available.', updRefresh: 'Update now', offReady: 'Ready to work offline.',
+  simTitle: 'Business Simulation – You Are the Business Owner!', simD: 'Run a snack-packet business for three months', simIntro: 'You start with ₹50,000 of your own money. Choose your premises, equipment, marketing and credit, then run three months and see what happens to profit and cash.',
+  simRules: 'Rules used in this simulation', simAssum: 'Simplifying assumptions (please check against the book)',
+  simStep1: 'Set up your business', simPrem: 'Premises', simHome: 'Home room', simShed: 'Rented shed', simEq: 'Equipment', simTools: 'Basic tools', simMachine: 'Machine', simFin: 'Finance the machine with a ₹15,000 borrowing', simReserve: 'Cash reserve you want to keep at each month-end (₹)', simStart: 'Start Month 1 ▶',
+  simMonth: 'Month', simMake: 'Packets to make this month', simMkt: 'Marketing', simNoMkt: 'None (demand 300)', simLowMkt: 'Low ₹1,000 (demand 450)', simHighMkt: 'High ₹3,000 (demand 650)', simCredit: 'Sell to shops on credit (+250 packets demand; paid after 60 days)', simCreditNo: 'Cash sales only', simCreditYes: 'Allow shop credit',
+  simRun: 'Run this month ▶', simNext: 'Next month ▶', simFinal: 'See final report ▶', simCash: 'Cash now', simStock: 'Packets in stock', simDebt: 'Debtors', simLoan: 'Loans outstanding', simCap: 'Capacity', simUnit: 'Material cost per packet', simInitStock: 'Initial stock (month 1 production)',
+  simPL: 'Profit & Loss for the month', simCF: 'Cash movement', simPos: 'Position at month-end', simSales: 'Sales', simCashSales: 'Cash sales', simCreditSales: 'Credit sales (debtors)', simCogs: 'Material cost of packets sold', simSpoil: 'Spoilage loss', simPackets: 'packets', simRent: 'Rent', simMktExp: 'Marketing expense', simInt: 'Interest', simFee: 'Moneylender fee', simDep: 'Depreciation', simProfit: 'Profit / (Loss)',
+  simOpen: 'Opening cash', simColl: 'Collected from shops', simCashIn: 'Cash sales received', simML: 'Borrowed from moneylender', simMat: 'Materials bought', simInst: 'Loan instalment (principal + interest)', simDraw: 'Drawings', simEmerg: 'Emergency payment', simClose: 'Closing cash', simStockVal: 'Stock remaining (at cost)', simDebtors: 'Debtors (shops yet to pay)', simOutLoan: 'Outstanding loan',
+  simEmergMsg: 'Emergency! You must make a payment of ₹6,000 this month.', simMLMsg: 'Your cash was not enough, so you borrowed from a moneylender and paid a ₹1,000 fee.', simCapMsg: 'Your plan was reduced to fit your capacity:',
+  simFinalTitle: 'Final report after 3 months', simTotalProfit: 'Total profit over 3 months', simEndCash: 'Cash at the end', simLessons: 'What this teaches', simAgain: 'Play again', simDiff: 'Profit and cash are different', simMinCash: 'Lowest month-end cash',
+  simL: { profitCash: 'Total profit was {p} but cash changed by {c}. Profit is not the same as cash: stock, debtors, drawings, loan repayments and spending on equipment move cash differently from profit.', stock: 'You lost {n} packets ({v}) to spoilage, and {s} packets remain unsold. Buy and make only what you can sell.', credit: 'Shops still owe you {d}. Credit sales raise sales and profit but the cash comes 60 days later.', borrow: 'You had to borrow from a moneylender and pay a ₹1,000 fee. Plan borrowing and keep an emergency reserve.', reserve: 'Your cash fell below your chosen reserve of {r} in month {m}. Emergency reserves are needed for surprises.', reserveOk: 'You kept cash at or above your reserve every month. That is what an emergency reserve is for.', records: 'Decide using records, not assumptions: check what was sold, what was spent and what is still to be collected before you decide each month.', loss: 'The business made a loss. Check price, material cost, rent and marketing against the number of packets sold.' }
+});
+Object.assign(UI.hi, {
+  len: 'क्विज़ की लंबाई', lenAll: 'सभी उपलब्ध', bookmark: '☆ बुकमार्क', bookmarked: '★ बुकमार्क किया', bookmarks: 'बुकमार्क किए प्रश्न', mBook: 'बुकमार्क किए प्रश्न', mBookD: 'जो प्रश्न आपने सहेजे हैं उनका अभ्यास करें',
+  exitMenu: 'मुख्य मेनू पर जाएँ', exitConfirm: 'क्या यह क्विज़ छोड़कर मुख्य मेनू पर जाना है? इस क्विज़ के उत्तर आपके स्कोरकार्ड या इतिहास में नहीं दिखेंगे।', exitYes: 'क्विज़ छोड़ें',
+  unanswered: 'बिना उत्तर के', reviewUnans: 'बिना उत्तर वाले देखें', downloadReport: 'रिपोर्ट डाउनलोड करें', topicPerf: 'अध्याय / टॉपिक के अनुसार प्रदर्शन',
+  weakAreas: 'कमज़ोर क्षेत्र', recommended: 'दोहराने के लिए सुझाव', noRecommend: 'इस क्विज़ में कोई क्षेत्र 60% से नीचे नहीं है। शाबाश!', recoBody: 'इनका फिर से अभ्यास करें:',
+  rewardTitle: 'पॉइंट कैसे मिलते हैं', rewardPolicy: ['किसी प्रश्न का सही उत्तर पहली बार देने पर 10 पॉइंट मिलते हैं। लगातार 3 या अधिक सही उत्तर होने पर ऐसे पहली बार के सही उत्तरों पर 5 बोनस पॉइंट जुड़ते हैं।', 'जिस प्रश्न का सही उत्तर आप पहले दे चुके हैं उसे दोहराने पर और पॉइंट नहीं मिलते, ताकि पॉइंट असली सीख दिखाएँ, दोहराव नहीं।', 'नए अभ्यास गणना प्रश्नों के पॉइंट प्रत्येक प्रकार के प्रश्न पर एक बार मिलते हैं।', 'स्तर कुल पॉइंट पर आधारित हैं। बैज आपकी क्विज़ में अच्छे स्कोर पर मिलते हैं।', 'क्विज़ के अंक पॉइंट से अलग हैं और हर सही उत्तर पर हमेशा एक अंक मिलता है।'],
+  pointsNone: 'कोई नया पॉइंट नहीं (इस प्रश्न के पॉइंट पहले मिल चुके हैं)', pointsGot: 'पॉइंट मिले',
+  exportP: 'प्रगति निर्यात करें (JSON)', importP: 'प्रगति आयात करें', exported: 'प्रगति की फ़ाइल डाउनलोड हो गई।', importBad: 'यह फ़ाइल उपयोग नहीं हो सकती: ', importConfirm: 'आयात करने पर इस डिवाइस की सहेजी प्रगति फ़ाइल की प्रगति से बदल जाएगी। आपकी भाषा की सेटिंग जैसी है वैसी रहेगी। जारी रखें?', importYes: 'हाँ, आयात करें', importOk: 'प्रगति आयात हो गई।', importSummary: 'फ़ाइल में है', importHint: 'वह फ़ाइल चुनें जो आपने पहले इसी ऐप से निर्यात की थी।',
+  clearHist: 'केवल क्विज़ इतिहास मिटाएँ', clearHistConfirm: 'पिछली क्विज़ की सूची और सर्वश्रेष्ठ स्कोर मिटा दें? पॉइंट, बैज और बुकमार्क बने रहेंगे।', histCleared: 'क्विज़ इतिहास मिटा दिया गया।', clearAllConfirm2: 'इस डिवाइस की सारी सहेजी प्रगति मिटा दें? आपकी भाषा बनी रहेगी। यह वापस नहीं हो सकेगा।',
+  contentCheck: 'सामग्री जाँच', contentOk: 'प्रश्न जाँचे गए – कोई समस्या नहीं मिली', contentBad: 'प्रश्न समस्या के कारण हटाए गए', manage: 'प्रगति प्रबंधन', storageNote: 'आपकी प्रगति केवल इसी डिवाइस के इसी ब्राउज़र में सहेजी जाती है। यह दूसरे डिवाइस से अपने-आप नहीं जुड़ती। इसे ले जाने के लिए निर्यात और आयात का उपयोग करें।',
+  chBook: 'पुस्तक के अध्याय', chBookNote: 'इन अध्यायों के प्रश्न जोड़े जा रहे हैं। जुड़ते ही ये अपने-आप खेलने योग्य हो जाएँगे।', chNoQ: 'अभी प्रश्न नहीं', topicSections: 'वे टॉपिक खंड जिनके प्रश्न अभी उपलब्ध हैं',
+  tLevel: 'कठिनाई स्तर', tSections: 'टॉपिक तक सीमित करें (वैकल्पिक)', tPrev: '← पिछला', tBigger: 'A+', tSmaller: 'A−', tNoteCentral: 'प्रशिक्षक मोड केवल इसी डिवाइस पर चलता है। यह प्रतिभागियों के व्यक्तिगत परिणाम केंद्रीय रूप से एकत्र नहीं करता। हर प्रश्न की गिनती लिखें और छपा सारांश उपयोग करें।', tShowAll: 'समूह ने उत्तर दिया', tHide: 'उत्तर छिपाएँ',
+  updAvail: 'ऐप का नया संस्करण उपलब्ध है।', updRefresh: 'अभी अपडेट करें', offReady: 'बिना इंटरनेट चलने के लिए तैयार।',
+  simTitle: 'बिज़नेस सिमुलेशन – आप हैं व्यवसाय के मालिक!', simD: 'तीन महीने तक नमकीन के पैकेट का व्यवसाय चलाएँ', simIntro: 'आपके पास अपने ₹50,000 हैं। जगह, उपकरण, प्रचार और उधार चुनें, फिर तीन महीने चलाकर देखें कि लाभ और नकद का क्या होता है।',
+  simRules: 'इस सिमुलेशन के नियम', simAssum: 'सरल मान्यताएँ (कृपया पुस्तक से मिलान करें)',
+  simStep1: 'अपना व्यवसाय तय करें', simPrem: 'जगह', simHome: 'घर का कमरा', simShed: 'किराये का शेड', simEq: 'उपकरण', simTools: 'साधारण औज़ार', simMachine: 'मशीन', simFin: '₹15,000 उधार लेकर मशीन खरीदें', simReserve: 'हर महीने के अंत में आप कितना नकद सुरक्षित रखना चाहते हैं (₹)', simStart: 'महीना 1 शुरू करें ▶',
+  simMonth: 'महीना', simMake: 'इस महीने कितने पैकेट बनाएँ', simMkt: 'प्रचार', simNoMkt: 'कोई नहीं (माँग 300)', simLowMkt: 'कम ₹1,000 (माँग 450)', simHighMkt: 'अधिक ₹3,000 (माँग 650)', simCredit: 'दुकानों को उधार बेचें (माँग +250 पैकेट; भुगतान 60 दिन बाद)', simCreditNo: 'केवल नकद बिक्री', simCreditYes: 'दुकानों को उधार दें',
+  simRun: 'यह महीना चलाएँ ▶', simNext: 'अगला महीना ▶', simFinal: 'अंतिम रिपोर्ट देखें ▶', simCash: 'अभी नकद', simStock: 'स्टॉक में पैकेट', simDebt: 'देनदार', simLoan: 'बकाया ऋण', simCap: 'क्षमता', simUnit: 'प्रति पैकेट सामग्री लागत', simInitStock: 'प्रारंभिक स्टॉक (महीना 1 का उत्पादन)',
+  simPL: 'महीने का लाभ-हानि', simCF: 'नकद का आना-जाना', simPos: 'महीने के अंत की स्थिति', simSales: 'बिक्री', simCashSales: 'नकद बिक्री', simCreditSales: 'उधार बिक्री (देनदार)', simCogs: 'बिके पैकेटों की सामग्री लागत', simSpoil: 'खराबी से हानि', simPackets: 'पैकेट', simRent: 'किराया', simMktExp: 'प्रचार खर्च', simInt: 'ब्याज', simFee: 'साहूकार की फ़ीस', simDep: 'मूल्यह्रास', simProfit: 'लाभ / (हानि)',
+  simOpen: 'प्रारंभिक नकद', simColl: 'दुकानों से वसूली', simCashIn: 'नकद बिक्री से प्राप्त', simML: 'साहूकार से उधार', simMat: 'खरीदी गई सामग्री', simInst: 'ऋण किस्त (मूलधन + ब्याज)', simDraw: 'आहरण (घर के लिए)', simEmerg: 'आपातकालीन भुगतान', simClose: 'अंतिम नकद', simStockVal: 'बचा स्टॉक (लागत पर)', simDebtors: 'देनदार (दुकानों से मिलना बाकी)', simOutLoan: 'बकाया ऋण',
+  simEmergMsg: 'आपातकाल! इस महीने आपको ₹6,000 का भुगतान करना है।', simMLMsg: 'आपका नकद कम पड़ा, इसलिए साहूकार से उधार लिया और ₹1,000 फ़ीस चुकाई।', simCapMsg: 'आपकी योजना आपकी क्षमता के अनुसार घटाई गई:',
+  simFinalTitle: '3 महीने बाद अंतिम रिपोर्ट', simTotalProfit: '3 महीनों का कुल लाभ', simEndCash: 'अंत में नकद', simLessons: 'इससे क्या सीख मिलती है', simAgain: 'फिर खेलें', simDiff: 'लाभ और नकद अलग-अलग हैं', simMinCash: 'महीने के अंत का न्यूनतम नकद',
+  simL: { profitCash: 'कुल लाभ {p} रहा, पर नकद {c} बदला। लाभ और नकद एक नहीं हैं: स्टॉक, देनदार, आहरण, ऋण की अदायगी और उपकरण पर खर्च से नकद लाभ से अलग तरह बदलता है।', stock: 'खराबी से आपके {n} पैकेट ({v}) बर्बाद हुए और {s} पैकेट बिना बिके बचे हैं। उतना ही बनाएँ और खरीदें जितना बिक सके।', credit: 'दुकानों पर आपके {d} बाकी हैं। उधार बिक्री से बिक्री और लाभ बढ़ते हैं, पर नकद 60 दिन बाद आता है।', borrow: 'आपको साहूकार से उधार लेना पड़ा और ₹1,000 फ़ीस देनी पड़ी। उधार की योजना पहले बनाएँ और आपातकालीन निधि रखें।', reserve: 'महीना {m} में आपका नकद चुनी हुई सुरक्षित राशि {r} से नीचे चला गया। अचानक खर्च के लिए आपातकालीन निधि ज़रूरी है।', reserveOk: 'आपने हर महीने नकद अपनी सुरक्षित राशि से ऊपर रखा। आपातकालीन निधि इसी के लिए होती है।', records: 'अनुमान से नहीं, रिकॉर्ड से फ़ैसला करें: हर महीने तय करने से पहले देखें कि क्या बिका, क्या खर्च हुआ और क्या वसूलना बाकी है।', loss: 'व्यवसाय को हानि हुई। बिके पैकेटों की संख्या के अनुसार कीमत, सामग्री लागत, किराया और प्रचार खर्च जाँचें।' }
+});
+
 /* ===================== PART 5 – QUIZ ENGINE (no DOM code) ===================== */
 const letter = k => 'ABCDEFGH'[k];
 const tpick = (obj, lang) => (obj == null ? '' : (typeof obj === 'string' ? obj : (obj[lang] != null ? obj[lang] : obj.en)));
@@ -915,11 +1083,11 @@ function whyWrong(inst, chosen, lang) {
 
 /* ---------- choosing questions ---------- */
 function poolFor(f) {
-  return BANK.filter(q => (!f.subjects || !f.subjects.length || f.subjects.includes(q.subject)) && (!f.part || q.part === f.part) &&
+  return BANK.filter(q => (!f.subjects || !f.subjects.length || f.subjects.includes(q.subject)) && (!f.part || q.part === f.part) && (!f.chNo || q.chNo === f.chNo) &&
     (!f.level || q.level === f.level) && (!f.tag || q.tags.includes(f.tag)) && (!f.type || q.type === f.type));
 }
 function genTemplatesFor(f) {
-  if (f.noGen) return [];
+  if (f.noGen || f.chNo) return [];
   if (f.type && f.type !== 'calc') return [];
   if (f.subjects && f.subjects.length && !f.subjects.includes('BM')) return [];
   return GEN_IDS.filter(id => { const t = GEN[id]; return (!f.part || t.sec === f.part) && (!f.level || t.lvl === f.level) && (!f.tag || t.tags.includes(f.tag)); });
@@ -970,13 +1138,13 @@ function summarize(quiz) {
   quiz.list.forEach((inst, i) => {
     const a = quiz.ans[i], m = inst.q.marks || 1; max += m;
     if (inst.q.tags.includes('acc')) accN++;
-    const key = multi ? 's:' + inst.q.subject : 'p:' + inst.q.part;
+    const key = inst.q.chNo ? 'c:' + inst.q.chNo : multi ? 's:' + inst.q.subject : 'p:' + inst.q.part;
     const g = groups[key] || (groups[key] = { key, att: 0, cor: 0, marks: 0, max: 0 });
     g.max += m;
     if (a) { attempted++; g.att++; if (a.ok) { correct++; marks += a.marks; g.cor++; g.marks += a.marks; } }
   });
   const pct = max ? Math.round(marks / max * 1000) / 10 : 0;
-  return { total, attempted, correct, wrong: attempted - correct, marks, max, pct, groups: Object.values(groups), accShare: total ? accN / total : 0, secs: Math.round(((quiz.t1 || Date.now()) - quiz.t0) / 1000) };
+  return { total, attempted, unanswered: total - attempted, correct, wrong: attempted - correct, marks, max, pct, groups: Object.values(groups), accShare: total ? accN / total : 0, secs: Math.round(((quiz.t1 || Date.now()) - quiz.t0) / 1000) };
 }
 
 /* ---------- speech: speakable text & voice-answer matching ---------- */
@@ -1022,22 +1190,86 @@ function dateKey(d) { d = d || new Date(); const p = x => String(x).padStart(2, 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function fmtTime(sec, T) { return sec < 60 ? sec + ' ' + T('sec') : Math.floor(sec / 60) + ' ' + T('min') + ' ' + (sec % 60) + ' ' + T('sec'); }
 
+/* ---------- question-bank validation (runs once at load; invalid questions are removed, not shown) ---------- */
+const BANK_REPORT = { checked: 0, removed: [], warnings: [] };
+function validateBank() {
+  const seen = new Set(), keep = [], TYPES = ['mcq', 'tf', 'wwyd', 'case', 'mistake', 'calc', 'match'];
+  BANK.forEach(q => {
+    const p = [], w = [];
+    if (!q.id || seen.has(q.id)) p.push('missing or duplicate id');
+    if (!SUBJECTS.find(s => s.id === q.subject)) p.push('unknown subject');
+    if (!SECTIONS[q.part]) p.push('unknown section');
+    if (TYPES.indexOf(q.type) < 0) p.push('unknown type');
+    if (![1, 2, 3].includes(q.level)) p.push('bad level');
+    if (!q.q || !q.q.en || !q.e || !q.e.en) p.push('missing question or explanation');
+    if (q.q && !q.q.hi) w.push('no Hindi question'); if (q.e && !q.e.hi) w.push('no Hindi explanation');
+    if (q.type === 'match') {
+      if (!q.pairs || !q.pairs.en || q.pairs.en.length < 2) p.push('bad pairs');
+      else if (q.pairs.hi && q.pairs.hi.length !== q.pairs.en.length) p.push('Hindi pairs count differs');
+    } else {
+      const n = q.o && q.o.en ? q.o.en.length : 0;
+      if (n < 2) p.push('fewer than 2 options');
+      else {
+        if (!Number.isInteger(q.a) || q.a < 0 || q.a >= n) p.push('answer index out of range');
+        if (q.o.hi && q.o.hi.length !== n) p.push('Hindi option count differs');
+        if (new Set(q.o.en).size !== n) p.push('duplicate options');
+      }
+    }
+    if (q.w) Object.keys(q.w).forEach(l => { const m = q.w[l]; if (m && typeof m === 'object') Object.keys(m).forEach(k => { if (!(+k >= 0 && q.o && q.o.en && +k < q.o.en.length)) p.push('why-wrong note (' + l + ') on invalid option ' + k); }); });
+    if (p.length) BANK_REPORT.removed.push({ id: q.id, problems: p }); else { seen.add(q.id); keep.push(q); }
+    if (w.length) BANK_REPORT.warnings.push({ id: q.id, problems: w });
+    BANK_REPORT.checked++;
+  });
+  BANK.length = 0; keep.forEach(q => BANK.push(q));
+}
+validateBank();
+
 /* ===================== PART 6 – USER INTERFACE ===================== */
 /* ---- storage (localStorage; falls back to memory if the browser blocks it) ---- */
-function defaultStore() { return { v: 1, lang: 'en', name: '', rate: 0.9, voice: '', level: 0, history: [], qs: {}, wrong: {}, daily: {}, best: null, bestStreak: 0, points: 0, badges: {} }; }
-let store = defaultStore(), memOnly = false;
-function loadStore() { try { const s = localStorage.getItem(LS_KEY); if (s) store = Object.assign(defaultStore(), JSON.parse(s)); } catch (e) { memOnly = true; } }
+const SCHEMA = 2;
+function defaultStore() { return { v: SCHEMA, lang: 'en', name: '', rate: 0.9, voice: '', level: 0, history: [], qs: {}, wrong: {}, earned: {}, bookmarks: {}, daily: {}, best: null, bestStreak: 0, points: 0, badges: {} }; }
+let store = defaultStore(), memOnly = false, corruptNote = false;
+/* Validates and rebuilds a store from untrusted data (saved progress or an imported file). Returns null if unusable. */
+function cleanStore(o) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+  const s = defaultStore(), num = (v, lo, hi, d) => (typeof v === 'number' && isFinite(v)) ? Math.max(lo, Math.min(hi, v)) : d;
+  const isObj = v => v && typeof v === 'object' && !Array.isArray(v), keys = v => isObj(v) ? Object.keys(v).slice(0, 5000).filter(k => k.length <= 80) : [];
+  s.lang = LANGS[o.lang] ? o.lang : 'en'; s.name = typeof o.name === 'string' ? o.name.slice(0, 40) : '';
+  s.rate = num(o.rate, 0.4, 2, 0.9); s.voice = typeof o.voice === 'string' ? o.voice.slice(0, 200) : '';
+  s.level = [0, 1, 2, 3].includes(o.level) ? o.level : 0;
+  s.points = Math.round(num(o.points, 0, 1e7, 0)); s.bestStreak = Math.round(num(o.bestStreak, 0, 1e5, 0));
+  const lab = l => (isObj(l) && typeof l.en === 'string') ? { en: l.en.slice(0, 200), hi: typeof l.hi === 'string' ? l.hi.slice(0, 200) : l.en.slice(0, 200) } : { en: 'Quiz', hi: 'क्विज़' };
+  if (Array.isArray(o.history)) s.history = o.history.filter(h => isObj(h) && typeof h.d === 'number' && typeof h.pct === 'number').slice(0, 100)
+    .map(h => ({ d: h.d, mode: String(h.mode || '').slice(0, 30), label: lab(h.label), total: num(h.total, 0, 1000, 0), att: num(h.att, 0, 1000, 0), cor: num(h.cor, 0, 1000, 0), marks: num(h.marks, 0, 1000, 0), max: num(h.max, 0, 1000, 0), pct: num(h.pct, 0, 100, 0), secs: num(h.secs, 0, 1e6, 0) }));
+  keys(o.qs).forEach(k => { const x = o.qs[k]; if (!isObj(x)) return; const a = Math.round(num(x.a, 0, 1e6, 0)), c = Math.min(a, Math.round(num(x.c, 0, 1e6, 0))); s.qs[k] = { a, c, s: String(x.s || '').slice(0, 20), p: String(x.p || '').slice(0, 20), t: String(x.t || '').slice(0, 20) }; });
+  ['wrong', 'earned', 'bookmarks'].forEach(f => keys(o[f]).forEach(k => { if (o[f][k]) s[f][k] = 1; }));
+  keys(o.daily).forEach(k => { const x = o.daily[k]; if (/^\d{4}-\d{2}-\d{2}$/.test(k) && isObj(x)) s.daily[k] = { pct: num(x.pct, 0, 100, 0), marks: num(x.marks, 0, 1000, 0), max: num(x.max, 0, 1000, 0), cor: num(x.cor, 0, 1000, 0), total: num(x.total, 0, 1000, 0) }; });
+  keys(o.badges).forEach(k => { if (BADGES.some(b => b.id === k) && typeof o.badges[k] === 'number') s.badges[k] = o.badges[k]; });
+  if (isObj(o.best) && typeof o.best.pct === 'number') s.best = { pct: num(o.best.pct, 0, 100, 0), marks: num(o.best.marks, 0, 1000, 0), max: num(o.best.max, 0, 1000, 0), d: num(o.best.d, 0, 1e15, 0), label: lab(o.best.label) };
+  if (!isObj(o.earned)) Object.keys(s.qs).forEach(k => { if (s.qs[k].c > 0) s.earned[k] = 1; });   /* progress saved by version 1: no points are re-awarded for questions already solved */
+  return s;
+}
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      let p = null; try { p = JSON.parse(raw); } catch (e) { }
+      const c = cleanStore(p);
+      if (c) store = c; else { corruptNote = true; try { localStorage.setItem(LS_KEY + '.corrupt', raw); } catch (e) { } }
+    }
+  } catch (e) { memOnly = true; }
+}
 function saveStore() { try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) { memOnly = true; } }
 const T = k => { const l = UI[store.lang]; return (l && l[k] != null) ? l[k] : (UI.en[k] != null ? UI.en[k] : k); };
 const X = o => tpick(o, store.lang);
 const $ = id => document.getElementById(id);
 
 /* ---- state ---- */
-let S = { screen: 'home', quiz: null, setupMode: 'subject', setup: { subjects: ['BM'], part: '', count: 10 }, review: null, result: null, trainer: null, tsetup: { subjects: ['BM', 'BK'], count: 10, n: 20 }, matchSel: [], micMsg: '', lastCfg: null, modal: null };
+let S = { screen: 'home', quiz: null, setupMode: 'subject', setup: { subjects: ['BM'], part: '', count: 10 }, review: null, result: null, trainer: null, tsetup: { subjects: ['BM', 'BK'], count: 10, n: 20, level: 0, part: '' }, matchSel: [], micMsg: '', lastCfg: null, modal: null, len: null, tfont: 0 };
 const MODES = [
   { id: 'quick', icon: '⚡', k: 'mQuick', n: 10 }, { id: 'subject', icon: '📚', k: 'mSubject', setup: true }, { id: 'chapter', icon: '📖', k: 'mChapter', setup: true },
   { id: 'full', icon: '📝', k: 'mFull', n: 50 }, { id: 'daily', icon: '📅', k: 'mDaily', n: 10 }, { id: 'acc', icon: '🧾', k: 'mAcc', n: 10, tag: 'acc' },
-  { id: 'dec', icon: '🧭', k: 'mDec', n: 10, tag: 'dec' }, { id: 'rev', icon: '🔁', k: 'mRev' }, { id: 'random', icon: '🎲', k: 'mRandom', n: 15 }
+  { id: 'dec', icon: '🧭', k: 'mDec', n: 10, tag: 'dec' }, { id: 'rev', icon: '🔁', k: 'mRev' }, { id: 'book', icon: '★', k: 'mBook' }, { id: 'random', icon: '🎲', k: 'mRandom', n: 15 }
 ];
 const TYPE_KEY = { mcq: 'typeMcq', tf: 'typeTf', wwyd: 'typeWwyd', case: 'typeCase', mistake: 'typeMistake', calc: 'typeCalc', match: 'typeMatch' };
 const app = () => $('app');
@@ -1047,6 +1279,10 @@ function toast(msg, ms) { const t = $('toast'); t.textContent = msg; t.classList
 function keepScroll(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
 function fmtDate(ts) { return new Date(ts).toLocaleDateString(store.lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
 function rnd(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+const LENS = [5, 10, 15, 20, 'all'];
+function lenChips(cur, act) { return `<div class="choice" role="group" aria-label="${T('len')}">` + LENS.map(v => `<button data-act="${act}" data-v="${v}" aria-pressed="${cur === v}">${v === 'all' ? T('lenAll') : v}</button>`).join('') + '</div>'; }
+/* 'all' means every static question that matches (never more than 100); fresh practice questions are only used when there are none */
+function resolveCount(c, f) { if (c !== 'all') return { count: c, f }; const n = poolFor(f || {}).length; return n ? { count: Math.min(n, 100), f: Object.assign({}, f, { genShare: 0 }) } : { count: 20, f }; }
 function labelObj(cfg) {
   if (cfg.labelKey) return { en: UI.en[cfg.labelKey], hi: UI.hi[cfg.labelKey] };
   const o = {}; Object.keys(LANGS).forEach(l => { o[l] = (cfg.labelObjs || []).map(x => tpick(x, l)).join(' + '); }); return o;
@@ -1136,6 +1372,7 @@ const SCREENS = {};
 function render() {
   document.documentElement.lang = store.lang;
   document.body.classList.toggle('big-mode', S.screen === 'trainer');
+  document.documentElement.style.fontSize = S.screen === 'trainer' && S.tfont ? (100 + S.tfont * 12) + '%' : '';
   app().innerHTML = header() + '<main class="wrap" id="main" tabindex="-1">' + (SCREENS[S.screen] || SCREENS.home)() + '</main>' + footer();
   renderModal(); updTTS();
 }
@@ -1161,7 +1398,9 @@ SCREENS.home = function () {
     <button class="tile" data-act="progress"><span class="ic">📊</span><span><b>${T('myProgress')}</b></span></button>
     <button class="tile" data-act="formulas"><span class="ic">📐</span><span><b>${T('formulas')}</b></span></button>
     <button class="tile" data-act="help"><span class="ic">❓</span><span><b>${T('instructions')}</b></span></button>
-    <button class="tile" data-act="trainer"><span class="ic">🎓</span><span><b>${T('trainerMode')}</b></span></button></div>
+    <button class="tile" data-act="trainer"><span class="ic">🎓</span><span><b>${T('trainerMode')}</b></span></button>
+    <button class="tile" data-act="sim"><span class="ic">🎮</span><span><b>${T('simTitle')}</b><small>${T('simD')}</small></span></button>
+    <button class="tile" data-act="settings"><span class="ic">⚙</span><span><b>${T('settingsTitle')}</b></span></button></div>
   <div class="sec-t"><h2>🎯 ${T('specialChallenges')}</h2></div><div class="grid">${ch}</div>
   <div class="sec-t"><h2>📚 ${T('subjects')}</h2></div><div class="grid">${subj}</div>
   <details style="margin-top:12px"><summary>${T('moreSubjects')}</summary><div class="grid" style="margin-top:8px">${moreH}</div></details>
@@ -1175,15 +1414,21 @@ SCREENS.modes = function () {
   const tiles = MODES.map(m => {
     let desc = T(m.k + 'D'), dis = false;
     if (m.id === 'rev') { desc += ' (' + nrev + ')'; dis = nrev === 0; }
+    if (m.id === 'book') { const nb = Object.keys(store.bookmarks).length; desc += ' (' + nb + ')'; dis = nb === 0; }
     if (m.id === 'daily' && store.daily[dk]) desc = '✅ ' + T('dailyDone');
     if (m.tag && countFor({ tag: m.tag }) < 3) dis = true;
     return `<button class="tile" data-act="mode" data-id="${m.id}" ${dis ? 'disabled' : ''}><span class="ic">${m.icon}</span><span><b>${T(m.k)}</b><small>${desc}</small></span></button>`;
   }).join('');
   return `<button class="btn ghost sm noprint" data-act="home">${T('back')}</button><h2 style="margin-top:12px">${T('chooseMode')}</h2>
-  <div class="card"><b>${T('difficulty')}</b><div style="margin-top:8px">${levelChips()}</div></div><div class="grid">${tiles}</div>`;
+  <div class="card"><b>${T('difficulty')}</b><div style="margin-top:8px">${levelChips()}</div><b style="display:block;margin-top:12px">${T('len')}</b><div style="margin-top:8px">${lenChips(S.len, 'len')}</div></div><div class="grid">${tiles}</div>`;
 };
 
 /* ---- SETUP (subject-wise / chapter-wise) ---- */
+function setupFilter() {
+  const st = S.setup;
+  if (S.setupMode === 'subject') return { subjects: st.subjects.slice(), level: store.level };
+  const f = { level: store.level }; if (/^ch\d+$/.test(st.part)) f.chNo = +st.part.slice(2); else if (st.part) f.part = st.part; return f;
+}
 SCREENS.setup = function () {
   const m = S.setupMode, st = S.setup;
   let body = '';
@@ -1192,18 +1437,19 @@ SCREENS.setup = function () {
     body += `<h3>${T('chooseSubjects')}</h3><button class="btn sm ghost" data-act="setupAll">${T('selectAll')}</button><div style="margin-top:10px">` + act.map(s => `<label class="chk ${st.subjects.includes(s.id) ? 'on' : ''}"><input type="checkbox" data-chg="setupSubj" value="${s.id}" ${st.subjects.includes(s.id) ? 'checked' : ''}><span>${s.icon} <b>${X(s.name)}</b></span></label>`).join('') + '</div>';
   } else {
     const parts = sectionsFor([]);
-    body += `<h3>${T('chooseChapter')}</h3>` + parts.map(p => {
+    body += `<h3>${T('topicSections')}</h3>` + parts.map(p => {
       const n = countFor({ part: p, level: store.level || 0 });
       return `<label class="chk ${st.part === p ? 'on' : ''}"><input type="radio" name="part" data-chg="setupPart" value="${p}" ${st.part === p ? 'checked' : ''} ${n ? '' : 'disabled'}><span><b>${X(SECTIONS[p])}</b><br><small class="hint">${n}${GEN_IDS.some(id => GEN[id].sec === p) ? '+' : ''} ${T('available')}</small></span></label>`;
     }).join('');
+    const chs = CHAPTERS.map(c => ({ c, n: poolFor({ chNo: c.no, level: store.level || 0 }).length }));
+    body += `<details style="margin-top:12px"${st.part && /^ch/.test(st.part) ? ' open' : ''}><summary><b>📖 ${T('chBook')}</b> (${chs.filter(x => x.n).length}/${CHAPTERS.length})</summary><p class="hint">${T('chBookNote')}</p>` +
+      chs.map(x => `<label class="chk ${st.part === 'ch' + x.c.no ? 'on' : ''}" ${x.n ? '' : 'style="opacity:.55"'}><input type="radio" name="part" data-chg="setupPart" value="ch${x.c.no}" ${st.part === 'ch' + x.c.no ? 'checked' : ''} ${x.n ? '' : 'disabled'}><span><b>${x.c.no}. ${esc(X(x.c.title))}</b><br><small class="hint">${x.n ? x.n + ' ' + T('available') : T('chNoQ')}</small></span></label>`).join('') + '</details>';
   }
-  const counts = (m === 'subject' ? [10, 20, 25] : [5, 10, 20]);
-  const f = m === 'subject' ? { subjects: st.subjects, level: store.level } : { part: st.part, level: store.level };
-  const avail = (m === 'subject' && !st.subjects.length) || (m === 'chapter' && !st.part) ? 0 : countFor(f);
+  const avail = (m === 'subject' && !st.subjects.length) || (m === 'chapter' && !st.part) ? 0 : countFor(setupFilter());
   return `<button class="btn ghost sm noprint" data-act="start">${T('back')}</button><h2 style="margin-top:12px">${T(m === 'subject' ? 'mSubject' : 'mChapter')}</h2>
   <div class="card">${body}</div>
-  <div class="card"><b>${T('difficulty')}</b><div style="margin:8px 0 14px">${levelChips()}</div><b>${T('howMany')}</b>
-  <div class="choice" style="margin-top:8px">${counts.map(c => `<button data-act="setupCount" data-v="${c}" aria-pressed="${st.count === c}">${c}</button>`).join('')}</div>
+  <div class="card"><b>${T('difficulty')}</b><div style="margin:8px 0 14px">${levelChips()}</div><b>${T('len')}</b>
+  <div style="margin-top:8px">${lenChips(st.count, 'setupCount')}</div>
   <p class="hint">${avail} ${T('available')}</p></div>
   <button class="btn acc big" data-act="setupGo" ${avail ? '' : 'disabled'}>${T('start')} ▶</button>`;
 };
@@ -1216,19 +1462,23 @@ function startMode(id) {
     return go('setup');
   }
   if (id === 'rev') {
-    const ids = Object.keys(store.wrong).filter(i => resolveQ(i)).slice(0, 20);
+    const ids = Object.keys(store.wrong).filter(i => resolveQ(i)).slice(0, typeof S.len === 'number' ? S.len : 20);
     if (!ids.length) return toast(T('noRevision'));
     return startQuiz({ mode: 'rev', labelKey: 'mRev', ids });
   }
+  if (id === 'book') {
+    const ids = Object.keys(store.bookmarks).filter(i => resolveQ(i)); if (!ids.length) return toast(T('noQuestions'));
+    return startQuiz({ mode: 'book', labelKey: 'mBook', ids: typeof S.len === 'number' ? ids.slice(0, S.len) : ids.slice(0, 100) });
+  }
   if (id === 'daily') return startQuiz({ mode: 'daily', labelKey: 'mDaily', count: 10, daily: true });
   const f = { level: lvl }; if (m.tag) f.tag = m.tag;
-  startQuiz({ mode: id, labelKey: m.k, filter: f, count: m.n });
+  startQuiz({ mode: id, labelKey: m.k, filter: f, count: S.len || m.n });
 }
 function startQuiz(cfg) {
   let qs, list;
   if (cfg.ids) { qs = cfg.ids.map(resolveQ).filter(Boolean); list = qs.map(q => prep(q, Math.random)); }
   else if (cfg.daily) { const r = mulberry32(hashStr('daily-' + dateKey())); qs = assemble({}, cfg.count, r); list = qs.map(q => prep(q, r)); }
-  else { qs = assemble(cfg.filter || {}, cfg.count); list = qs.map(q => prep(q, Math.random)); }
+  else { const rc = resolveCount(cfg.count, cfg.filter || {}); qs = assemble(rc.f, rc.count); list = qs.map(q => prep(q, Math.random)); }
   if (!list.length) { toast(T('noQuestions')); return; }
   S.quiz = { cfg, mode: cfg.mode, list, ans: [], idx: 0, t0: Date.now(), streak: 0, bestStreak: 0 };
   S.lastCfg = cfg; S.matchSel = []; S.micMsg = ''; go('quiz');
@@ -1275,7 +1525,7 @@ function explBlocks(inst, a, ok) {
 }
 function feedbackHTML(inst, a) {
   if (!a) return ''; const qz = S.quiz, q = inst.q;
-  if (a.ok) return `<div class="fb ok" role="status"><div class="big">✅ ${T('correct')}</div><p>${rnd(T('praise'))}</p><p><b>${T('plusMarks')} ${a.marks} ${a.marks === 1 ? T('mark') : T('marks')}</b>${qz.streak >= 3 ? ' · 🔥 ' + qz.streak + ' ' + T('streakMsg') : ''}</p></div>` + explBlocks(inst, a, true);
+  if (a.ok) return `<div class="fb ok" role="status"><div class="big">✅ ${T('correct')}</div><p>${rnd(T('praise'))}</p><p><b>${T('plusMarks')} ${a.marks} ${a.marks === 1 ? T('mark') : T('marks')}</b> · <small>${a.pts ? '⭐ +' + a.pts + ' ' + T('pointsGot') : T('pointsNone')}</small>${qz.streak >= 3 ? ' · 🔥 ' + qz.streak + ' ' + T('streakMsg') : ''}</p></div>` + explBlocks(inst, a, true);
   let h = `<div class="fb bad" role="alert"><div class="big">❌ ${T('incorrect')}</div>`;
   if (q.type !== 'match' && a.chosen != null) h += `<p>${T('youSelected')}: <b>${esc(optTexts(inst, store.lang)[a.chosen])}</b></p>`;
   h += `<p>${a.revealed ? T('noMarksRev') : T('noMarks') + ' ' + rnd(T('keep'))}</p>`;
@@ -1300,6 +1550,7 @@ SCREENS.quiz = function () {
      <button class="btn sm ghost" data-act="ttsStop">${T('stop')}</button>
      ${q.type !== 'match' && !a ? `<button class="btn sm acc mic" id="micBtn" data-act="mic">${T('speakAns')}</button>` : ''}
      <button class="btn sm ghost" data-act="formulas">${T('formulasShort')}</button>
+     <button class="btn sm ghost" data-act="bm" aria-pressed="${!!store.bookmarks[q.id]}">${store.bookmarks[q.id] ? T('bookmarked') : T('bookmark')}</button>
    </div>
    <div class="hint" id="ttsMsg" aria-live="polite"></div><div class="hint" id="micMsg" aria-live="polite">${esc(S.micMsg || '')}</div>
    <details class="noprint"><summary>⚙ ${T('voiceSettings')}</summary>
@@ -1309,14 +1560,14 @@ SCREENS.quiz = function () {
    <div id="fb" aria-live="assertive">${feedbackHTML(inst, a)}</div>
   </div>
   ${a ? `<div class="sticky-next noprint"><button class="btn acc big" data-act="next">${last ? T('finish') : T('next')}</button></div>` : ''}
-  <div class="row noprint" style="justify-content:center"><button class="btn ghost sm" data-act="end">${T('endQuiz')}</button></div>`;
+  <div class="row noprint" style="justify-content:center"><button class="btn ghost sm" data-act="end">${T('endQuiz')}</button><button class="btn ghost sm" data-act="exitQuiz">${T('exitMenu')}</button></div>`;
 };
 function recordAnswer(chosen) {
   const qz = S.quiz, i = qz.idx; if (!qz || qz.ans[i]) return;
   const inst = qz.list[i], ok = isRight(inst, chosen), marks = ok ? (inst.q.marks || 1) : 0;
-  qz.ans[i] = { chosen, ok, revealed: false, marks };
-  if (ok) { qz.streak++; qz.bestStreak = Math.max(qz.bestStreak, qz.streak); store.points += 10 + (qz.streak >= 3 ? 5 : 0); } else qz.streak = 0;
-  const sid = inst.q.gen ? 'GEN-' + inst.q.tid : inst.q.id;
+  const sid = inst.q.gen ? 'GEN-' + inst.q.tid : inst.q.id; let pts = 0;
+  if (ok) { qz.streak++; qz.bestStreak = Math.max(qz.bestStreak, qz.streak); if (!store.earned[sid]) { pts = 10 + (qz.streak >= 3 ? 5 : 0); store.points += pts; store.earned[sid] = 1; } } else qz.streak = 0;
+  qz.ans[i] = { chosen, ok, revealed: false, marks, pts };
   const st = store.qs[sid] || (store.qs[sid] = { a: 0, c: 0, s: inst.q.subject, p: inst.q.part, t: inst.q.type });
   st.a++; if (ok) st.c++;
   if (ok) delete store.wrong[inst.q.id]; else store.wrong[inst.q.id] = 1;
@@ -1346,10 +1597,35 @@ function finishQuiz() {
 }
 
 /* ---- RESULT ---- */
+function groupName(key) {
+  const k = key.slice(2);
+  if (key[0] === 'c') return k + '. ' + X(chapterTitle(+k) || k);
+  return key[0] === 's' ? subjName(k) : X(SECTIONS[k] || k);
+}
+function weakList(s) { return s.groups.filter(g => g.att > 0 && g.max > 0 && g.marks / g.max < 0.6).sort((a, b) => a.marks / a.max - b.marks / b.max); }
+function downloadText(name, text, mime) {
+  const b = new Blob([text], { type: mime || 'text/plain;charset=utf-8' }), u = URL.createObjectURL(b), a = document.createElement('a');
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+}
+function reportText() {
+  const R = S.result, s = R.sum, qz = S.quiz, L = store.lang, ln = [];
+  ln.push(T('appName') + ' – ' + T('result'), '='.repeat(40));
+  if (store.name) ln.push(T('yourName') + ': ' + store.name);
+  ln.push(T('category') + ': ' + X(R.label), T('date') + ': ' + fmtDate(Date.now()), '',
+    T('totalQ') + ': ' + s.total, T('attempted') + ': ' + s.attempted, T('unanswered') + ': ' + s.unanswered, T('correctAns') + ': ' + s.correct, T('wrongAns') + ': ' + s.wrong,
+    T('marksObt') + ': ' + s.marks + ' / ' + s.max, T('percent') + ': ' + s.pct + '%', T('timeTaken') + ': ' + fmtTime(s.secs, T), '', T('topicPerf') + ':');
+  s.groups.forEach(g => ln.push('  - ' + groupName(g.key) + ': ' + g.marks + '/' + g.max + ' (' + (g.max ? Math.round(g.marks / g.max * 100) : 0) + '%)'));
+  ln.push('', T('weakAreas') + ':'); const w = weakList(s);
+  if (w.length) w.forEach(g => ln.push('  - ' + groupName(g.key))); else ln.push('  ' + T('noRecommend'));
+  ln.push('', T('viewAll') + ':');
+  qz.list.forEach((inst, i) => { const a = qz.ans[i], q = inst.q; ln.push((i + 1) + '. ' + X(q.q) + '\n   ' + (a ? (a.ok ? '✔ ' + T('correctTag') : '✘ ' + T('wrongTag')) : '– ' + T('notAnswered'))); });
+  ln.push('', T('credit') + ' · anilrajhor@gmail.com');
+  return ln.join('\n');
+}
 SCREENS.result = function () {
   const R = S.result, qz = S.quiz; if (!R || !qz) return SCREENS.home();
   const s = R.sum, perf = T('perf')[perfIndex(s.pct)], st = starsFor(s.pct), lv = levelInfo(store.points);
-  const groups = s.groups.map(g => { const nm = g.key[0] === 's' ? subjName(g.key.slice(2)) : X(SECTIONS[g.key.slice(2)] || g.key.slice(2)); const p = g.max ? Math.round(g.marks / g.max * 100) : 0; return `<tr><td>${esc(nm)}</td><td>${g.cor}/${g.att}</td><td>${g.marks}/${g.max}</td><td style="min-width:90px">${bar(p, p < 50 ? 'r' : p < 75 ? 'w' : '')}<small>${p}%</small></td></tr>`; }).join('');
+  const groups = s.groups.map(g => { const nm = groupName(g.key); const p = g.max ? Math.round(g.marks / g.max * 100) : 0; return `<tr><td>${esc(nm)}</td><td>${g.cor}/${g.att}</td><td>${g.marks}/${g.max}</td><td style="min-width:90px">${bar(p, p < 50 ? 'r' : p < 75 ? 'w' : '')}<small>${p}%</small></td></tr>`; }).join('');
   const bd = R.newB.length ? `<div class="card"><h3>🎖️ ${T('newBadges')}</h3>${R.newB.map(b => `<span class="badge">${b.icon} ${X(b.name)}</span>`).join('')}</div>` : '';
   return `<div class="card" id="scorecard"><div class="pr-only"><h2>${T('appName')} – ${T('result')}</h2></div>
    <div style="text-align:center"><div class="stars" aria-label="${st}/3">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div><div class="score">${s.pct}%</div><h2>${perf}</h2>
@@ -1358,17 +1634,20 @@ SCREENS.result = function () {
    <table><tbody>
     ${store.name ? `<tr><th>${T('yourName')}</th><td>${esc(store.name)}</td></tr>` : ''}
     <tr><th>${T('category')}</th><td>${esc(X(R.label))}</td></tr><tr><th>${T('date')}</th><td>${fmtDate(Date.now())}</td></tr>
-    <tr><th>${T('totalQ')}</th><td>${s.total}</td></tr><tr><th>${T('attempted')}</th><td>${s.attempted}</td></tr>
+    <tr><th>${T('totalQ')}</th><td>${s.total}</td></tr><tr><th>${T('attempted')}</th><td>${s.attempted}</td></tr><tr><th>${T('unanswered')}</th><td>${s.unanswered}</td></tr>
     <tr><th>${T('correctAns')}</th><td class="ans-ok">✅ ${s.correct}</td></tr><tr><th>${T('wrongAns')}</th><td class="ans-bad">❌ ${s.wrong}</td></tr>
     <tr><th>${T('marksObt')}</th><td><b>${s.marks}</b></td></tr><tr><th>${T('maxMarks')}</th><td>${s.max}</td></tr>
     <tr><th>${T('percent')}</th><td><b>${s.pct}%</b></td></tr><tr><th>${T('perfLevel')}</th><td>${perf}</td></tr>
     <tr><th>${T('timeTaken')}</th><td>${fmtTime(s.secs, T)}</td></tr></tbody></table>
    <p class="hint">${T('marksVsCorrect')}</p>
-   ${groups ? `<h3 style="margin-top:14px">${T('subjectWise')}</h3><table><tbody>${groups}</tbody></table>` : ''}</div>
+   ${groups ? `<h3 style="margin-top:14px">${T('topicPerf')}</h3><table><tbody>${groups}</tbody></table>` : ''}
+   <h3 style="margin-top:14px">${T('weakAreas')}</h3>${weakList(s).length ? `<ul>${weakList(s).map(g => `<li>${esc(groupName(g.key))}: <b>${Math.round(g.marks / g.max * 100)}%</b></li>`).join('')}</ul><p><b>${T('recommended')}</b> ${T('recoBody')} ${weakList(s).map(g => esc(groupName(g.key))).join('; ')}</p>` : `<p class="hint">${T('noRecommend')}</p>`}</div>
   ${bd}<div class="card noprint"><span class="chip d">🏅 ${X(lv.cur.name)}</span> <span class="chip d">⭐ ${store.points} ${T('points')}</span>${lv.next ? bar(lv.pct) : ''}</div>
   <div class="grid noprint">
    <button class="btn pri" data-act="reviewWrong" ${s.wrong ? '' : 'disabled'}>🔍 ${T('reviewWrong')}</button>
+   <button class="btn ghost" data-act="reviewUnans" ${s.unanswered ? '' : 'disabled'}>❔ ${T('reviewUnans')}</button>
    <button class="btn ghost" data-act="reviewAll">✅ ${T('viewAll')}</button>
+   <button class="btn ghost" data-act="downloadReport">⬇ ${T('downloadReport')}</button>
    <button class="btn acc" data-act="retake">🔄 ${T('retake')}</button>
    <button class="btn ghost" data-act="start">📚 ${T('another')}</button>
    <button class="btn ghost" data-act="listenExpl" ${s.wrong ? '' : 'disabled'}>${T('listenExpl')}</button>
@@ -1397,12 +1676,43 @@ SCREENS.review = function () {
   }).join('');
   const wrongIds = rv.items.filter(x => x.a && !x.a.ok).map(x => x.inst.q.id);
   return `<div class="row noprint"><button class="btn ghost sm" data-act="backResult">${T('exitReview')}</button>${wrongIds.length ? `<button class="btn acc sm" data-act="retryWrong">🔁 ${T('tryAgain')} (${wrongIds.length})</button>` : ''}</div>
-  <h2 style="margin-top:12px">${rv.kind === 'wrong' ? T('reviewWrong') : T('viewAll')}</h2><div class="card">${items}</div><div class="hint" id="ttsMsg"></div>`;
+  <h2 style="margin-top:12px">${rv.kind === 'wrong' ? T('reviewWrong') : rv.kind === 'unans' ? T('reviewUnans') : T('viewAll')}</h2><div class="card">${items}</div><div class="hint" id="ttsMsg"></div>`;
 };
 function openReview(kind) {
   const qz = S.quiz;
-  const items = qz.list.map((inst, i) => ({ inst, a: qz.ans[i] })).filter(x => kind === 'all' ? true : (x.a && !x.a.ok));
+  const items = qz.list.map((inst, i) => ({ inst, a: qz.ans[i] })).filter(x => kind === 'all' ? true : kind === 'unans' ? !x.a : (x.a && !x.a.ok));
   S.review = { kind, items }; go('review');
+}
+
+/* ---- manage progress (export / import / clear) ---- */
+function manageHTML() {
+  const bad = BANK_REPORT.removed.length;
+  return `<div class="card noprint"><h3>💾 ${T('manage')}</h3><p class="hint">${T('storageNote')}</p><div class="grid">
+    <button class="btn pri" data-act="exportP">⬇ ${T('exportP')}</button><button class="btn pri" data-act="importP">⬆ ${T('importP')}</button>
+    <button class="btn ghost" data-act="clearHist">🗂 ${T('clearHist')}</button><button class="btn bad" data-act="clear">🗑️ ${T('clearProgress')}</button></div>
+    <input type="file" id="impFile" accept=".json,application/json" data-chg="impFile" style="display:none" aria-label="${T('importP')}"><p class="hint">${T('importHint')}</p></div>
+  <div class="card"><h3>⭐ ${T('rewardTitle')}</h3><ul>${T('rewardPolicy').map(x => `<li style="margin-bottom:6px">${x}</li>`).join('')}</ul></div>
+  <div class="note">🔎 ${T('contentCheck')}: ${bad ? bad + ' ' + T('contentBad') : BANK_REPORT.checked + ' ' + T('contentOk')}</div>`;
+}
+function exportProgress() {
+  const env = { app: 'mybusinessquiz', schema: SCHEMA, exported: new Date().toISOString(), data: store };
+  downloadText('mybusinessquiz-progress-' + dateKey() + '.json', JSON.stringify(env, null, 1), 'application/json');
+  toast(T('exported'));
+}
+function importFile(file) {
+  const bad = m => toast(T('importBad') + m, 6000);
+  if (!file) return; if (file.size > 2e6) return bad('file too large');
+  const fr = new FileReader();
+  fr.onerror = () => bad('cannot read');
+  fr.onload = () => {
+    let env; try { env = JSON.parse(fr.result); } catch (e) { return bad('not valid JSON'); }
+    if (!env || env.app !== 'mybusinessquiz' || typeof env.schema !== 'number') return bad('not a My Business Quiz progress file');
+    if (env.schema > SCHEMA) return bad('file is from a newer version');
+    const c = cleanStore(env.data); if (!c) return bad('progress data is damaged');
+    const msg = T('importConfirm') + '\n' + T('importSummary') + ': ' + c.history.length + ' ' + T('totalQuizzes') + ', ' + Object.keys(c.qs).length + ' ' + T('questions') + ', ' + c.points + ' ' + T('points') + '.';
+    askConfirm(msg, () => { c.lang = store.lang; store = c; saveStore(); toast(T('importOk')); render(); }, T('importYes'));
+  };
+  fr.readAsText(file);
 }
 
 /* ---- PROGRESS ---- */
@@ -1428,7 +1738,7 @@ SCREENS.progress = function () {
   <div class="card"><h3>🔁 ${T('toRevise')}: ${nrev}</h3><button class="btn pri" data-act="reviseNow" ${nrev ? '' : 'disabled'}>${T('reviseNow')}</button></div>
   <div class="card"><h3>📅 ${T('dailyRecord')}</h3><p><b>${T('dayStreak')}: ${streak} ${T('days')}</b></p><div class="row">${days.join('')}</div></div>
   <div class="card"><h3>${T('recent')}</h3>${recent ? `<table><tbody>${recent}</tbody></table>` : `<p class="hint">${T('none')}</p>`}</div>
-  <div class="note">${T('progressNote')}</div><button class="btn bad" data-act="clear">🗑️ ${T('clearProgress')}</button>`;
+  ${manageHTML()}`;
 };
 
 /* ---- HELP & SETTINGS ---- */
@@ -1440,19 +1750,22 @@ SCREENS.settings = function () {
   return `<button class="btn ghost sm" data-act="home">${T('back')}</button><h2 style="margin-top:12px">⚙ ${T('settingsTitle')}</h2>
   <div class="card"><label>${T('yourName')}<br><input type="text" data-chg="name" value="${esc(store.name)}" maxlength="40" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label></div>
   <div class="card"><b>${T('language')}</b><div class="row" style="margin-top:8px">${langs}</div></div>
-  <div class="card"><b>${T('clearProgress')}</b><p class="hint">${T('progressNote')}</p><button class="btn bad" data-act="clear">🗑️ ${T('clearProgress')}</button></div>`;
+  ${manageHTML()}`;
 };
 
 /* ---- TRAINER MODE ---- */
+function trainerFilter() { const t = S.tsetup, f = { subjects: t.subjects.slice(), level: t.level }; if (t.part) f.part = t.part; return f; }
 SCREENS.trainerSetup = function () {
-  const t = S.tsetup, act = activeSubjects();
-  const avail = countFor({ subjects: t.subjects });
-  return `<button class="btn ghost sm" data-act="home">${T('back')}</button><h2 style="margin-top:12px">🎓 ${T('trainerTitle')}</h2><div class="note">${T('trainerIntro')}</div>
-  <div class="card"><h3>${T('chooseSubjects')}</h3>${act.map(s => `<label class="chk ${t.subjects.includes(s.id) ? 'on' : ''}"><input type="checkbox" data-chg="tSubj" value="${s.id}" ${t.subjects.includes(s.id) ? 'checked' : ''}><span>${s.icon} <b>${X(s.name)}</b></span></label>`).join('')}</div>
-  <div class="card"><b>${T('howMany')}</b><div class="choice" style="margin:8px 0">${[5, 10, 15, 20].map(c => `<button data-act="tCount" data-v="${c}" aria-pressed="${t.count === c}">${c}</button>`).join('')}</div>
+  const t = S.tsetup, act = activeSubjects(), parts = sectionsFor(t.subjects);
+  const avail = countFor(trainerFilter());
+  const lv = `<div class="choice" role="group" aria-label="${T('tLevel')}">` + [0, 1, 2, 3].map(v => `<button data-act="tLevel" data-v="${v}" aria-pressed="${t.level === v}">${v ? T('lv' + v) : T('allLevels')}</button>`).join('') + '</div>';
+  return `<button class="btn ghost sm" data-act="home">${T('back')}</button><h2 style="margin-top:12px">🎓 ${T('trainerTitle')}</h2><div class="note">${T('trainerIntro')}</div><div class="note">${T('tNoteCentral')}</div>
+  <div class="card"><h3>${T('chooseSubjects')}</h3>${act.map(s => `<label class="chk ${t.subjects.includes(s.id) ? 'on' : ''}"><input type="checkbox" data-chg="tSubj" value="${s.id}" ${t.subjects.includes(s.id) ? 'checked' : ''}><span>${s.icon} <b>${X(s.name)}</b></span></label>`).join('')}
+   <label style="display:block;margin-top:10px"><b>${T('tSections')}</b><br><select data-chg="tPart" style="min-height:48px;width:100%;border:2px solid var(--line);border-radius:12px;padding:6px 12px"><option value="">${T('allLevels')}</option>${parts.map(p => `<option value="${p}" ${t.part === p ? 'selected' : ''}>${esc(X(SECTIONS[p]))}</option>`).join('')}</select></label></div>
+  <div class="card"><b>${T('tLevel')}</b><div style="margin:8px 0 14px">${lv}</div><b>${T('len')}</b><div style="margin:8px 0">${lenChips(t.count, 'tCount')}</div>
   <label><b>${T('participants')}</b><br><input type="number" min="1" max="500" value="${t.n}" data-chg="tN" style="min-height:48px;width:140px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label>
   <p class="hint">${avail} ${T('available')}</p></div>
-  <button class="btn acc big" data-act="tStart" ${t.subjects.length ? '' : 'disabled'}>${T('startTrainer')} ▶</button>`;
+  <button class="btn acc big" data-act="tStart" ${t.subjects.length && avail ? '' : 'disabled'}>${T('startTrainer')} ▶</button>`;
 };
 SCREENS.trainer = function () {
   const tr = S.trainer; if (!tr) return SCREENS.trainerSetup();
@@ -1460,22 +1773,25 @@ SCREENS.trainer = function () {
   let body;
   if (q.type === 'match') body = pairsOf(q, L).map((p, i) => `<div class="mrow"><b>${i + 1}. ${esc(p[0])}</b>${tr.shown ? `<span class="ans-ok">→ ${esc(p[1])}</span>` : ''}</div>`).join('') + (tr.shown ? '' : `<div class="card" style="margin-top:10px">${texts.map((t, k) => `<div>${letter(k)}. ${esc(t)}</div>`).join('')}</div>`);
   else body = `<div class="opts ${q.type === 'tf' ? 'tfrow' : ''}">` + texts.map((t, k) => `<div class="opt ${tr.shown && k === inst.ansPos ? 'ok' : ''}">${q.type === 'tf' ? '' : `<span class="ltr">${letter(k)}</span>`}<span class="otx">${esc(t)}</span><span class="st">${tr.shown && k === inst.ansPos ? '✅ ' + T('correctTag') : ''}</span></div>`).join('') + '</div>';
-  return `<div class="card"><div class="qhead"><span>${T('question')} ${tr.idx + 1} ${T('of')} ${tr.list.length}</span><button class="btn sm ghost noprint" data-act="tExit">${T('exitTrainer')}</button></div>${bar((tr.idx + (tr.shown ? 1 : 0)) / tr.list.length * 100)}
+  return `<div><div class="card"><div class="qhead"><span>${T('question')} ${tr.idx + 1} ${T('of')} ${tr.list.length}</span><span class="noprint"><button class="btn sm ghost" data-act="tFont" data-v="-1" aria-label="${T('tSmaller')}">${T('tSmaller')}</button> <button class="btn sm ghost" data-act="tFont" data-v="1" aria-label="${T('tBigger')}">${T('tBigger')}</button> <button class="btn sm ghost" data-act="tExit">${T('exitTrainer')}</button></span></div>${bar((tr.idx + (tr.shown ? 1 : 0)) / tr.list.length * 100)}
    <div class="qtxt">${esc(X(q.q))}</div>
    <div class="tools noprint"><button class="btn sm pri" data-act="tListen">${T('hearQ')}</button><button class="btn sm ghost" id="ttsPause" data-act="ttsPause" disabled>${T('pause')}</button><button class="btn sm ghost" data-act="ttsStop">${T('stop')}</button></div><div class="hint" id="ttsMsg"></div>
    ${body}
    ${tr.shown ? `<div class="expl"><h4>💡 ${T('explanation')}</h4>${esc(X(q.e))}</div>${q.c ? `<div class="expl calc"><h4>🧮 ${T('calc')}</h4>${esc(X(q.c))}</div>` : ''}
     <div class="card" style="margin-top:12px"><b>${T('howManyRight')}</b><div class="row" style="margin-top:8px"><button class="btn ghost" data-act="tDec" aria-label="−">−</button><input type="number" id="tRight" min="0" max="${tr.n}" value="${tr.right[tr.idx] || 0}" data-chg="tRight" style="font-size:1.6rem;width:110px;text-align:center;min-height:56px;border:2px solid var(--line);border-radius:12px"><button class="btn ghost" data-act="tInc" aria-label="+">+</button><span class="hint">/ ${tr.n}</span></div></div>
-    <div style="margin-top:12px"><button class="btn acc big" data-act="tNext">${last ? T('finish') : T('trainerNext') + ' ➜'}</button></div>`
-    : `<div style="margin-top:14px"><button class="btn pri big" data-act="tShow">👁 ${T('showAnswer')}</button></div>`}</div>`;
+    <div class="row noprint" style="margin-top:12px">${tr.idx > 0 ? `<button class="btn ghost big" data-act="tPrev">${T('tPrev')}</button>` : ''}<button class="btn ghost big" data-act="tHide">🙈 ${T('tHide')}</button><button class="btn acc big" data-act="tNext">${last ? T('finish') : T('trainerNext') + ' ➜'}</button></div>`
+    : `<div class="row noprint" style="margin-top:14px">${tr.idx > 0 ? `<button class="btn ghost big" data-act="tPrev">${T('tPrev')}</button>` : ''}<button class="btn pri big" data-act="tShow">👁 ${T('showAnswer')}</button></div>`}</div></div>`;
 };
 SCREENS.trainerResult = function () {
-  const tr = S.trainer, n = tr.n, Q = tr.list.length, tot = tr.right.reduce((s, x) => s + (x || 0), 0), poss = n * Q, pct = poss ? Math.round(tot / poss * 1000) / 10 : 0;
-  const rows = tr.list.map((inst, i) => { const r = tr.right[i] || 0, p = Math.round(r / n * 100); return `<tr><td>${i + 1}</td><td>${esc(X(inst.q.q)).slice(0, 90)}${X(inst.q.q).length > 90 ? '…' : ''}</td><td>${r}/${n}</td><td style="min-width:80px">${bar(p, p < 50 ? 'r' : p < 75 ? 'w' : '')}<small>${p}%</small></td></tr>`; }).join('');
+  const tr = S.trainer, n = tr.n, Q = tr.list.length, tot = tr.right.reduce((s, x) => s + (x || 0), 0), poss = n * Q, pct = poss ? Math.round(tot / poss * 1000) / 10 : 0, L = store.lang;
+  const rows = tr.list.map((inst, i) => { const r = tr.right[i] || 0, p = Math.round(r / n * 100), q = inst.q; const ans = q.type === 'match' ? pairsOf(q, L).map(x => x[0] + ' → ' + x[1]).join('; ') : letter(inst.ansPos) + '. ' + correctText(inst, L);
+    return `<tr><td>${i + 1}</td><td>${esc(X(q.q))}<br><small class="ans-ok">${esc(ans)}</small></td><td>${r}/${n}</td><td style="min-width:80px">${bar(p, p < 50 ? 'r' : p < 75 ? 'w' : '')}<small>${p}%</small></td></tr>`; }).join('');
+  const weak = tr.list.map((inst, i) => ({ i, p: (tr.right[i] || 0) / n })).filter(x => x.p < 0.6).map(x => x.i + 1);
   return `<div class="card"><div class="pr-only"><h2>${T('appName')} – ${T('trainerTitle')}</h2></div><div style="text-align:center"><h2>🎓 ${T('groupResult')}</h2><div class="score">${pct}%</div><p>${T('groupScore')}: <b>${tot}/${poss}</b></p></div>
    <table><tbody><tr><th>${T('category')}</th><td>${esc(tr.label)}</td></tr><tr><th>${T('date')}</th><td>${fmtDate(Date.now())}</td></tr><tr><th>${T('participants')}</th><td>${n}</td></tr><tr><th>${T('totalQ')}</th><td>${Q}</td></tr>
    <tr><th>${T('avgScore')}</th><td>${(tot / n).toFixed(1)} / ${Q}</td></tr></tbody></table>
-   <h3 style="margin-top:14px">${T('question')}</h3><table><tbody>${rows}</tbody></table></div>
+   <h3 style="margin-top:14px">${T('weakAreas')}</h3><p>${weak.length ? T('question') + ' ' + weak.join(', ') + ' (&lt;60%)' : T('noRecommend')}</p>
+   <h3 style="margin-top:14px">${T('question')}</h3><table><tbody>${rows}</tbody></table><p class="hint">${T('tNoteCentral')}</p></div>
    <div class="row noprint"><button class="btn pri" data-act="print">🖨️ ${T('printIt')}</button><button class="btn ghost" data-act="home">🏠 ${T('home')}</button></div>`;
 };
 
@@ -1511,11 +1827,12 @@ function shareResult() {
   else toast(txt, 6000);
 }
 function startTrainer() {
-  const t = S.tsetup, qs = assemble({ subjects: t.subjects, noGen: false }, t.count), list = qs.map(q => prep(q, Math.random));
+  const t = S.tsetup, rc = resolveCount(t.count, trainerFilter()), qs = assemble(rc.f, rc.count), list = qs.map(q => prep(q, Math.random));
   if (!list.length) return toast(T('noQuestions'));
-  S.trainer = { list, idx: 0, shown: false, right: [], n: Math.max(1, +t.n || 1), label: t.subjects.map(subjName).join(' + ') };
+  S.trainer = { list, idx: 0, shown: false, right: [], n: Math.max(1, +t.n || 1), label: t.subjects.map(subjName).join(' + ') + (t.part ? ' – ' + X(SECTIONS[t.part]) : '') + (t.level ? ' – ' + T('lv' + t.level) : '') };
   go('trainer');
 }
+const cnt = v => v === 'all' ? 'all' : +v;
 const ACT = {
   home() { go('home'); }, start() { go('modes'); }, progress() { go('progress'); }, help() { go('help'); }, settings() { go('settings'); },
   trainer() { go('trainerSetup'); }, formulas() { openModal('formulas'); }, closeModal() { closeModal(); },
@@ -1527,12 +1844,26 @@ const ACT = {
   level(b) { store.level = +b.dataset.v; saveStore(); keepScroll(render); },
   lang(b) { store.lang = b.dataset.l; saveStore(); stopSpeak(); keepScroll(render); },
   setupAll() { S.setup.subjects = activeSubjects().map(s => s.id); keepScroll(render); },
-  setupCount(b) { S.setup.count = +b.dataset.v; keepScroll(render); },
+  setupCount(b) { S.setup.count = cnt(b.dataset.v); keepScroll(render); },
+  len(b) { S.len = cnt(b.dataset.v) === S.len ? null : cnt(b.dataset.v); keepScroll(render); },
   setupGo() {
-    const st = S.setup, f = S.setupMode === 'subject' ? { subjects: st.subjects.slice(), level: store.level } : { part: st.part, level: store.level };
-    const labelObjs = S.setupMode === 'subject' ? st.subjects.map(id => SUBJECTS.find(s => s.id === id).name) : [SECTIONS[st.part]];
+    const st = S.setup, f = setupFilter(); let labelObjs;
+    if (S.setupMode === 'subject') labelObjs = st.subjects.map(id => SUBJECTS.find(s => s.id === id).name);
+    else if (f.chNo) labelObjs = [L('Chapter ' + f.chNo + ': ' + chapterTitle(f.chNo).en, 'अध्याय ' + f.chNo + ': ' + chapterTitle(f.chNo).hi)];
+    else labelObjs = [SECTIONS[st.part]];
     startQuiz({ mode: S.setupMode, labelObjs, filter: f, count: st.count });
   },
+  bm() { const qz = S.quiz, id = qz.list[qz.idx].q.id; if (store.bookmarks[id]) delete store.bookmarks[id]; else store.bookmarks[id] = 1; saveStore(); keepScroll(render); },
+  exitQuiz() { askConfirm(T('exitConfirm'), () => { S.quiz = null; S.result = null; go('home'); }, T('exitYes')); },
+  reviewUnans() { openReview('unans'); },
+  downloadReport() { downloadText('mybusinessquiz-report-' + dateKey() + '.txt', reportText()); },
+  exportP() { exportProgress(); },
+  importP() { const f = $('impFile'); if (f) { f.value = ''; f.click(); } },
+  clearHist() { askConfirm(T('clearHistConfirm'), () => { store.history = []; store.best = null; saveStore(); toast(T('histCleared')); keepScroll(render); }); },
+  tLevel(b) { S.tsetup.level = +b.dataset.v; keepScroll(render); },
+  tPrev() { const tr = S.trainer; if (tr.idx > 0) { tr.idx--; tr.shown = true; go('trainer'); } },
+  tHide() { S.trainer.shown = false; keepScroll(render); },
+  tFont(b) { S.tfont = Math.max(-2, Math.min(5, S.tfont + (+b.dataset.v))); keepScroll(render); },
   pick(b) { recordAnswer(+b.dataset.k); },
   mcheck() { const sel = Array.from(document.querySelectorAll('select[data-m]')).map(s => +s.value); if (sel.some(v => v < 0)) return toast(T('matchAll')); recordAnswer(sel); },
   reveal() { const a = S.quiz.ans[S.quiz.idx]; if (a && !a.ok) { a.revealed = true; keepScroll(render); const f = $('fb'); if (f) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } },
@@ -1550,8 +1881,8 @@ const ACT = {
   listenExpl() { const qz = S.quiz, parts = []; qz.list.forEach((inst, i) => { const a = qz.ans[i]; if (a && !a.ok && parts.length < 30) parts.push(...explSpeech(inst, a)); }); speakList(parts, store.lang); },
   listenItem(b) { const it = S.review.items[+b.dataset.i]; speakList(explSpeech(it.inst, it.a), store.lang); },
   share() { shareResult(); }, print() { window.print(); },
-  clear() { askConfirm(T('clearConfirm'), () => { store = defaultStore(); store.lang = store.lang; saveStore(); toast(T('cleared')); go('home'); }); },
-  tCount(b) { S.tsetup.count = +b.dataset.v; keepScroll(render); }, tStart() { startTrainer(); },
+  clear() { askConfirm(T('clearAllConfirm2'), () => { const lang = store.lang; store = defaultStore(); store.lang = lang; saveStore(); toast(T('cleared')); go('home'); }); },
+  tCount(b) { S.tsetup.count = cnt(b.dataset.v); keepScroll(render); }, tStart() { startTrainer(); },
   tShow() { S.trainer.shown = true; stopSpeak(); keepScroll(render); },
   tListen() { const tr = S.trainer; speakList(qSpeech(tr.list[tr.idx]), store.lang); },
   tInc() { const tr = S.trainer; tr.right[tr.idx] = Math.min(tr.n, (tr.right[tr.idx] || 0) + 1); keepScroll(render); },
@@ -1568,7 +1899,9 @@ document.addEventListener('change', e => {
   else if (k === 'matchSel') { const i = +t.dataset.m; S.matchSel[i] = +t.value; }
   else if (k === 'setupSubj') { const s = S.setup.subjects, id = t.value; if (t.checked && !s.includes(id)) s.push(id); if (!t.checked) S.setup.subjects = s.filter(x => x !== id); keepScroll(render); }
   else if (k === 'setupPart') { S.setup.part = t.value; keepScroll(render); }
-  else if (k === 'tSubj') { const s = S.tsetup.subjects, id = t.value; if (t.checked && !s.includes(id)) s.push(id); if (!t.checked) S.tsetup.subjects = s.filter(x => x !== id); keepScroll(render); }
+  else if (k === 'tSubj') { const s = S.tsetup.subjects, id = t.value; if (t.checked && !s.includes(id)) s.push(id); if (!t.checked) S.tsetup.subjects = s.filter(x => x !== id); S.tsetup.part = ''; keepScroll(render); }
+  else if (k === 'impFile') { importFile(t.files && t.files[0]); }
+  else if (k === 'tPart') { S.tsetup.part = t.value; keepScroll(render); }
   else if (k === 'tN') { S.tsetup.n = Math.max(1, Math.min(500, +t.value || 1)); }
   else if (k === 'tRight') { const tr = S.trainer; tr.right[tr.idx] = Math.max(0, Math.min(tr.n, +t.value || 0)); }
 });
@@ -1583,10 +1916,166 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ---- start-up ---- */
+
+/* ===================== PART 7 – BUSINESS SIMULATION (3 months, snack packets) ===================== */
+/* Every number below is taken from the upgrade brief. Items the brief does not state are listed in UI simAssumL and in the README. */
+const SIM = {
+  cash0: 50000, price: 20, drawings: 3000, dep: 333, spoilPct: 0.10, emergency: 6000, emergMonth: 2, mlFee: 1000,
+  finAmt: 15000, finMonths: 3, finPrin: 950, finInt: 150, creditDemand: 250, creditLagMonths: 2, months: 3,
+  prem: { home: { cap: 500, rent: 0 }, shed: { cap: 1000, rent: 2500 } },
+  eq: { tools: { cost: 8000, unit: 12 }, machine: { cost: 20000, unit: 11 } },
+  mkt: { none: { cost: 0, dem: 300 }, low: { cost: 1000, dem: 450 }, high: { cost: 3000, dem: 650 } }
+};
+function simStart(setup) {
+  const eq = SIM.eq[setup.eq], fin = setup.eq === 'machine' && !!setup.fin;
+  return { setup: { prem: setup.prem, eq: setup.eq, fin, reserve: Math.max(0, +setup.reserve || 0) }, month: 0, cash: SIM.cash0 - eq.cost + (fin ? SIM.finAmt : 0), stock: 0, credit: [], finLoan: fin ? SIM.finAmt : 0, ml: 0, rows: [], start: SIM.cash0 };
+}
+/* pure function: returns {state, row}; does not change the state passed in */
+function simMonth(st, dec) {
+  const s = JSON.parse(JSON.stringify(st)), m = s.month + 1, S0 = s.setup, prem = SIM.prem[S0.prem], eq = SIM.eq[S0.eq], mk = SIM.mkt[dec.mkt] || SIM.mkt.none;
+  const req = Math.max(0, Math.floor(+dec.make || 0)), made = Math.min(req, prem.cap), cappedBy = req > made ? prem.cap : 0;
+  const matCost = made * eq.unit, avail = s.stock + made;
+  const baseDem = mk.dem, credDem = dec.credit ? SIM.creditDemand : 0;
+  const cashSold = Math.min(avail, baseDem), creditSold = Math.min(avail - cashSold, credDem), sold = cashSold + creditSold;
+  const cashSales = cashSold * SIM.price, creditSales = creditSold * SIM.price, sales = cashSales + creditSales, cogs = sold * eq.unit;
+  const unsold = avail - sold, spoil = Math.round(unsold * SIM.spoilPct), stockEnd = unsold - spoil, spoilLoss = spoil * eq.unit;
+  const inFin = S0.fin && m <= SIM.finMonths, interest = inFin ? SIM.finInt : 0, prin = inFin ? SIM.finPrin : 0;
+  const emerg = m === SIM.emergMonth ? SIM.emergency : 0;
+  s.credit[m] = creditSales;
+  const collected = s.credit[m - SIM.creditLagMonths] || 0;
+  const open = s.cash, inflow = collected + cashSales;
+  const outflow = matCost + prem.rent + mk.cost + interest + prin + SIM.drawings + emerg;
+  let close = open + inflow - outflow, borrowed = 0, fee = 0;
+  if (close < 0) { fee = SIM.mlFee; borrowed = -close + fee; close = 0; s.ml += borrowed; }
+  const profit = sales - cogs - spoilLoss - prem.rent - mk.cost - interest - SIM.dep - emerg - fee;
+  if (S0.fin) s.finLoan = SIM.finAmt - SIM.finPrin * Math.min(m, SIM.finMonths);
+  const debtors = (s.credit[m] || 0) + (s.credit[m - 1] || 0);
+  s.month = m; s.cash = close; s.stock = stockEnd;
+  const row = { m, dec: { make: made, mkt: dec.mkt, credit: !!dec.credit }, req, cappedBy, avail, demand: baseDem + credDem, sold, cashSold, creditSold, cashSales, creditSales, sales, matCost, cogs, unsold, spoil, spoilLoss, stockEnd, stockVal: stockEnd * eq.unit,
+    rent: prem.rent, mktExp: mk.cost, interest, prin, dep: SIM.dep, emerg, fee, borrowed, collected, open, inflow, outflow, close, profit, debtors, loanOut: s.finLoan + s.ml, belowReserve: close < S0.reserve };
+  s.rows.push(row);
+  return { state: s, row };
+}
+function simSummary(st) {
+  const r = st.rows, tot = k => r.reduce((a, x) => a + x[k], 0), last = r[r.length - 1] || {};
+  return { profit: tot('profit'), spoil: tot('spoil'), spoilLoss: tot('spoilLoss'), borrowed: tot('borrowed'), fee: tot('fee'), cashChange: (last.close != null ? last.close : st.cash) - st.start, endCash: last.close, minCash: Math.min.apply(null, r.map(x => x.close)), stockLeft: last.stockEnd || 0, debtors: last.debtors || 0, loanOut: last.loanOut || 0, firstBelow: (r.find(x => x.belowReserve) || {}).m };
+}
+
+Object.assign(UI.en, {
+  simRulesL: ['You start with ₹50,000 of your own money. The selling price is ₹20 per packet.', 'Material costs ₹12 per packet with basic tools and ₹11 with a machine. Basic tools cost ₹8,000 and a machine costs ₹20,000.', 'Premises: a home room (no rent, capacity 500 packets a month) or a rented shed (₹2,500 rent a month, capacity 1,000 packets a month).', 'Financed machine: you borrow ₹15,000 and pay ₹1,100 a month for 3 months (₹950 principal + ₹150 interest). Only ₹950 × 3 of principal is repaid in the 3 months.', 'Marketing: none gives a demand of 300 packets, low (₹1,000) gives 450, high (₹3,000) gives 650.', 'Selling to shops on credit adds 250 packets of demand. The shops pay after 60 days (two months later).', 'At each month-end, 10% of the unsold packets spoil and are lost.', 'You take ₹3,000 a month for household use (drawings). Depreciation is ₹333 a month.', 'In Month 2 there is an emergency payment of ₹6,000. If cash is short, you borrow from a moneylender and pay a ₹1,000 fee.'],
+  simAssumL: ['Cash sales are filled first up to the demand from marketing; the extra credit demand is then filled with credit sales to shops.', 'Materials are paid in cash in the month they are bought. All packets in stock are valued at the current material cost.', 'The ₹333 monthly depreciation is used whichever equipment you choose, because the brief gives no other figure.', 'The ₹6,000 emergency payment is treated as a business expense and reduces profit.', 'A cash shortfall is tested at month-end. The moneylender amount covers the shortfall plus the ₹1,000 fee; the fee is a loss, and the borrowed amount stays outstanding because no repayment terms are given.', 'The financed-machine loan still has ₹12,150 outstanding after 3 months, because the brief gives only ₹950 of principal a month. No interest is charged on it after Month 3.', 'Fractions of a packet are rounded to the nearest whole packet when spoilage is calculated.']
+});
+Object.assign(UI.hi, {
+  simRulesL: ['आपके पास अपने ₹50,000 हैं। बिक्री मूल्य ₹20 प्रति पैकेट है।', 'साधारण औज़ारों से सामग्री ₹12 प्रति पैकेट और मशीन से ₹11 प्रति पैकेट पड़ती है। साधारण औज़ार ₹8,000 के और मशीन ₹20,000 की है।', 'जगह: घर का कमरा (कोई किराया नहीं, महीने में 500 पैकेट क्षमता) या किराये का शेड (₹2,500 महीना किराया, महीने में 1,000 पैकेट क्षमता)।', 'उधार की मशीन: आप ₹15,000 उधार लेते हैं और 3 महीने तक ₹1,100 महीना चुकाते हैं (₹950 मूलधन + ₹150 ब्याज)। 3 महीनों में मूलधन केवल ₹950 × 3 चुकता होता है।', 'प्रचार: कोई नहीं तो माँग 300 पैकेट, कम (₹1,000) तो 450, अधिक (₹3,000) तो 650।', 'दुकानों को उधार बेचने से माँग 250 पैकेट बढ़ती है। दुकानें 60 दिन बाद (दो महीने बाद) भुगतान करती हैं।', 'हर महीने के अंत में बिना बिके पैकेटों का 10% खराब होकर बर्बाद हो जाता है।', 'आप घर के खर्च के लिए हर महीने ₹3,000 लेते हैं (आहरण)। मूल्यह्रास ₹333 महीना है।', 'महीना 2 में ₹6,000 का आपातकालीन भुगतान आता है। नकद कम पड़े तो साहूकार से उधार लेकर ₹1,000 फ़ीस देनी पड़ती है।'],
+  simAssumL: ['नकद बिक्री पहले प्रचार से बनी माँग तक पूरी की जाती है; उसके ऊपर की उधार माँग दुकानों को उधार बिक्री से पूरी होती है।', 'सामग्री का भुगतान खरीद वाले महीने में नकद होता है। स्टॉक के सभी पैकेट वर्तमान सामग्री लागत पर आँके जाते हैं।', 'पुस्तक के संक्षेप में कोई और आँकड़ा नहीं है, इसलिए जो भी उपकरण चुनें, ₹333 महीना मूल्यह्रास लिया गया है।', '₹6,000 के आपातकालीन भुगतान को व्यावसायिक खर्च माना गया है जो लाभ घटाता है।', 'नकद की कमी महीने के अंत में जाँची जाती है। साहूकार से उधार कमी के साथ ₹1,000 फ़ीस भी पूरी करता है; फ़ीस हानि है, और उधार की राशि बकाया रहती है क्योंकि अदायगी की शर्तें नहीं दी गईं।', 'उधार की मशीन के ऋण में 3 महीने बाद भी ₹12,150 बकाया रहते हैं, क्योंकि केवल ₹950 मूलधन प्रति माह दिया गया है। महीना 3 के बाद उस पर कोई ब्याज नहीं लगाया गया।', 'खराबी निकालते समय पैकेट के भिन्न को निकटतम पूर्ण पैकेट में बदला गया है।']
+});
+
+/* ---- screens ---- */
+S.sim = null;
+function simNew() { S.sim = { phase: 'setup', setup: { prem: 'home', eq: 'tools', fin: false, reserve: 5000 }, st: null, dec: { make: 300, mkt: 'none', credit: false }, last: null }; }
+const sm = n => inr(n);
+SCREENS.sim = function () {
+  if (!S.sim) simNew(); const g = S.sim;
+  const rules = `<details class="noprint"><summary><b>${T('simRules')}</b></summary><ol>${T('simRulesL').map(x => `<li style="margin-bottom:5px">${esc(x)}</li>`).join('')}</ol><b>${T('simAssum')}</b><ul>${T('simAssumL').map(x => `<li style="margin-bottom:5px">${esc(x)}</li>`).join('')}</ul></details>`;
+  const back = `<button class="btn ghost sm noprint" data-act="home">${T('back')}</button>`;
+  const ch = (k, cur, items) => `<div class="choice" role="group">${items.map(i => `<button data-act="simSet" data-k="${k}" data-v="${i[0]}" aria-pressed="${cur === i[0]}">${i[1]}</button>`).join('')}</div>`;
+  if (g.phase === 'setup') {
+    const c = g.setup;
+    return `${back}<h2 style="margin-top:12px">🎮 ${T('simTitle')}</h2><div class="note">${T('simIntro')}</div>${rules}
+    <div class="card"><h3>${T('simStep1')}</h3>
+     <b>${T('simPrem')}</b><div style="margin:8px 0 14px">${ch('prem', c.prem, [['home', '🏠 ' + T('simHome') + ' (500)'], ['shed', '🏚 ' + T('simShed') + ' (1,000, ₹2,500)']])}</div>
+     <b>${T('simEq')}</b><div style="margin:8px 0 10px">${ch('eq', c.eq, [['tools', '🔧 ' + T('simTools') + ' ₹8,000'], ['machine', '⚙ ' + T('simMachine') + ' ₹20,000']])}</div>
+     ${c.eq === 'machine' ? `<label class="chk ${c.fin ? 'on' : ''}"><input type="checkbox" data-chg="simFin" ${c.fin ? 'checked' : ''}><span>${T('simFin')}</span></label>` : ''}
+     <label style="display:block;margin-top:12px"><b>${T('simReserve')}</b><br><input type="number" id="simReserve" min="0" max="100000" step="500" value="${c.reserve}" style="min-height:48px;width:160px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label></div>
+    <button class="btn acc big" data-act="simBegin">${T('simStart')}</button>`;
+  }
+  const st = g.st, m = st.month + 1, c = st.setup, cap = SIM.prem[c.prem].cap, unit = SIM.eq[c.eq].unit;
+  if (g.phase === 'month') {
+    const d = g.dec, last = st.rows[st.rows.length - 1];
+    return `${back}<h2 style="margin-top:12px">${T('simMonth')} ${m} / ${SIM.months}</h2>
+    <div class="stats"><div class="stat"><b>${sm(st.cash)}</b><span>${T('simCash')}</span></div><div class="stat"><b>${st.stock}</b><span>${T('simStock')}</span></div><div class="stat"><b>${sm((st.credit[m - 1] || 0) + (st.credit[m - 2] || 0))}</b><span>${T('simDebt')}</span></div><div class="stat"><b>${sm(st.finLoan + st.ml)}</b><span>${T('simLoan')}</span></div></div>
+    ${m === SIM.emergMonth ? `<div class="note" role="alert">⚠ ${T('simEmergMsg')}</div>` : ''}
+    ${last && last.borrowed ? `<div class="note">${T('simMLMsg')}</div>` : ''}
+    <div class="card" style="margin-top:12px"><label style="display:block"><b>${T('simMake')}</b> <small class="hint">(${T('simCap')} ${cap}; ${T('simUnit')} ₹${unit})</small><br><input type="number" id="simMake" min="0" max="${cap}" step="10" value="${d.make}" style="min-height:48px;width:160px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label>
+     <b style="display:block;margin-top:12px">${T('simMkt')}</b><div style="margin:8px 0">${ch('mkt', d.mkt, [['none', T('simNoMkt')], ['low', T('simLowMkt')], ['high', T('simHighMkt')]])}</div>
+     <b>${T('simCredit')}</b><div style="margin:8px 0">${ch('credit', d.credit ? 'y' : 'n', [['n', T('simCreditNo')], ['y', T('simCreditYes')]])}</div></div>
+    <button class="btn acc big" data-act="simRun">${T('simRun')}</button>${rules}`;
+  }
+  /* month result and final report */
+  const rowHTML = r => {
+    const ln = (a, b, cls) => `<tr><td>${a}</td><td style="text-align:right" class="${cls || ''}">${b}</td></tr>`;
+    return `<div class="card"><h3>${T('simMonth')} ${r.m}</h3>
+    ${r.cappedBy ? `<p class="hint">${T('simCapMsg')} ${r.req} → ${r.dec.make} (${T('simCap')} ${r.cappedBy})</p>` : ''}
+    ${r.borrowed ? `<div class="note">${T('simMLMsg')}</div>` : ''}
+    <h4>${T('simPL')}</h4><table><tbody>
+     ${ln(T('simSales') + ` (${r.sold} ${T('simPackets')})`, sm(r.sales))}${ln('&nbsp;&nbsp;' + T('simCashSales'), sm(r.cashSales))}${ln('&nbsp;&nbsp;' + T('simCreditSales'), sm(r.creditSales))}
+     ${ln('− ' + T('simCogs'), sm(r.cogs))}${ln('− ' + T('simSpoil') + ` (${r.spoil} ${T('simPackets')})`, sm(r.spoilLoss))}${ln('− ' + T('simRent'), sm(r.rent))}${ln('− ' + T('simMktExp'), sm(r.mktExp))}
+     ${ln('− ' + T('simInt'), sm(r.interest))}${ln('− ' + T('simDep'), sm(r.dep))}${r.emerg ? ln('− ' + T('simEmerg'), sm(r.emerg)) : ''}${r.fee ? ln('− ' + T('simFee'), sm(r.fee)) : ''}
+     ${ln('<b>' + T('simProfit') + '</b>', '<b>' + sm(r.profit) + '</b>', r.profit < 0 ? 'ans-bad' : 'ans-ok')}</tbody></table>
+    <h4>${T('simCF')}</h4><table><tbody>
+     ${ln(T('simOpen'), sm(r.open))}${ln('+ ' + T('simCashIn'), sm(r.cashSales))}${ln('+ ' + T('simColl'), sm(r.collected))}${r.borrowed ? ln('+ ' + T('simML'), sm(r.borrowed)) : ''}
+     ${ln('− ' + T('simMat'), sm(r.matCost))}${ln('− ' + T('simRent') + ' + ' + T('simMktExp'), sm(r.rent + r.mktExp))}${ln('− ' + T('simInst'), sm(r.interest + r.prin))}${ln('− ' + T('simDraw'), sm(SIM.drawings))}${r.emerg ? ln('− ' + T('simEmerg'), sm(r.emerg)) : ''}${r.fee ? ln('− ' + T('simFee'), sm(r.fee)) : ''}
+     ${ln('<b>' + T('simClose') + '</b>', '<b>' + sm(r.close) + '</b>')}</tbody></table>
+    <h4>${T('simPos')}</h4><table><tbody>${ln(T('simStockVal') + ` (${r.stockEnd} ${T('simPackets')})`, sm(r.stockVal))}${ln(T('simDebtors'), sm(r.debtors))}${ln(T('simOutLoan'), sm(r.loanOut))}</tbody></table></div>`;
+  };
+  if (g.phase === 'result') {
+    const r = st.rows[st.rows.length - 1];
+    return `${back}<h2 style="margin-top:12px">${T('simMonth')} ${r.m} / ${SIM.months}</h2>${rowHTML(r)}<div class="note">💡 ${T('simDiff')}: ${T('simProfit')} ${sm(r.profit)} · ${T('simClose')} ${sm(r.close)}</div>
+    <button class="btn acc big" data-act="simNext">${st.month >= SIM.months ? T('simFinal') : T('simNext')}</button>`;
+  }
+  /* final */
+  const su = simSummary(st), les = [], F = T('simL');
+  const f = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+  les.push(f(F.profitCash, { p: sm(su.profit), c: (su.cashChange >= 0 ? '+' : '') + sm(su.cashChange) }));
+  if (su.spoil > 0 || su.stockLeft > 0) les.push(f(F.stock, { n: su.spoil, v: sm(su.spoilLoss), s: su.stockLeft }));
+  if (su.debtors > 0) les.push(f(F.credit, { d: sm(su.debtors) }));
+  if (su.borrowed > 0) les.push(F.borrow);
+  if (su.firstBelow) les.push(f(F.reserve, { r: sm(c.reserve), m: su.firstBelow })); else les.push(F.reserveOk);
+  if (su.profit < 0) les.push(F.loss);
+  les.push(F.records);
+  return `${back}<h2 style="margin-top:12px">${T('simFinalTitle')}</h2>
+  <div class="stats"><div class="stat ${su.profit >= 0 ? 'ok' : ''}"><b>${sm(su.profit)}</b><span>${T('simTotalProfit')}</span></div><div class="stat"><b>${sm(su.endCash)}</b><span>${T('simEndCash')}</span></div><div class="stat"><b>${sm(su.minCash)}</b><span>${T('simMinCash')}</span></div><div class="stat"><b>${sm(su.loanOut)}</b><span>${T('simLoan')}</span></div></div>
+  <div class="card" style="margin-top:12px"><h3>🎓 ${T('simLessons')}</h3><ul>${les.map(x => `<li style="margin-bottom:8px">${esc(x)}</li>`).join('')}</ul></div>
+  ${st.rows.map(rowHTML).join('')}
+  <div class="row noprint"><button class="btn pri" data-act="print">🖨️ ${T('printIt')}</button><button class="btn acc" data-act="simAgain">🔄 ${T('simAgain')}</button><button class="btn ghost" data-act="home">🏠 ${T('home')}</button></div>`;
+};
+Object.assign(ACT, {
+  sim() { if (!S.sim) simNew(); go('sim'); },
+  simSet(b) {
+    const g = S.sim, k = b.dataset.k, v = b.dataset.v;
+    if (g.phase === 'setup') { g.setup[k] = v; if (k === 'eq' && v !== 'machine') g.setup.fin = false; }
+    else if (k === 'credit') { g.dec.credit = v === 'y'; } else g.dec[k] = v;
+    const mk = $('simMake'); if (mk) g.dec.make = Math.max(0, Math.floor(+mk.value || 0));
+    keepScroll(render);
+  },
+  simBegin() { const g = S.sim, r = $('simReserve'); if (r) g.setup.reserve = Math.max(0, Math.floor(+r.value || 0)); g.st = simStart(g.setup); g.phase = 'month'; go('sim'); },
+  simRun() { const g = S.sim, mk = $('simMake'); g.dec.make = Math.max(0, Math.floor(mk ? +mk.value || 0 : g.dec.make)); const o = simMonth(g.st, g.dec); g.st = o.state; g.phase = 'result'; go('sim'); },
+  simNext() { const g = S.sim; g.phase = g.st.month >= SIM.months ? 'final' : 'month'; go('sim'); },
+  simAgain() { simNew(); go('sim'); }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.chg === 'simFin' && S.sim) { S.sim.setup.fin = t.checked; keepScroll(render); } });
+
+/* ---- start-up and PWA update notice ---- */
 loadStore(); if (!LANGS[store.lang]) store.lang = 'en';
 render();
-if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { })); }
+if (corruptNote) toast('Saved progress could not be read and was set aside. A fresh start was made.', 7000);
+function showUpdateBar(reg) {
+  if ($('updBar')) return;
+  const d = document.createElement('div'); d.id = 'updBar'; d.className = 'noprint'; d.setAttribute('role', 'status');
+  d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:#0f766e;color:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 18px #0005';
+  d.innerHTML = '<span style="flex:1">' + T('updAvail') + '</span><button class="btn acc sm" id="updBtn">' + T('updRefresh') + '</button>';
+  document.body.appendChild(d);
+  $('updBtn').onclick = () => { const w = reg.waiting; if (w) w.postMessage({ type: 'SKIP_WAITING' }); else location.reload(); };
+}
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading || !window.__hadController) return; reloading = true; location.reload(); });
+  window.__hadController = !!navigator.serviceWorker.controller;
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg => {
+    if (reg.waiting && navigator.serviceWorker.controller) showUpdateBar(reg);
+    reg.addEventListener('updatefound', () => { const nw = reg.installing; if (nw) nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdateBar(reg); }); });
+  }).catch(() => { }));
+}
 </script>
 </body>
 </html>
