@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MY BUSINESS QUIZ – Learn • Play • Practise • Grow</title>
+<meta name="description" content="An interactive, bilingual learning companion to the book My Business, My Future.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--pri:#0f766e;--pri2:#115e59;--priL:#ccfbf1;--acc:#f59e0b;--accD:#b45309;--bg:#f1f5f7;--card:#fff;--ink:#1e293b;--mut:#475569;--ok:#166534;--okbg:#dcfce7;--okln:#16a34a;--bad:#991b1b;--badbg:#fee2e2;--badln:#dc2626;--line:#d9e2e8;--r:16px;--sh:0 4px 14px rgba(15,23,42,.08)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI","Mangal","Kohinoor Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+html[lang=hi] body{line-height:1.7}
+h1,h2,h3{line-height:1.25;margin:0 0 .5em}
+h2{font-size:1.25rem}h3{font-size:1.08rem}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.hdr{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));flex-wrap:wrap}
+.hdr .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.3px;background:none;border:0;color:#fff;cursor:pointer;padding:4px;font-size:1rem}
+.hdr .sp{flex:1}
+.seg{display:inline-flex;border:2px solid rgba(255,255,255,.7);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;color:#fff;padding:6px 12px;cursor:pointer;min-height:38px;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:var(--pri2)}
+.hbtn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:14px 12px 90px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,#0f766e 0%,#0e7490 60%,#1d4ed8 120%);color:#fff;border-radius:22px;padding:22px 18px;margin-bottom:14px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.1)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:58px;height:58px;border-radius:16px;background:#fff;color:var(--pri);display:grid;place-items:center;font-size:2rem;box-shadow:0 3px 0 rgba(0,0,0,.2);flex:none}
+.hero h1{font-size:1.6rem;margin:0;letter-spacing:.5px}
+.tag{font-weight:700;color:#fde68a;margin:2px 0 0}
+.sub{opacity:.95;margin:2px 0 0;font-size:.95rem}
+.hero p{margin:.7em 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
+.chip.d{background:var(--priL);color:var(--pri2)}
+.chip.lv1{background:#e0f2fe;color:#075985}.chip.lv2{background:#fef3c7;color:#92400e}.chip.lv3{background:#fce7f3;color:#9d174d}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:14px;border:2px solid transparent;font-weight:700;cursor:pointer;text-align:center;background:#e2e8f0;color:var(--ink);font-size:1rem;transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.acc{background:var(--acc);color:#1f1300;box-shadow:0 3px 0 var(--accD)}
+.btn.ghost{background:#fff;border-color:var(--line)}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.big{min-height:64px;font-size:1.2rem;width:100%}
+.btn.sm{min-height:42px;padding:6px 14px;font-size:.92rem;border-radius:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.grid2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;box-shadow:var(--sh);min-height:78px;width:100%;transition:transform .12s,box-shadow .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile .ic{font-size:1.9rem;flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--priL)}
+.tile b{display:block}
+.tile small{color:var(--mut);display:block;line-height:1.35}
+.tile[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
+.tile[disabled]:hover{transform:none}
+.sec-t{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}
+.sec-t h2{margin:0}
+.bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#0f766e);border-radius:99px;transition:width .4s}
+.bar.w>i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.bar.r>i{background:linear-gradient(90deg,#f87171,#dc2626)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-weight:700}
+.qtxt{font-size:1.2rem;font-weight:700;margin:10px 0 14px;white-space:pre-line}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;text-align:left;cursor:pointer;font-size:1.05rem;width:100%}
+.opt:hover:not(:disabled){border-color:var(--pri);background:#f0fdfa}
+.opt .ltr{flex:none;width:36px;height:36px;border-radius:50%;background:var(--priL);color:var(--pri2);display:grid;place-items:center;font-weight:800}
+.opt .otx{flex:1}
+.opt .st{flex:none;font-weight:800;white-space:nowrap}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{background:var(--okbg);border-color:var(--okln);color:var(--ok)}
+.opt.ok .ltr{background:var(--okln);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--badln);color:var(--bad)}
+.opt.bad .ltr{background:var(--badln);color:#fff}
+.opt.sel{border-color:#2563eb}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfrow .opt{justify-content:center;min-height:76px;font-size:1.25rem;font-weight:800}
+.fb{border-radius:16px;padding:14px 16px;margin-top:14px;border:2px solid}
+.fb.ok{background:var(--okbg);border-color:var(--okln);color:var(--ok);animation:pop .35s}
+.fb.bad{background:var(--badbg);border-color:var(--badln);color:var(--bad);animation:shake .4s}
+.fb .big{font-size:1.4rem;font-weight:800}
+.fb p{margin:.4em 0}
+.expl{background:#f8fafc;border-left:5px solid var(--pri);border-radius:10px;padding:10px 14px;margin-top:10px;color:var(--ink)}
+.expl.calc{border-left-color:var(--acc);background:#fffbeb;white-space:pre-line;font-variant-numeric:tabular-nums}
+.expl.why{border-left-color:var(--badln);background:#fff5f5}
+.expl h4{margin:0 0 4px;font-size:.95rem;color:var(--mut)}
+@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.match{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:1fr;gap:6px;padding:10px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.mrow b{font-size:1.02rem}
+.mrow select{min-height:50px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff;width:100%;font-size:1rem}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--pri2)}
+.stat span{color:var(--mut);font-size:.88rem}
+.stat.ok b{color:var(--ok)}.stat.bad b{color:var(--bad)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:.9rem}
+.score{font-size:3rem;font-weight:900;color:var(--pri2);line-height:1}
+.stars{font-size:2rem;letter-spacing:4px}
+.badge{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:#fef3c7;color:#78350f;font-weight:700;margin:3px;border:1px solid #fde68a}
+.badge.lock{background:#f1f5f9;color:var(--mut);border-color:var(--line);font-weight:500}
+.note{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:12px;padding:10px 12px;font-size:.93rem;margin:10px 0}
+.note.warn{background:#fffbeb;border-color:#fde68a;color:#78350f}
+.hint{color:var(--mut);font-size:.9rem}
+.choice{display:flex;gap:8px;flex-wrap:wrap}
+.choice button{min-height:46px;padding:6px 16px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.choice button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.chk{display:flex;gap:10px;align-items:center;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none}
+.chk.on{border-color:var(--pri);background:#f0fdfa}
+.rv{border-top:3px solid var(--line);padding-top:12px;margin-top:12px}
+.ans-ok{color:var(--ok);font-weight:700}.ans-bad{color:var(--bad);font-weight:700}
+details>summary{cursor:pointer;font-weight:700;padding:6px 0}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.dlg{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px 28px}
+@media(min-width:700px){.overlay{align-items:center}.dlg{border-radius:22px}}
+.dlg .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;z-index:70;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
+#toast.on{opacity:1}
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:60;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+.big-mode .qtxt{font-size:2rem}.big-mode .opt{font-size:1.6rem;min-height:84px}.big-mode .wrap{max-width:1100px}
+.foot{text-align:center;color:var(--mut);font-size:.85rem;padding:0 12px 30px}
+.sticky-next{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:14px 0 8px;margin-top:8px;z-index:5}
+.mic.on{background:var(--badln);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.pr-only{display:none}
+@media print{.hdr,.noprint,#toast,.foot,.sticky-next{display:none!important}.pr-only{display:block}body{background:#fff}.card{box-shadow:none;break-inside:avoid}.wrap{max-width:none;padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.cf{display:none}}
+@media(max-width:420px){body{font-size:16px}.hero h1{font-size:1.35rem}.btn{padding:10px 14px}.hdr{position:relative}.hdr .brand{font-size:.92rem}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">Please enable JavaScript to use MY BUSINESS QUIZ.</p></noscript>
+<script>
+'use strict';
+/* =====================================================================
+   MY BUSINESS QUIZ – Learn • Play • Practise • Grow
+   An Interactive Learning Companion to "My Business, My Future"
+   Single-file app: HTML5 + CSS3 + vanilla JavaScript. No server, no login.
+
+   HOW THE FILE IS ORGANISED
+   -------------------------
+   PART 1  Configuration (languages, subjects, challenges, sections)
+   PART 2  UI text per language   (UI.en, UI.hi  ← add new languages here)
+   PART 3  QUESTION BANK          (BANK array    ← add new questions here)
+   PART 4  Practice generators    (GEN           ← unlimited fresh calculation questions)
+   PART 5  Quiz engine            (no DOM code)
+   PART 6  User interface
+
+   HOW TO ADD A QUESTION  (see PART 3)
+   -----------------------------------
+   Copy any block that starts with  B({  and edit it. Fields:
+     id        unique, e.g. 'BM-067'
+     subject   a subject id from SUBJECTS (e.g. 'BM', 'BK', 'S06' ...)
+     part      section/chapter code (key of SECTIONS) – used by Chapter-wise quiz
+     chNo      book chapter number (or null)      partNo  book part number (or null)
+     type      'mcq' | 'tf' | 'wwyd' (What would you do?) | 'case' | 'mistake' | 'calc' | 'match'
+     level     1 = Beginner, 2 = Intermediate, 3 = Advanced
+     tags      ['acc'] Accounting challenge, ['dec'] Decision challenge, ['loan'] Bank-loan challenge
+     q         L('English question','हिन्दी प्रश्न')
+     o         OL(['A','B','C','D'], ['अ','ब','स','द'])   (4 options; 2 for tf)
+     a         index of the correct option, 0..3 (A=0)
+     e         L('Explanation','स्पष्टीकरण')
+     c         optional calculation steps  L('..','..')
+     w         optional "why a wrong option is wrong": {en:{0:'..'}, hi:{0:'..'}} (by option index)
+     ord       true = keep options in the written order (use for numbers)
+     marks     default 1          src  source reference (chapter / page)
+   For type 'match' use  pairs: {en:[[left,right],...], hi:[[left,right],...]}  instead of o / a.
+
+   HOW TO ADD A LANGUAGE
+   ---------------------
+   1. Add an entry to LANGS (code, native name, speech-recognition/voice code).
+   2. Copy UI.en to UI.<code> and translate it (anything missing falls back to English).
+   3. In SUBJECTS, SECTIONS, FORMULAS, RULES, BADGES, CHALLENGES and every question add the same
+      key (e.g. pa:'...').  A question without that key is shown in English.
+   ===================================================================== */
+
+/* ===================== PART 1 – CONFIGURATION ===================== */
+const LS_KEY = 'mybusinessquiz.v1';
+const LANGS = {
+  en: { native: 'English', speech: 'en-IN' },
+  hi: { native: 'हिन्दी', speech: 'hi-IN' }
+  /* pa: { native:'ਪੰਜਾਬੀ', speech:'pa-IN' }, gu:{...}, mr:{...}, bn:{...}, te:{...}, ta:{...}, kn:{...}, ml:{...}, or:{...} */
+};
+const L = (en, hi) => ({ en, hi: hi === undefined ? en : hi });
+const OL = (en, hi) => ({ en, hi: hi || en });
+
+/* Subjects.  Subjects with questions are playable; the others are the book's categories,
+   ready to receive questions (add questions with that subject id and they appear automatically). */
+const SUBJECTS = [
+  { id: 'BM', icon: '🧮', name: L('Business Mathematics & Financial Statements', 'व्यावसायिक गणित और वित्तीय विवरण'), desc: L('Percentages, profit & loss, working capital, break-even, interest, balance sheet', 'प्रतिशत, लाभ-हानि, कार्यशील पूँजी, ब्रेक-ईवन, ब्याज, तुलन पत्र') },
+  { id: 'BK', icon: '💡', name: L('Business Knowledge & Smart Decisions', 'व्यावसायिक ज्ञान और स्मार्ट निर्णय'), desc: L('Everyday business concepts and practical decisions', 'रोज़मर्रा की व्यावसायिक अवधारणाएँ और व्यावहारिक निर्णय') },
+  { id: 'S01', icon: '🌱', name: L('Becoming an Entrepreneur', 'उद्यमी बनना') },
+  { id: 'S02', icon: '🔍', name: L('Business Ideas and Opportunity Identification', 'व्यवसाय के विचार और अवसरों की पहचान') },
+  { id: 'S03', icon: '🗺️', name: L('Business Planning', 'व्यवसाय योजना') },
+  { id: 'S04', icon: '🛒', name: L('Market Survey and Customer Understanding', 'बाज़ार सर्वेक्षण और ग्राहकों की समझ') },
+  { id: 'S05', icon: '📄', name: L('Project Report Preparation', 'परियोजना रिपोर्ट तैयार करना') },
+  { id: 'S06', icon: '🏦', name: L('Banking and Financial Literacy', 'बैंकिंग और वित्तीय साक्षरता') },
+  { id: 'S07', icon: '💰', name: L('Business Loans and Credit Appraisal', 'व्यावसायिक ऋण और ऋण मूल्यांकन') },
+  { id: 'S08', icon: '🏛️', name: L('Government Schemes and Institutional Support', 'सरकारी योजनाएँ और संस्थागत सहायता') },
+  { id: 'S09', icon: '⚖️', name: L('Business Establishment and Legal Formalities', 'व्यवसाय स्थापना और कानूनी औपचारिकताएँ') },
+  { id: 'S10', icon: '⚙️', name: L('Business Operations and Management', 'व्यावसायिक संचालन और प्रबंधन') },
+  { id: 'S11', icon: '📣', name: L('Marketing and Sales', 'विपणन और बिक्री') },
+  { id: 'S12', icon: '📒', name: L('Business Accounting', 'व्यावसायिक लेखांकन') },
+  { id: 'S13', icon: '📈', name: L('Profit and Loss Account', 'लाभ-हानि खाता') },
+  { id: 'S14', icon: '🧾', name: L('Balance Sheet', 'तुलन पत्र (बैलेंस शीट)') },
+  { id: 'S15', icon: '💵', name: L('Cash Flow and Working Capital', 'नकदी प्रवाह और कार्यशील पूँजी') },
+  { id: 'S16', icon: '🏷️', name: L('Pricing and Costing', 'मूल्य निर्धारण और लागत') },
+  { id: 'S17', icon: '🚀', name: L('Business Growth and Expansion', 'व्यवसाय वृद्धि और विस्तार') },
+  { id: 'S18', icon: '🤝', name: L('SHG-Based Enterprises', 'स्वयं सहायता समूह आधारित उद्यम') },
+  { id: 'S19', icon: '📱', name: L('Digital Payments and Cyber Safety', 'डिजिटल भुगतान और साइबर सुरक्षा') },
+  { id: 'S20', icon: '📚', name: L('Learning from Real Enterprise Case Studies', 'वास्तविक उद्यम केस स्टडी से सीख') }
+];
+
+/* Chapter / section names (used by the Chapter-wise quiz). Replace with book chapters as you add them. */
+const SECTIONS = {
+  A: L('Percentage and Basic Business Calculations', 'प्रतिशत और बुनियादी व्यावसायिक गणनाएँ'),
+  B: L('Cost Price, Selling Price and Gross Profit', 'क्रय मूल्य, विक्रय मूल्य और सकल लाभ'),
+  C: L('Net Profit and Profit & Loss Account', 'शुद्ध लाभ और लाभ-हानि खाता'),
+  D: L('Current Assets, Current Liabilities and Working Capital', 'चालू संपत्तियाँ, चालू देनदारियाँ और कार्यशील पूँजी'),
+  E: L('Break-Even and Contribution', 'ब्रेक-ईवन और योगदान'),
+  F: L('Interest and Cash Management', 'ब्याज और नकद प्रबंधन'),
+  G: L('Balance Sheet and Financial Analysis', 'तुलन पत्र और वित्तीय विश्लेषण'),
+  H: L('Concepts on Financial Statements', 'वित्तीय विवरणों पर अवधारणाएँ'),
+  K: L('Business Knowledge', 'व्यावसायिक ज्ञान'),
+  S: L('Smart Decisions', 'स्मार्ट निर्णय')
+};
+
+/* Special challenges.  A challenge with fewer than 3 matching questions is shown as "coming soon". */
+const CHALLENGES = [
+  { id: 'acc', icon: '🧾', name: L('Accounting Master', 'अकाउंटिंग मास्टर'), desc: L('Practical accounting & finance questions', 'व्यावहारिक लेखांकन और वित्त प्रश्न'), tag: 'acc' },
+  { id: 'det', icon: '🕵️', name: L('Financial Detective', 'फाइनेंशियल डिटेक्टिव'), desc: L('Spot the mistake in the accounts', 'लेखे की गलती पहचानें'), type: 'mistake' },
+  { id: 'dec', icon: '🧭', name: L('Business Decision Maker', 'बिज़नेस डिसीज़न मेकर'), desc: L('What would you do? Choose the best decision', 'आप क्या करेंगे? सबसे अच्छा निर्णय चुनें'), tag: 'dec' },
+  { id: 'loan', icon: '🏦', name: L('Bank Loan Challenge', 'बैंक ऋण चुनौती'), desc: L('Interest, repayment and DSCR', 'ब्याज, अदायगी और DSCR'), tag: 'loan' },
+  { id: 'act', icon: '🛠️', name: L('Business Activity Expert', 'बिज़नेस एक्टिविटी एक्सपर्ट'), desc: L('Business activities and examples', 'व्यावसायिक गतिविधियाँ और उदाहरण'), tag: 'act' },
+  { id: 'con', icon: '📜', name: L('Know Your Business Constitution', 'अपने व्यवसाय का संविधान जानें'), desc: L('Legal forms and formalities', 'कानूनी स्वरूप और औपचारिकताएँ'), tag: 'con' },
+  { id: 'dig', icon: '🔐', name: L('Digital Safety Challenge', 'डिजिटल सुरक्षा चुनौती'), desc: L('Digital payments and cyber safety', 'डिजिटल भुगतान और साइबर सुरक्षा'), tag: 'dig' },
+  { id: 'ent', icon: '🌟', name: L('Become an Entrepreneur', 'उद्यमी बनें'), desc: L('Mindset and first steps', 'सोच और पहले कदम'), tag: 'ent' }
+];
+
+/* Gamification levels (points: +10 per correct answer, +5 bonus when 3 or more in a row) */
+const LEVELS = [
+  { min: 0, name: L('Beginner', 'शुरुआती') },
+  { min: 60, name: L('Learner', 'सीखने वाला') },
+  { min: 200, name: L('Business Explorer', 'बिज़नेस एक्सप्लोरर') },
+  { min: 450, name: L('Business Champion', 'बिज़नेस चैंपियन') },
+  { min: 900, name: L('Business Expert', 'बिज़नेस एक्सपर्ट') }
+];
+
+/* Badges. rule(ctx) is evaluated after each quiz. ctx = {sum, store, stat(subject), solved(type)} */
+const BADGES = [
+  { id: 'first', icon: '🏁', name: L('First Quiz Completed', 'पहली क्विज़ पूरी'), rule: c => c.store.history.length >= 1 },
+  { id: 'acc', icon: '⭐', name: L('Accounting Star', 'अकाउंटिंग स्टार'), rule: c => c.sum.total >= 10 && c.sum.pct >= 80 && c.sum.accShare >= 0.6 },
+  { id: 'det', icon: '🕵️', name: L('Financial Detective', 'फाइनेंशियल डिटेक्टिव'), rule: c => c.solved('mistake') >= 5 },
+  { id: 'smart', icon: '🧠', name: L('Smart Entrepreneur', 'स्मार्ट उद्यमी'), rule: c => c.stat('BK').att >= 10 && c.stat('BK').cor / c.stat('BK').att >= 0.8 },
+  { id: 'plan', icon: '🗺️', name: L('Business Planning Expert', 'बिज़नेस प्लानिंग एक्सपर्ट'), rule: c => c.stat('S03').att >= 10 && c.stat('S03').cor / c.stat('S03').att >= 0.8 },
+  { id: 'dig', icon: '🔐', name: L('Digital Safety Champion', 'डिजिटल सुरक्षा चैंपियन'), rule: c => c.stat('S19').att >= 10 && c.stat('S19').cor / c.stat('S19').att >= 0.8 },
+  { id: 'perfect', icon: '🏆', name: L('Perfect Score Champion', 'परफेक्ट स्कोर चैंपियन'), rule: c => c.sum.total >= 10 && c.sum.pct === 100 }
+];
+
+/* Formula reference (button "Learn Important Business Formulas") */
+const FORMULAS = [
+  [L('Percentage', 'प्रतिशत'), L('Amount × Percentage ÷ 100', 'राशि × प्रतिशत ÷ 100')],
+  [L('Net Sales', 'शुद्ध बिक्री'), L('Sales − Sales Returns', 'बिक्री − बिक्री वापसी')],
+  [L('Cost of Goods Sold', 'बेचे गए माल की लागत'), L('Opening Stock + Purchases + Direct Costs − Closing Stock', 'प्रारंभिक स्टॉक + खरीद + प्रत्यक्ष लागत − अंतिम स्टॉक')],
+  [L('Gross Profit', 'सकल लाभ'), L('Net Sales − Cost of Goods Sold', 'शुद्ध बिक्री − बेचे गए माल की लागत')],
+  [L('Gross Profit Margin', 'सकल लाभ मार्जिन'), L('Gross Profit ÷ Net Sales × 100', 'सकल लाभ ÷ शुद्ध बिक्री × 100')],
+  [L('Mark-up Percentage', 'मार्क-अप प्रतिशत'), L('Gross Profit ÷ Cost × 100', 'सकल लाभ ÷ लागत × 100')],
+  [L('Net Profit (simplified)', 'शुद्ध लाभ (सरल)'), L('Gross Profit − Operating Expenses − Finance Costs − Other Applicable Charges', 'सकल लाभ − परिचालन व्यय − वित्तीय लागत − अन्य लागू शुल्क')],
+  [L('Net Profit Margin', 'शुद्ध लाभ मार्जिन'), L('Net Profit ÷ Net Sales × 100', 'शुद्ध लाभ ÷ शुद्ध बिक्री × 100')],
+  [L('Current Assets', 'चालू संपत्तियाँ'), L('Cash + Bank + Stock + Debtors + Other Current Assets', 'नकद + बैंक + स्टॉक + देनदार + अन्य चालू संपत्तियाँ')],
+  [L('Working Capital', 'कार्यशील पूँजी'), L('Current Assets − Current Liabilities', 'चालू संपत्तियाँ − चालू देनदारियाँ')],
+  [L('Current Ratio', 'चालू अनुपात'), L('Current Assets ÷ Current Liabilities', 'चालू संपत्तियाँ ÷ चालू देनदारियाँ')],
+  [L('Selling Price with Mark-up', 'मार्क-अप सहित विक्रय मूल्य'), L('Cost + Mark-up', 'लागत + मार्क-अप')],
+  [L('Selling Price for Target Margin', 'लक्षित मार्जिन हेतु विक्रय मूल्य'), L('Cost ÷ (1 − Desired Margin)', 'लागत ÷ (1 − वांछित मार्जिन)')],
+  [L('Contribution', 'योगदान'), L('Selling Price − Variable Cost', 'विक्रय मूल्य − परिवर्तनशील लागत')],
+  [L('Break-Even Quantity', 'ब्रेक-ईवन मात्रा'), L('Fixed Costs ÷ Contribution per Unit', 'स्थायी लागत ÷ प्रति इकाई योगदान')],
+  [L('Simple Interest', 'साधारण ब्याज'), L('Principal × Rate × Time ÷ 100', 'मूलधन × दर × समय ÷ 100')],
+  [L('Closing Cash', 'अंतिम नकद शेष'), L('Opening Cash + Receipts − Payments', 'प्रारंभिक नकद + प्राप्तियाँ − भुगतान')],
+  [L('Accounting Equation', 'लेखांकन समीकरण'), L('Assets = Liabilities + Capital', 'संपत्तियाँ = देनदारियाँ + पूँजी')],
+  [L('DSCR (book’s simplified method)', 'DSCR (पुस्तक की सरल विधि)'), L('(Profit after Tax + Depreciation + Interest) ÷ (Principal + Interest due)', '(कर पश्चात लाभ + मूल्यह्रास + ब्याज) ÷ (मूलधन + देय ब्याज)')]
+];
+const RULES = [
+  L('Clearly distinguish gross profit margin on sales from mark-up on cost.', 'बिक्री पर सकल लाभ मार्जिन और लागत पर मार्क-अप में स्पष्ट अंतर करें।'),
+  L('State whether a percentage is calculated on sales, cost or another base.', 'स्पष्ट बताएँ कि प्रतिशत बिक्री, लागत या किसी अन्य आधार पर निकाला गया है।'),
+  L('When calculating working capital, include only current assets and current liabilities.', 'कार्यशील पूँजी निकालते समय केवल चालू संपत्तियाँ और चालू देनदारियाँ लें।'),
+  L('Do not automatically treat the entire outstanding term loan as a current liability. Only the portion due within the relevant current-liability period is current.', 'पूरे बकाया सावधि ऋण (टर्म लोन) को अपने-आप चालू देनदारी न मानें। केवल संबंधित अवधि में देय भाग ही चालू देनदारी है।'),
+  L('Show debtors separately from cash and stock.', 'देनदारों को नकद और स्टॉक से अलग दिखाएँ।'),
+  L('Do not treat loan principal repayment as a Profit & Loss expense.', 'ऋण के मूलधन की अदायगी को लाभ-हानि खाते का खर्च न मानें।'),
+  L('Deduct interest as a finance cost in the appropriate Profit & Loss calculation.', 'ब्याज को उपयुक्त लाभ-हानि गणना में वित्तीय लागत के रूप में घटाएँ।'),
+  L('Consider opening stock and closing stock when calculating cost of goods sold.', 'बेचे गए माल की लागत निकालते समय प्रारंभिक और अंतिम स्टॉक दोनों लें।'),
+  L('State whether a selling price is before or after applicable taxes.', 'स्पष्ट बताएँ कि विक्रय मूल्य लागू करों से पहले है या बाद में।'),
+  L('These are simplified teaching formulas. Actual accounting treatment may depend on the nature of the transaction and applicable accounting and tax rules.', 'ये सरल शिक्षण सूत्र हैं। वास्तविक लेखांकन व्यवहार लेन-देन की प्रकृति तथा लागू लेखांकन एवं कर नियमों पर निर्भर कर सकता है।')
+];
+
+/* ===================== PART 2 – UI TEXT ===================== */
+const UI = {};
+UI.en = {
+  appName: 'MY BUSINESS QUIZ', tagline: 'Learn • Play • Practise • Grow',
+  subtitle: 'An Interactive Learning Companion to “My Business, My Future”',
+  welcome: 'Welcome! 🙏',
+  about: 'Practise business and accounting ideas through short quizzes. Listen to questions, answer by tapping or speaking, and learn from every mistake.',
+  startQuiz: '▶ Start Quiz', selectLanguage: 'Select Language', language: 'Language',
+  subjects: 'Subject-wise Learning', moreSubjects: 'More book subjects (questions to be added)', comingSoon: 'Coming soon',
+  myProgress: 'My Progress', dailyChallenge: 'Daily Challenge', instructions: 'How to Use', trainerMode: 'Trainer Mode',
+  specialChallenges: 'Special Challenges', settings: 'Settings', formulas: 'Learn Important Business Formulas', formulasShort: '📐 Formulas',
+  home: 'Home', back: '← Back', next: 'Next Question ➜', finish: 'Finish Quiz ✔', endQuiz: 'End quiz', endConfirm: 'End this quiz now? Unanswered questions will not get marks.',
+  questions: 'questions', question: 'Question', of: 'of', marks: 'marks', mark: 'mark', points: 'points', level: 'Level', streak: 'Streak',
+  chooseMode: 'Choose a quiz mode', difficulty: 'Difficulty', allLevels: 'All levels', lv1: 'Beginner', lv2: 'Intermediate', lv3: 'Advanced',
+  mQuick: 'Quick Quiz', mQuickD: '10 random questions, quick result', mSubject: 'Subject-wise Quiz', mSubjectD: 'Pick one or more subjects: 10, 20 or 25 questions',
+  mChapter: 'Chapter-wise Quiz', mChapterD: 'Practise one chapter / section', mFull: 'Full-length Assessment', mFullD: '50 questions with a full scorecard',
+  mDaily: 'Daily Business Challenge', mDailyD: 'A fresh set every day', mAcc: 'Accounting Challenge', mAccD: 'Practical accounting and finance questions',
+  mDec: 'Business Decision Challenge', mDecD: 'Situation-based decisions', mRev: 'Revision Mode', mRevD: 'Re-attempt questions you got wrong',
+  mRandom: 'Random Challenge', mRandomD: '15 questions from all subjects',
+  chooseSubjects: 'Choose subject(s)', selectAll: 'Select all', chooseChapter: 'Choose a chapter / section', howMany: 'How many questions?',
+  available: 'available', noQuestions: 'No questions match this selection. Try another level or subject.', noRevision: 'Nothing to revise yet – questions you answer wrongly will appear here.',
+  start: 'Start', dailyDone: 'Done today', dailyTodo: 'Not attempted today', dailyScore: 'Today’s score', dailyRetake: 'Today’s challenge is already saved. This attempt is for practice only.',
+  hearQ: '🔊 Listen', pause: '⏸ Pause', resume: '▶ Resume', repeat: '🔁 Repeat', stop: '⏹ Stop', speed: 'Speech speed', voice: 'Voice', voiceSettings: 'Voice settings', defaultVoice: 'Default voice',
+  noTTS: 'Listening is not supported on this browser. You can still read the question.',
+  noVoice: 'A voice for this language was not found on this device, so the question cannot be read aloud. Please read the written question.',
+  speakAns: '🎤 Speak Your Answer', listening: 'Listening… say “Option A”, “Option two” or the answer', heard: 'I heard', notUnderstood: 'Sorry, I could not match that to an option. Please try again or tap an answer.',
+  micNote: 'Voice answering needs a compatible browser (such as Chrome) and usually an internet connection. Tapping an answer always works.',
+  noMic: 'Voice answering is not available on this browser/device. Please tap your answer.', micDenied: 'Microphone permission was not given. Please allow it or tap your answer.',
+  noVoiceMatch: 'Voice answering works for choice questions. Please use the drop-downs here.',
+  correct: 'Correct Answer!', incorrect: 'Incorrect Answer', viewCorrect: 'View Correct Answer', correctIs: 'Correct Answer', yourAns: 'Your answer', youSelected: 'You selected',
+  explanation: 'Explanation', calc: 'Calculation', whyWrong: 'Why your answer is not correct', plusMarks: 'You earned', noMarks: 'No marks for this question.', noMarksRev: 'No marks, because the correct answer was viewed.',
+  correctTag: 'Correct', wrongTag: 'Wrong', trueT: '✔ True', falseT: '✘ False', option: 'Option', checkAns: 'Check Answer', chooseOne: '— choose —', matchHint: 'Match each item with its meaning. All pairs must be right to earn the mark.', matchAll: 'Please choose an answer for every row.',
+  praise: ['Well done!', 'Excellent!', 'Great thinking!', 'Spot on!', 'Very good!', 'You are learning fast!'],
+  keep: ['Keep going!', 'Every mistake is a lesson.', 'Read the explanation and try again.', 'You will get it next time!'],
+  streakMsg: 'in a row!', typeMcq: 'Multiple choice', typeTf: 'True or False', typeWwyd: 'What would you do?', typeCase: 'Case study', typeMistake: 'Identify the mistake', typeCalc: 'Calculation', typeMatch: 'Match the following',
+  result: 'Scorecard', yourName: 'Your name (optional)', date: 'Date', category: 'Quiz', totalQ: 'Total questions', attempted: 'Attempted', correctAns: 'Correct answers', wrongAns: 'Incorrect answers', marksObt: 'Marks obtained', maxMarks: 'Maximum marks',
+  percent: 'Percentage', perfLevel: 'Performance', timeTaken: 'Time taken', subjectWise: 'Performance by subject / topic', newBadges: 'New badges earned!', marksVsCorrect: 'Marks earned are counted separately from answers viewed or listened to – only correct answers earn marks.',
+  perf: ['Needs revision', 'Keep practising', 'Good', 'Very good', 'Excellent'],
+  reviewWrong: 'Review Wrong Answers', viewAll: 'View Correct Answers', retake: 'Retake Quiz', another: 'Choose Another Subject', listenExpl: '🔊 Listen to Explanations', share: 'Share Result', printIt: 'Download / Print Result',
+  noWrong: 'No wrong answers – great job! 🎉', tryAgain: 'Attempt these again', reviewTitle: 'Review', correctSoFar: 'correct so far', shared: 'Result copied. You can paste it anywhere.', yourMatch: 'Your choice', rightMatch: 'Correct match', notAnswered: 'Not answered',
+  totalQuizzes: 'Quizzes attempted', totalAnswered: 'Questions answered', accuracy: 'Overall accuracy', bestScore: 'Best score', bestStreak: 'Best streak', totalPoints: 'Total points',
+  recent: 'Recent quizzes', weak: 'Weak areas (below 60%)', noWeak: 'No weak areas yet. Keep practising!', toRevise: 'Questions to revise', reviseNow: 'Revise now', dailyRecord: 'Daily practice record', dayStreak: 'Day streak', days: 'days',
+  badges: 'Badges', locked: 'locked', progressNote: 'Your progress is saved only on this browser and device. It does not move automatically to another phone or computer.',
+  clearProgress: 'Clear all progress', clearConfirm: 'Delete all saved scores, history and badges on this device? This cannot be undone.', cleared: 'Progress cleared.', yes: 'Yes, delete', cancel: 'Cancel', close: 'Close', none: 'Nothing yet',
+  trainerTitle: 'Trainer Mode', trainerIntro: 'Run a group assessment on a projector or large screen. Show questions one by one, reveal the answer, and note how many participants answered correctly.',
+  participants: 'Number of participants', showAnswer: 'Show Answer', howManyRight: 'How many participants answered correctly?', startTrainer: 'Start group assessment', groupScore: 'Group score', groupResult: 'Group result summary', trainerNext: 'Next', rightCount: 'Correct', avgScore: 'Average score per participant', exitTrainer: 'Exit trainer mode',
+  helpTitle: 'How to use this app',
+  help: ['Tap “Start Quiz” and choose a mode. Choose your language at the top of any screen.', 'Read the question or tap “Listen” to hear it. Tap an answer, or tap “Speak Your Answer”.', 'A correct answer shows ✅ and earns the mark. A wrong answer shows ❌ – tap “View Correct Answer” to learn why.', 'Wrong answers earn no marks, and opening the correct answer does not give marks. There is no negative marking.', 'Use “Formulas” at any time during practice.', 'Revision Mode repeats the questions you missed. My Progress shows your scores.', 'Your name, scores and language are saved on this device only.', 'The core quiz works offline once the page has loaded. Voice answering needs a compatible browser and usually internet.'],
+  settingsTitle: 'Settings', saved: 'Saved', installNote: 'Tip: In Chrome or Edge you can “Install app” / “Add to Home screen” for quick access.',
+  formulaTitle: 'Important Business Formulas', rulesTitle: 'Important rules', formulaCol: 'Calculation', formulaCol2: 'Formula',
+  credit: 'Developed by Anil Sharma', rupees: 'rupees', divBy: 'divided by', timesBy: 'multiplied by', minus: 'minus', plus: 'plus', equals: 'equals',
+  bankNote: 'Questions in this version come from the Additional Question Bank and Formula Reference supplied for the book “My Business, My Future”. More chapters can be added.',
+  fresh: 'Fresh practice question', ended: 'Quiz ended early', sec: 'sec', min: 'min', answeredN: 'answered', exitReview: 'Back to scorecard', anotherSet: 'Try a new set'
+};
+UI.hi = {
+  appName: 'MY BUSINESS QUIZ', tagline: 'सीखें • खेलें • अभ्यास करें • आगे बढ़ें',
+  subtitle: 'पुस्तक “माय बिज़नेस, माय फ्यूचर” का इंटरैक्टिव अध्ययन साथी',
+  welcome: 'स्वागत है! 🙏',
+  about: 'छोटी क्विज़ के ज़रिए व्यवसाय और लेखांकन की अवधारणाओं का अभ्यास करें। प्रश्न सुनें, छूकर या बोलकर उत्तर दें और हर गलती से सीखें।',
+  startQuiz: '▶ क्विज़ शुरू करें', selectLanguage: 'भाषा चुनें', language: 'भाषा',
+  subjects: 'विषयवार सीखें', moreSubjects: 'पुस्तक के अन्य विषय (प्रश्न जोड़े जाने हैं)', comingSoon: 'जल्द आ रहा है',
+  myProgress: 'मेरी प्रगति', dailyChallenge: 'दैनिक चुनौती', instructions: 'उपयोग कैसे करें', trainerMode: 'प्रशिक्षक मोड',
+  specialChallenges: 'विशेष चुनौतियाँ', settings: 'सेटिंग्स', formulas: 'महत्वपूर्ण व्यावसायिक सूत्र सीखें', formulasShort: '📐 सूत्र',
+  home: 'होम', back: '← वापस', next: 'अगला प्रश्न ➜', finish: 'क्विज़ पूरी करें ✔', endQuiz: 'क्विज़ समाप्त करें', endConfirm: 'क्या अभी क्विज़ समाप्त करें? बिना उत्तर वाले प्रश्नों पर अंक नहीं मिलेंगे।',
+  questions: 'प्रश्न', question: 'प्रश्न', of: 'में से', marks: 'अंक', mark: 'अंक', points: 'पॉइंट', level: 'स्तर', streak: 'लगातार',
+  chooseMode: 'क्विज़ का प्रकार चुनें', difficulty: 'कठिनाई स्तर', allLevels: 'सभी स्तर', lv1: 'आरंभिक', lv2: 'मध्यम', lv3: 'उन्नत',
+  mQuick: 'क्विक क्विज़', mQuickD: '10 यादृच्छिक प्रश्न, तुरंत परिणाम', mSubject: 'विषयवार क्विज़', mSubjectD: 'एक या अधिक विषय चुनें: 10, 20 या 25 प्रश्न',
+  mChapter: 'अध्यायवार क्विज़', mChapterD: 'एक अध्याय / खंड का अभ्यास', mFull: 'पूर्ण मूल्यांकन', mFullD: '50 प्रश्न और पूरा स्कोरकार्ड',
+  mDaily: 'दैनिक बिज़नेस चुनौती', mDailyD: 'हर दिन नया सेट', mAcc: 'अकाउंटिंग चुनौती', mAccD: 'व्यावहारिक लेखांकन और वित्त प्रश्न',
+  mDec: 'बिज़नेस निर्णय चुनौती', mDecD: 'परिस्थिति आधारित निर्णय', mRev: 'पुनरावृत्ति मोड', mRevD: 'जिन प्रश्नों में गलती हुई उन्हें फिर हल करें',
+  mRandom: 'रैंडम चुनौती', mRandomD: 'सभी विषयों से 15 प्रश्न',
+  chooseSubjects: 'विषय चुनें', selectAll: 'सभी चुनें', chooseChapter: 'अध्याय / खंड चुनें', howMany: 'कितने प्रश्न?',
+  available: 'उपलब्ध', noQuestions: 'इस चयन के लिए कोई प्रश्न नहीं है। कोई और स्तर या विषय चुनें।', noRevision: 'अभी दोहराने के लिए कुछ नहीं है – गलत उत्तर वाले प्रश्न यहाँ दिखेंगे।',
+  start: 'शुरू करें', dailyDone: 'आज पूरी हुई', dailyTodo: 'आज प्रयास नहीं किया', dailyScore: 'आज का स्कोर', dailyRetake: 'आज की चुनौती पहले ही सहेजी जा चुकी है। यह प्रयास केवल अभ्यास के लिए है।',
+  hearQ: '🔊 सुनें', pause: '⏸ रोकें', resume: '▶ फिर चलाएँ', repeat: '🔁 दोहराएँ', stop: '⏹ बंद करें', speed: 'बोलने की गति', voice: 'आवाज़', voiceSettings: 'आवाज़ की सेटिंग', defaultVoice: 'डिफ़ॉल्ट आवाज़',
+  noTTS: 'इस ब्राउज़र में सुनने की सुविधा उपलब्ध नहीं है। आप प्रश्न पढ़ सकते हैं।',
+  noVoice: 'इस भाषा की आवाज़ इस डिवाइस पर नहीं मिली, इसलिए प्रश्न बोलकर नहीं सुनाया जा सकता। कृपया लिखा हुआ प्रश्न पढ़ें।',
+  speakAns: '🎤 बोलकर उत्तर दें', listening: 'सुन रहा हूँ… “विकल्प ए”, “विकल्प दो” या उत्तर बोलें', heard: 'मैंने सुना', notUnderstood: 'क्षमा करें, यह किसी विकल्प से मेल नहीं खाया। कृपया फिर बोलें या उत्तर पर टैप करें।',
+  micNote: 'बोलकर उत्तर देने के लिए संगत ब्राउज़र (जैसे Chrome) और आमतौर पर इंटरनेट चाहिए। उत्तर पर टैप करना हमेशा काम करता है।',
+  noMic: 'इस ब्राउज़र/डिवाइस पर बोलकर उत्तर देने की सुविधा उपलब्ध नहीं है। कृपया उत्तर पर टैप करें।', micDenied: 'माइक्रोफ़ोन की अनुमति नहीं मिली। कृपया अनुमति दें या उत्तर पर टैप करें।',
+  noVoiceMatch: 'बोलकर उत्तर विकल्प वाले प्रश्नों के लिए है। यहाँ कृपया ड्रॉप-डाउन का उपयोग करें।',
+  correct: 'सही उत्तर!', incorrect: 'गलत उत्तर', viewCorrect: 'सही उत्तर देखें', correctIs: 'सही उत्तर', yourAns: 'आपका उत्तर', youSelected: 'आपने चुना',
+  explanation: 'स्पष्टीकरण', calc: 'गणना', whyWrong: 'आपका उत्तर सही क्यों नहीं है', plusMarks: 'आपको मिले', noMarks: 'इस प्रश्न पर कोई अंक नहीं।', noMarksRev: 'कोई अंक नहीं, क्योंकि सही उत्तर देख लिया गया।',
+  correctTag: 'सही', wrongTag: 'गलत', trueT: '✔ सही', falseT: '✘ गलत', option: 'विकल्प', checkAns: 'उत्तर जाँचें', chooseOne: '— चुनें —', matchHint: 'हर मद को उसके अर्थ से मिलाएँ। अंक पाने के लिए सभी जोड़ियाँ सही होनी चाहिए।', matchAll: 'कृपया हर पंक्ति के लिए उत्तर चुनें।',
+  praise: ['शाबाश!', 'बहुत बढ़िया!', 'बढ़िया सोच!', 'बिल्कुल सही!', 'बहुत अच्छा!', 'आप तेज़ी से सीख रहे हैं!'],
+  keep: ['हिम्मत रखें!', 'हर गलती एक सबक है।', 'स्पष्टीकरण पढ़ें और फिर प्रयास करें।', 'अगली बार ज़रूर सही होगा!'],
+  streakMsg: 'लगातार सही!', typeMcq: 'बहुविकल्पीय', typeTf: 'सही या गलत', typeWwyd: 'आप क्या करेंगे?', typeCase: 'केस अध्ययन', typeMistake: 'गलती पहचानें', typeCalc: 'गणना', typeMatch: 'मिलान करें',
+  result: 'स्कोरकार्ड', yourName: 'आपका नाम (वैकल्पिक)', date: 'दिनांक', category: 'क्विज़', totalQ: 'कुल प्रश्न', attempted: 'हल किए', correctAns: 'सही उत्तर', wrongAns: 'गलत उत्तर', marksObt: 'प्राप्त अंक', maxMarks: 'पूर्णांक',
+  percent: 'प्रतिशत', perfLevel: 'प्रदर्शन', timeTaken: 'लगा समय', subjectWise: 'विषय / टॉपिक के अनुसार प्रदर्शन', newBadges: 'नए बैज मिले!', marksVsCorrect: 'अंक केवल सही उत्तरों पर मिलते हैं – उत्तर देखने या सुनने पर अंक नहीं मिलते।',
+  perf: ['दोहराने की ज़रूरत', 'अभ्यास जारी रखें', 'अच्छा', 'बहुत अच्छा', 'उत्कृष्ट'],
+  reviewWrong: 'गलत उत्तर देखें', viewAll: 'सही उत्तर देखें', retake: 'क्विज़ फिर दें', another: 'दूसरा विषय चुनें', listenExpl: '🔊 स्पष्टीकरण सुनें', share: 'परिणाम साझा करें', printIt: 'परिणाम डाउनलोड / प्रिंट करें',
+  noWrong: 'कोई गलत उत्तर नहीं – शाबाश! 🎉', tryAgain: 'इन्हें फिर हल करें', reviewTitle: 'समीक्षा', correctSoFar: 'अब तक सही', shared: 'परिणाम कॉपी हो गया। आप इसे कहीं भी चिपका सकते हैं।', yourMatch: 'आपका चयन', rightMatch: 'सही मिलान', notAnswered: 'उत्तर नहीं दिया',
+  totalQuizzes: 'हल की गई क्विज़', totalAnswered: 'हल किए गए प्रश्न', accuracy: 'कुल सटीकता', bestScore: 'सर्वश्रेष्ठ स्कोर', bestStreak: 'सबसे लंबी लगातार शृंखला', totalPoints: 'कुल पॉइंट',
+  recent: 'हाल की क्विज़', weak: 'कमज़ोर क्षेत्र (60% से कम)', noWeak: 'अभी कोई कमज़ोर क्षेत्र नहीं। अभ्यास जारी रखें!', toRevise: 'दोहराने योग्य प्रश्न', reviseNow: 'अभी दोहराएँ', dailyRecord: 'दैनिक अभ्यास रिकॉर्ड', dayStreak: 'लगातार दिन', days: 'दिन',
+  badges: 'बैज', locked: 'बंद', progressNote: 'आपकी प्रगति केवल इसी ब्राउज़र और डिवाइस पर सहेजी जाती है। यह अपने-आप दूसरे फ़ोन या कंप्यूटर पर नहीं जाती।',
+  clearProgress: 'सारी प्रगति मिटाएँ', clearConfirm: 'इस डिवाइस पर सहेजे सभी स्कोर, इतिहास और बैज मिटा दें? यह वापस नहीं हो सकेगा।', cleared: 'प्रगति मिटा दी गई।', yes: 'हाँ, मिटाएँ', cancel: 'रद्द करें', close: 'बंद करें', none: 'अभी कुछ नहीं',
+  trainerTitle: 'प्रशिक्षक मोड', trainerIntro: 'प्रोजेक्टर या बड़ी स्क्रीन पर समूह मूल्यांकन चलाएँ। प्रश्न एक-एक करके दिखाएँ, उत्तर बताएँ और लिखें कि कितने प्रतिभागियों ने सही उत्तर दिया।',
+  participants: 'प्रतिभागियों की संख्या', showAnswer: 'उत्तर दिखाएँ', howManyRight: 'कितने प्रतिभागियों ने सही उत्तर दिया?', startTrainer: 'समूह मूल्यांकन शुरू करें', groupScore: 'समूह स्कोर', groupResult: 'समूह परिणाम सारांश', trainerNext: 'आगे', rightCount: 'सही', avgScore: 'प्रति प्रतिभागी औसत स्कोर', exitTrainer: 'प्रशिक्षक मोड से बाहर',
+  helpTitle: 'इस ऐप का उपयोग कैसे करें',
+  help: ['“क्विज़ शुरू करें” दबाएँ और प्रकार चुनें। किसी भी स्क्रीन के ऊपर से भाषा चुनें।', 'प्रश्न पढ़ें या “सुनें” दबाकर सुनें। किसी उत्तर पर टैप करें या “बोलकर उत्तर दें” दबाएँ।', 'सही उत्तर पर ✅ दिखता है और अंक मिलता है। गलत उत्तर पर ❌ दिखता है – कारण जानने के लिए “सही उत्तर देखें” दबाएँ।', 'गलत उत्तर पर अंक नहीं मिलते और सही उत्तर खोलने पर भी अंक नहीं मिलते। कोई ऋणात्मक अंकन नहीं है।', 'अभ्यास के दौरान कभी भी “सूत्र” दबाकर सूत्र देखें।', 'पुनरावृत्ति मोड छूटे हुए प्रश्न दोहराता है। मेरी प्रगति में आपके स्कोर दिखते हैं।', 'आपका नाम, स्कोर और भाषा केवल इसी डिवाइस पर सहेजे जाते हैं।', 'पेज एक बार खुलने के बाद मुख्य क्विज़ बिना इंटरनेट के चलती है। बोलकर उत्तर देने के लिए संगत ब्राउज़र और आमतौर पर इंटरनेट चाहिए।'],
+  settingsTitle: 'सेटिंग्स', saved: 'सहेजा गया', installNote: 'सुझाव: Chrome या Edge में “Install app” / “Add to Home screen” से इसे तुरंत खोलने के लिए जोड़ सकते हैं।',
+  formulaTitle: 'महत्वपूर्ण व्यावसायिक सूत्र', rulesTitle: 'महत्वपूर्ण नियम', formulaCol: 'गणना', formulaCol2: 'सूत्र',
+  credit: 'विकसित: अनिल शर्मा', rupees: 'रुपये', divBy: 'भाग', timesBy: 'गुणा', minus: 'घटा', plus: 'जोड़', equals: 'बराबर',
+  bankNote: 'इस संस्करण के प्रश्न पुस्तक “माय बिज़नेस, माय फ्यूचर” के लिए दिए गए अतिरिक्त प्रश्न बैंक और सूत्र संदर्भ से लिए गए हैं। और अध्याय जोड़े जा सकते हैं।',
+  fresh: 'नया अभ्यास प्रश्न', ended: 'क्विज़ बीच में समाप्त', sec: 'सेकंड', min: 'मिनट', answeredN: 'हल किए', exitReview: 'स्कोरकार्ड पर वापस', anotherSet: 'नया सेट आज़माएँ'
+};
+
+/* ===================== PART 3 – QUESTION BANK ===================== */
+const BANK = [];
+const B = o => { BANK.push(Object.assign({ marks: 1, ord: false, tags: [], chNo: null, partNo: null }, o)); };
+const SRC = 'Additional Question Bank';
+
+/* ---- Business Mathematics & Financial Statements: Part A – Percentage and basic calculations ---- */
+B({ id: 'BM-001', subject: 'BM', part: 'A', type: 'calc', level: 1, tags: ['acc'], ord: true, src: SRC + ' Q1',
+  q: L('A woman entrepreneur invests ₹8,000 in purchasing goods. What is 15% of ₹8,000?', 'एक महिला उद्यमी माल खरीदने में ₹8,000 लगाती है। ₹8,000 का 15% कितना होगा?'),
+  o: OL(['₹800', '₹1,000', '₹1,200', '₹1,500']), a: 2,
+  c: L('8,000 × 15 ÷ 100 = ₹1,200'), e: L('Percentage of an amount = Amount × Percentage ÷ 100.', 'किसी राशि का प्रतिशत = राशि × प्रतिशत ÷ 100।') });
+B({ id: 'BM-002', subject: 'BM', part: 'A', type: 'calc', level: 1, tags: ['acc'], ord: true, src: SRC + ' Q2',
+  q: L('A shopkeeper sells 150 items at ₹80 per item. What are the total sales?', 'एक दुकानदार ₹80 प्रति वस्तु की दर से 150 वस्तुएँ बेचता है। कुल बिक्री कितनी है?'),
+  o: OL(['₹10,000', '₹11,000', '₹12,000', '₹15,000']), a: 2,
+  c: L('150 × ₹80 = ₹12,000'), e: L('Total sales = Number of items × Selling price per item.', 'कुल बिक्री = वस्तुओं की संख्या × प्रति वस्तु विक्रय मूल्य।') });
+B({ id: 'BM-003', subject: 'BM', part: 'A', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q3',
+  q: L('Last month’s sales were ₹80,000. This month’s sales are ₹1,00,000. What is the percentage increase?', 'पिछले महीने की बिक्री ₹80,000 थी। इस महीने की बिक्री ₹1,00,000 है। प्रतिशत वृद्धि कितनी है?'),
+  o: OL(['20%', '25%', '30%', '35%']), a: 1,
+  c: L('Increase = ₹1,00,000 − ₹80,000 = ₹20,000\nPercentage increase = 20,000 ÷ 80,000 × 100 = 25%'),
+  e: L('Percentage increase is always calculated on the earlier (old) figure.', 'प्रतिशत वृद्धि हमेशा पहले (पुराने) आँकड़े के आधार पर निकाली जाती है।') });
+B({ id: 'BM-004', subject: 'BM', part: 'A', type: 'calc', level: 1, tags: ['acc'], ord: true, src: SRC + ' Q4',
+  q: L('A product has a marked price of ₹2,500. The shopkeeper gives a discount of 10%. What is the selling price?', 'किसी वस्तु का अंकित मूल्य ₹2,500 है। दुकानदार 10% छूट देता है। विक्रय मूल्य कितना होगा?'),
+  o: OL(['₹2,000', '₹2,200', '₹2,250', '₹2,400']), a: 2,
+  c: L('Discount = ₹2,500 × 10% = ₹250\nSelling price = ₹2,500 − ₹250 = ₹2,250'), e: L('Selling price after discount = Marked price − Discount.', 'छूट के बाद विक्रय मूल्य = अंकित मूल्य − छूट।') });
+
+/* ---- Part B – Cost price, selling price and gross profit ---- */
+B({ id: 'BM-005', subject: 'BM', part: 'B', type: 'calc', level: 1, tags: ['acc'], ord: true, src: SRC + ' Q5',
+  q: L('A business has net sales of ₹1,20,000 and cost of goods sold of ₹75,000. What is its gross profit?', 'एक व्यवसाय की शुद्ध बिक्री ₹1,20,000 और बेचे गए माल की लागत ₹75,000 है। उसका सकल लाभ कितना है?'),
+  o: OL(['₹35,000', '₹40,000', '₹45,000', '₹50,000']), a: 2,
+  c: L('₹1,20,000 − ₹75,000 = ₹45,000'), e: L('Gross Profit = Net Sales − Cost of Goods Sold.', 'सकल लाभ = शुद्ध बिक्री − बेचे गए माल की लागत।') });
+B({ id: 'BM-006', subject: 'BM', part: 'B', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q6',
+  q: L('A business earns gross profit of ₹45,000 on net sales of ₹1,20,000. What is its gross profit margin on sales?', 'एक व्यवसाय को ₹1,20,000 की शुद्ध बिक्री पर ₹45,000 सकल लाभ होता है। बिक्री पर उसका सकल लाभ मार्जिन कितना है?'),
+  o: OL(['25%', '30%', '37.5%', '45%']), a: 2,
+  c: L('45,000 ÷ 1,20,000 × 100 = 37.5%'), e: L('Gross Profit Margin = Gross Profit ÷ Net Sales × 100. The base is sales.', 'सकल लाभ मार्जिन = सकल लाभ ÷ शुद्ध बिक्री × 100। आधार बिक्री है।') });
+B({ id: 'BM-007', subject: 'BM', part: 'B', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q7',
+  q: L('A product costs ₹500. The entrepreneur wants to add a 20% mark-up on cost. What should be the selling price, before any applicable tax?', 'एक वस्तु की लागत ₹500 है। उद्यमी लागत पर 20% मार्क-अप जोड़ना चाहती है। किसी लागू कर से पहले विक्रय मूल्य कितना होना चाहिए?'),
+  o: OL(['₹550', '₹580', '₹600', '₹620']), a: 2,
+  c: L('Mark-up = ₹500 × 20% = ₹100\nSelling price = ₹500 + ₹100 = ₹600'), e: L('Selling Price = Cost + Mark-up. Mark-up is calculated on cost.', 'विक्रय मूल्य = लागत + मार्क-अप। मार्क-अप लागत पर निकाला जाता है।') });
+B({ id: 'BM-008', subject: 'BM', part: 'B', type: 'calc', level: 3, tags: ['acc'], ord: true, src: SRC + ' Q8',
+  q: L('The cost of a product is ₹600. The entrepreneur wants a gross profit margin of 25% on the selling price. What should be the selling price, before applicable tax?', 'एक वस्तु की लागत ₹600 है। उद्यमी बिक्री मूल्य पर 25% सकल लाभ मार्जिन चाहती है। लागू कर से पहले विक्रय मूल्य कितना होना चाहिए?'),
+  o: OL(['₹750', '₹780', '₹800', '₹825']), a: 2,
+  c: L('If gross profit is 25% of selling price, cost is 75% of selling price.\nSelling price = ₹600 ÷ 0.75 = ₹800\nGross profit = ₹800 − ₹600 = ₹200'),
+  e: L('Learning point: a 25% mark-up on cost and a 25% gross profit margin on sales are not the same.', 'सीख: लागत पर 25% मार्क-अप और बिक्री पर 25% सकल लाभ मार्जिन एक जैसे नहीं हैं।'),
+  w: { en: { 0: '₹750 adds 25% of cost (a mark-up). The question asks for a margin on the selling price.' }, hi: { 0: '₹750 में लागत का 25% जोड़ा गया है (मार्क-अप)। प्रश्न में बिक्री मूल्य पर मार्जिन माँगा गया है।' } } });
+B({ id: 'BM-009', subject: 'BM', part: 'B', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q9',
+  q: L('A trading business has opening stock ₹20,000, purchases ₹80,000 and closing stock ₹25,000. What is the cost of goods sold, assuming no other adjustments or direct costs?', 'एक व्यापारिक व्यवसाय में प्रारंभिक स्टॉक ₹20,000, खरीद ₹80,000 और अंतिम स्टॉक ₹25,000 है। कोई अन्य समायोजन या प्रत्यक्ष लागत न मानें तो बेचे गए माल की लागत कितनी है?'),
+  o: OL(['₹70,000', '₹75,000', '₹80,000', '₹1,05,000']), a: 1,
+  c: L('₹20,000 + ₹80,000 − ₹25,000 = ₹75,000'), e: L('Cost of Goods Sold = Opening Stock + Purchases − Closing Stock.', 'बेचे गए माल की लागत = प्रारंभिक स्टॉक + खरीद − अंतिम स्टॉक।'),
+  w: { en: { 3: '₹1,05,000 adds the closing stock to purchases. Closing stock is deducted, not added.' }, hi: { 3: '₹1,05,000 में खरीद के साथ अंतिम स्टॉक जोड़ा गया है। अंतिम स्टॉक घटाया जाता है, जोड़ा नहीं जाता।' } } });
+B({ id: 'BM-010', subject: 'BM', part: 'B', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q10',
+  q: L('A shop starts with opening stock of ₹18,000. Purchases during the period are ₹62,000. Cost of goods sold is ₹70,000. What is the closing stock, assuming no other adjustments?', 'एक दुकान का प्रारंभिक स्टॉक ₹18,000 है। अवधि में खरीद ₹62,000 है। बेचे गए माल की लागत ₹70,000 है। कोई अन्य समायोजन न मानें तो अंतिम स्टॉक कितना है?'),
+  o: OL(['₹8,000', '₹10,000', '₹12,000', '₹15,000']), a: 1,
+  c: L('₹18,000 + ₹62,000 − ₹70,000 = ₹10,000'), e: L('Closing Stock = Opening Stock + Purchases − Cost of Goods Sold.', 'अंतिम स्टॉक = प्रारंभिक स्टॉक + खरीद − बेचे गए माल की लागत।') });
+
+/* ---- Part C – Net profit and Profit & Loss ---- */
+B({ id: 'BM-011', subject: 'BM', part: 'C', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q11',
+  q: L('A business has: Gross profit ₹45,000; Wages ₹15,000; Rent ₹6,000; Power and other expenses ₹4,000; Depreciation ₹2,000; Interest ₹3,000. What is the net profit before tax, assuming no other income or expenses?', 'एक व्यवसाय में: सकल लाभ ₹45,000; मजदूरी ₹15,000; किराया ₹6,000; बिजली व अन्य खर्च ₹4,000; मूल्यह्रास ₹2,000; ब्याज ₹3,000। कोई अन्य आय या खर्च न मानें तो कर पूर्व शुद्ध लाभ कितना है?'),
+  o: OL(['₹12,000', '₹15,000', '₹18,000', '₹20,000']), a: 1,
+  c: L('Total expenses = 15,000 + 6,000 + 4,000 + 2,000 + 3,000 = ₹30,000\nNet profit = ₹45,000 − ₹30,000 = ₹15,000'), e: L('Net profit = Gross profit − operating expenses − finance costs (interest) and other charges.', 'शुद्ध लाभ = सकल लाभ − परिचालन व्यय − वित्तीय लागत (ब्याज) और अन्य शुल्क।') });
+B({ id: 'BM-012', subject: 'BM', part: 'C', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q12',
+  q: L('A business earns net profit before tax of ₹15,000 on net sales of ₹1,20,000. What is its net profit margin before tax?', 'एक व्यवसाय को ₹1,20,000 की शुद्ध बिक्री पर ₹15,000 कर पूर्व शुद्ध लाभ होता है। उसका कर पूर्व शुद्ध लाभ मार्जिन कितना है?'),
+  o: OL(['10%', '12.5%', '15%', '20%']), a: 1,
+  c: L('15,000 ÷ 1,20,000 × 100 = 12.5%'), e: L('Net Profit Margin = Net Profit ÷ Net Sales × 100.', 'शुद्ध लाभ मार्जिन = शुद्ध लाभ ÷ शुद्ध बिक्री × 100।') });
+B({ id: 'BM-013', subject: 'BM', part: 'C', type: 'mcq', level: 1, tags: ['acc'], src: SRC + ' Q13',
+  q: L('Which statement about gross profit is correct?', 'सकल लाभ के बारे में कौन-सा कथन सही है?'),
+  o: OL(['Gross profit is always lower than net profit.', 'Gross profit is calculated before deducting operating expenses and finance costs.', 'Gross profit includes the owner’s personal income.', 'Gross profit is the same as cash balance.'],
+        ['सकल लाभ हमेशा शुद्ध लाभ से कम होता है।', 'सकल लाभ की गणना परिचालन व्यय और वित्तीय लागत घटाने से पहले की जाती है।', 'सकल लाभ में मालिक की निजी आय शामिल होती है।', 'सकल लाभ और नकद शेष एक ही चीज़ है।']), a: 1,
+  e: L('Gross profit is calculated after deducting cost of goods sold from net sales. Operating expenses and finance costs are deducted afterwards when calculating net profit.', 'सकल लाभ शुद्ध बिक्री में से बेचे गए माल की लागत घटाकर निकलता है। परिचालन व्यय और वित्तीय लागत बाद में शुद्ध लाभ निकालते समय घटाई जाती हैं।') });
+
+/* ---- Part D – Current assets, current liabilities, working capital ---- */
+B({ id: 'BM-014', subject: 'BM', part: 'D', type: 'mcq', level: 1, tags: ['acc'], src: SRC + ' Q14',
+  q: L('Which of the following is normally a current asset of a trading business?', 'व्यापारिक व्यवसाय की कौन-सी वस्तु सामान्यतः चालू संपत्ति होती है?'),
+  o: OL(['Business machinery', 'Building', 'Stock', 'Long-term investment in equipment'], ['व्यावसायिक मशीनरी', 'भवन', 'स्टॉक (माल)', 'उपकरण में दीर्घकालिक निवेश']), a: 2,
+  e: L('Stock held for sale in the normal course of business is a current asset.', 'सामान्य व्यवसाय में बिक्री के लिए रखा गया स्टॉक चालू संपत्ति होता है।') });
+B({ id: 'BM-015', subject: 'BM', part: 'D', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q15',
+  q: L('A business has: Cash and bank ₹18,000; Stock ₹25,000; Debtors ₹12,000. What are its total current assets, assuming these are all its current assets?', 'एक व्यवसाय में: नकद और बैंक ₹18,000; स्टॉक ₹25,000; देनदार ₹12,000। ये ही सभी चालू संपत्तियाँ मानें तो कुल चालू संपत्तियाँ कितनी हैं?'),
+  o: OL(['₹45,000', '₹50,000', '₹55,000', '₹60,000']), a: 2,
+  c: L('₹18,000 + ₹25,000 + ₹12,000 = ₹55,000'), e: L('Current Assets = Cash and Bank + Stock + Debtors (+ other current assets).', 'चालू संपत्तियाँ = नकद और बैंक + स्टॉक + देनदार (+ अन्य चालू संपत्तियाँ)।') });
+B({ id: 'BM-016', subject: 'BM', part: 'D', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q16',
+  q: L('A business has current assets of ₹55,000 and current liabilities of ₹10,000. What is its working capital?', 'एक व्यवसाय की चालू संपत्तियाँ ₹55,000 और चालू देनदारियाँ ₹10,000 हैं। उसकी कार्यशील पूँजी कितनी है?'),
+  o: OL(['₹35,000', '₹40,000', '₹45,000', '₹65,000']), a: 2,
+  c: L('₹55,000 − ₹10,000 = ₹45,000'), e: L('Working Capital = Current Assets − Current Liabilities. It shows funds available for day-to-day operations.', 'कार्यशील पूँजी = चालू संपत्तियाँ − चालू देनदारियाँ। यह दैनिक संचालन के लिए उपलब्ध धन दर्शाती है।'),
+  w: { en: { 3: '₹65,000 adds the liabilities. Working capital subtracts current liabilities.' }, hi: { 3: '₹65,000 में देनदारियाँ जोड़ दी गई हैं। कार्यशील पूँजी में चालू देनदारियाँ घटाई जाती हैं।' } } });
+B({ id: 'BM-017', subject: 'BM', part: 'D', type: 'calc', level: 3, tags: ['acc'], ord: true, src: SRC + ' Q17',
+  q: L('A business has: Cash ₹20,000; Stock ₹35,000; Debtors ₹25,000; Creditors due within the next 12 months ₹30,000; Other current liabilities ₹10,000. What is its working capital?', 'एक व्यवसाय में: नकद ₹20,000; स्टॉक ₹35,000; देनदार ₹25,000; अगले 12 महीनों में देय लेनदार ₹30,000; अन्य चालू देनदारियाँ ₹10,000। उसकी कार्यशील पूँजी कितनी है?'),
+  o: OL(['₹30,000', '₹35,000', '₹40,000', '₹50,000']), a: 2,
+  c: L('Current assets = 20,000 + 35,000 + 25,000 = ₹80,000\nCurrent liabilities = 30,000 + 10,000 = ₹40,000\nWorking capital = ₹80,000 − ₹40,000 = ₹40,000'), e: L('Add all current assets, add all current liabilities, then subtract.', 'सभी चालू संपत्तियाँ जोड़ें, सभी चालू देनदारियाँ जोड़ें, फिर घटाएँ।') });
+B({ id: 'BM-018', subject: 'BM', part: 'D', type: 'calc', level: 3, tags: ['acc'], ord: true, src: SRC + ' Q18',
+  q: L('A business has current assets of ₹90,000 and current liabilities of ₹60,000. What is its current ratio?', 'एक व्यवसाय की चालू संपत्तियाँ ₹90,000 और चालू देनदारियाँ ₹60,000 हैं। उसका चालू अनुपात कितना है?'),
+  o: OL(['1:1', '1.25:1', '1.5:1', '2:1']), a: 2,
+  c: L('90,000 ÷ 60,000 = 1.5\nThe ratio is 1.5:1'), e: L('Current Ratio = Current Assets ÷ Current Liabilities.', 'चालू अनुपात = चालू संपत्तियाँ ÷ चालू देनदारियाँ।') });
+
+/* ---- Part E – Break-even and contribution ---- */
+B({ id: 'BM-019', subject: 'BM', part: 'E', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q19',
+  q: L('A product is sold for ₹200. Its variable cost is ₹150 per unit. What is the contribution per unit?', 'एक वस्तु ₹200 में बिकती है। उसकी परिवर्तनशील लागत ₹150 प्रति इकाई है। प्रति इकाई योगदान कितना है?'),
+  o: OL(['₹30', '₹40', '₹50', '₹60']), a: 2,
+  c: L('₹200 − ₹150 = ₹50'), e: L('Contribution = Selling Price − Variable Cost.', 'योगदान = विक्रय मूल्य − परिवर्तनशील लागत।') });
+B({ id: 'BM-020', subject: 'BM', part: 'E', type: 'calc', level: 3, tags: ['acc'], ord: true, src: SRC + ' Q20',
+  q: L('A business has fixed costs of ₹40,000. Contribution per unit is ₹80. How many units must it sell to break even?', 'एक व्यवसाय की स्थायी लागत ₹40,000 है। प्रति इकाई योगदान ₹80 है। ब्रेक-ईवन के लिए उसे कितनी इकाइयाँ बेचनी होंगी?'),
+  o: OL(['400 units', '450 units', '500 units', '600 units'], ['400 इकाइयाँ', '450 इकाइयाँ', '500 इकाइयाँ', '600 इकाइयाँ']), a: 2,
+  c: L('40,000 ÷ 80 = 500 units'), e: L('Break-Even Quantity = Fixed Costs ÷ Contribution per Unit.', 'ब्रेक-ईवन मात्रा = स्थायी लागत ÷ प्रति इकाई योगदान।') });
+B({ id: 'BM-021', subject: 'BM', part: 'E', type: 'calc', level: 3, tags: ['acc'], ord: true, src: SRC + ' Q21',
+  q: L('A business sells 600 units. Contribution per unit is ₹80 and total fixed costs are ₹40,000. What is the operating profit, assuming no other costs?', 'एक व्यवसाय 600 इकाइयाँ बेचता है। प्रति इकाई योगदान ₹80 और कुल स्थायी लागत ₹40,000 है। कोई अन्य लागत न मानें तो परिचालन लाभ कितना है?'),
+  o: OL(['₹4,000', '₹6,000', '₹8,000', '₹10,000']), a: 2,
+  c: L('Total contribution = 600 × ₹80 = ₹48,000\nOperating profit = ₹48,000 − ₹40,000 = ₹8,000'), e: L('Profit = Total contribution − Fixed costs.', 'लाभ = कुल योगदान − स्थायी लागत।') });
+
+/* ---- Part F – Interest and cash management ---- */
+B({ id: 'BM-022', subject: 'BM', part: 'F', type: 'calc', level: 2, tags: ['acc', 'loan'], ord: true, src: SRC + ' Q22',
+  q: L('A person borrows ₹80,000 at 12% simple interest per annum for six months. What is the interest?', 'एक व्यक्ति ₹80,000 साधारण ब्याज की 12% वार्षिक दर पर छह महीने के लिए उधार लेता है। ब्याज कितना होगा?'),
+  o: OL(['₹3,600', '₹4,000', '₹4,800', '₹6,000']), a: 2,
+  c: L('Interest = Principal × Rate × Time ÷ 100\n₹80,000 × 12 × 6 ÷ (100 × 12) = ₹4,800'), e: L('Rate is per year, so six months is half a year (6 ÷ 12).', 'दर वार्षिक है, इसलिए छह महीने आधा वर्ष (6 ÷ 12) होते हैं।') });
+B({ id: 'BM-023', subject: 'BM', part: 'F', type: 'calc', level: 1, tags: ['acc'], ord: true, src: SRC + ' Q23',
+  q: L('A business has an opening cash balance of ₹1,500. During the day, it receives ₹4,500 and makes payments of ₹3,200. What is the closing cash balance?', 'एक व्यवसाय का प्रारंभिक नकद शेष ₹1,500 है। दिन में वह ₹4,500 प्राप्त करता है और ₹3,200 का भुगतान करता है। अंतिम नकद शेष कितना है?'),
+  o: OL(['₹2,300', '₹2,500', '₹2,800', '₹3,000']), a: 2,
+  c: L('₹1,500 + ₹4,500 − ₹3,200 = ₹2,800'), e: L('Closing Cash = Opening Cash + Receipts − Payments.', 'अंतिम नकद = प्रारंभिक नकद + प्राप्तियाँ − भुगतान।') });
+B({ id: 'BM-024', subject: 'BM', part: 'F', type: 'calc', level: 2, tags: ['acc'], ord: true, src: SRC + ' Q24',
+  q: L('A business has cash and bank balance of ₹18,000 and debtors of ₹12,000. A customer pays the full ₹12,000 due. What will the cash and bank balance become immediately after collection?', 'एक व्यवसाय का नकद और बैंक शेष ₹18,000 तथा देनदार ₹12,000 हैं। एक ग्राहक पूरे ₹12,000 चुका देता है। वसूली के तुरंत बाद नकद और बैंक शेष कितना होगा?'),
+  o: OL(['₹18,000', '₹24,000', '₹30,000', '₹32,000']), a: 2,
+  c: L('New cash and bank = ₹18,000 + ₹12,000 = ₹30,000'), e: L('The debtors balance falls by ₹12,000. Collection converts one current asset into another; it does not create extra sales or profit.', 'देनदार ₹12,000 घट जाते हैं। वसूली एक चालू संपत्ति को दूसरी में बदलती है; इससे अतिरिक्त बिक्री या लाभ नहीं होता।') });
+
+/* ---- Part G – Balance sheet and financial analysis ---- */
+B({ id: 'BM-025', subject: 'BM', part: 'G', type: 'calc', level: 3, tags: ['acc'], ord: true, src: SRC + ' Q25',
+  q: L('Rani’s business has: Cash and bank ₹18,000; Stock ₹25,000; Debtors ₹12,000; Equipment after depreciation ₹40,000. What are the total assets?', 'रानी के व्यवसाय में: नकद और बैंक ₹18,000; स्टॉक ₹25,000; देनदार ₹12,000; मूल्यह्रास के बाद उपकरण ₹40,000। कुल संपत्तियाँ कितनी हैं?'),
+  o: OL(['₹85,000', '₹90,000', '₹95,000', '₹1,00,000']), a: 2,
+  c: L('18,000 + 25,000 + 12,000 + 40,000 = ₹95,000'), e: L('Total assets = current assets + fixed assets (shown after depreciation).', 'कुल संपत्तियाँ = चालू संपत्तियाँ + स्थायी संपत्तियाँ (मूल्यह्रास के बाद)।') });
+B({ id: 'BM-026', subject: 'BM', part: 'G', type: 'calc', level: 3, tags: ['acc'], ord: true, src: SRC + ' Q26',
+  q: L('A business has total assets of ₹95,000. Its supplier dues are ₹10,000 and bank loan outstanding is ₹45,000. What is the owner’s capital, assuming there are no other liabilities?', 'एक व्यवसाय की कुल संपत्तियाँ ₹95,000 हैं। आपूर्तिकर्ताओं की देय राशि ₹10,000 और बकाया बैंक ऋण ₹45,000 है। कोई अन्य देनदारी न मानें तो मालिक की पूँजी कितनी है?'),
+  o: OL(['₹30,000', '₹35,000', '₹40,000', '₹45,000']), a: 2,
+  c: L('Capital = Assets − Liabilities\n₹95,000 − (₹10,000 + ₹45,000) = ₹40,000'), e: L('Accounting equation: Assets = Liabilities + Capital.', 'लेखांकन समीकरण: संपत्तियाँ = देनदारियाँ + पूँजी।') });
+B({ id: 'BM-027', subject: 'BM', part: 'G', type: 'calc', level: 3, tags: ['acc', 'loan'], ord: true, src: SRC + ' Q27',
+  q: L('A business has: Profit after tax ₹60,000; Depreciation ₹10,000; Interest ₹20,000; Annual principal and interest due ₹52,200. Calculate DSCR using the simplified formula in the book.', 'एक व्यवसाय में: कर पश्चात लाभ ₹60,000; मूल्यह्रास ₹10,000; ब्याज ₹20,000; वार्षिक देय मूलधन और ब्याज ₹52,200। पुस्तक के सरल सूत्र से DSCR निकालें।'),
+  o: OL(['1.25', '1.50', '1.72', '2.00']), a: 2,
+  c: L('DSCR = (60,000 + 10,000 + 20,000) ÷ 52,200\n= 90,000 ÷ 52,200 = approximately 1.72'),
+  e: L('DSCR = (Profit after Tax + Depreciation + Interest) ÷ (Principal + Interest due). This is an illustrative calculation, not a universal bank sanction benchmark.', 'DSCR = (कर पश्चात लाभ + मूल्यह्रास + ब्याज) ÷ (मूलधन + देय ब्याज)। यह एक उदाहरणात्मक गणना है, सभी बैंकों के स्वीकृति मानदंड का सार्वभौमिक पैमाना नहीं।') });
+
+/* ---- Part H – Concepts ---- */
+B({ id: 'BM-028', subject: 'BM', part: 'H', type: 'mcq', level: 1, tags: ['acc'], src: SRC + ' Q28',
+  q: L('A business shows a profit of ₹15,000, but it has not collected ₹12,000 from customers. What does this illustrate?', 'एक व्यवसाय ₹15,000 का लाभ दिखाता है, पर उसने ग्राहकों से ₹12,000 वसूल नहीं किए हैं। यह क्या दर्शाता है?'),
+  o: OL(['Profit and cash are always identical.', 'Credit sales can increase profit and debtors without immediately increasing cash.', 'Debtors are the same as cash.', 'The business has no profit.'],
+        ['लाभ और नकद हमेशा एक समान होते हैं।', 'उधार बिक्री से लाभ और देनदार बढ़ सकते हैं, पर नकद तुरंत नहीं बढ़ता।', 'देनदार और नकद एक ही हैं।', 'व्यवसाय को कोई लाभ नहीं है।']), a: 1,
+  e: L('A credit sale is recorded as sales, but cash is received only when the customer pays. This is why profit and cash flow are different.', 'उधार बिक्री को बिक्री में दर्ज किया जाता है, पर नकद तभी मिलता है जब ग्राहक भुगतान करता है। इसीलिए लाभ और नकदी प्रवाह अलग-अलग होते हैं।') });
+B({ id: 'BM-029', subject: 'BM', part: 'G', type: 'mcq', level: 1, tags: ['acc'], src: SRC + ' Q29',
+  q: L('What does a Balance Sheet show?', 'तुलन पत्र (बैलेंस शीट) क्या दर्शाता है?'),
+  o: OL(['Only the sales of a business.', 'Only the expenses of a business.', 'Financial position on a particular date.', 'Only the cash received during the year.'],
+        ['केवल व्यवसाय की बिक्री।', 'केवल व्यवसाय के खर्च।', 'किसी विशेष तिथि की वित्तीय स्थिति।', 'केवल वर्ष में प्राप्त नकद।']), a: 2,
+  e: L('A Balance Sheet shows assets, liabilities and owner’s capital on a particular date.', 'तुलन पत्र किसी विशेष तिथि को संपत्तियाँ, देनदारियाँ और मालिक की पूँजी दर्शाता है।') });
+B({ id: 'BM-030', subject: 'BM', part: 'C', type: 'mcq', level: 2, tags: ['acc', 'loan'], src: SRC + ' Q30',
+  q: L('Which statement about loan interest and loan principal is correct?', 'ऋण के ब्याज और मूलधन के बारे में कौन-सा कथन सही है?'),
+  o: OL(['Loan principal repayment is an operating expense in the Profit & Loss Account.', 'Interest and principal repayment are both always treated as expenses in the Profit & Loss Account.', 'Interest is a finance expense, while repayment of loan principal reduces the outstanding loan liability.', 'Neither principal nor interest affects cash flow.'],
+        ['ऋण के मूलधन की अदायगी लाभ-हानि खाते का परिचालन व्यय है।', 'ब्याज और मूलधन की अदायगी दोनों हमेशा लाभ-हानि खाते के खर्च माने जाते हैं।', 'ब्याज वित्तीय खर्च है, जबकि ऋण के मूलधन की अदायगी बकाया ऋण देनदारी को घटाती है।', 'न मूलधन और न ब्याज नकदी प्रवाह को प्रभावित करता है।']), a: 2,
+  e: L('Interest is a finance cost. Principal repayment reduces the loan outstanding and is a cash outflow, but it is not itself a Profit & Loss expense.', 'ब्याज एक वित्तीय लागत है। मूलधन की अदायगी बकाया ऋण को घटाती है और नकद बहिर्प्रवाह है, पर यह स्वयं लाभ-हानि खाते का खर्च नहीं है।'),
+  w: { en: { 0: 'Principal repayment reduces the loan liability; it is not an expense.', 1: 'Only interest is an expense. Principal is not.', 3: 'Both interest and principal repayment are cash outflows.' }, hi: { 0: 'मूलधन की अदायगी ऋण देनदारी घटाती है; यह खर्च नहीं है।', 1: 'केवल ब्याज खर्च है, मूलधन नहीं।', 3: 'ब्याज और मूलधन दोनों की अदायगी नकद बहिर्प्रवाह है।' } } });
+
+/* ---- Business Knowledge & Smart Decisions (10 questions supplied; wrong options written for this app) ---- */
+const BKS = 'Additional Question Bank – Business Knowledge';
+B({ id: 'BK-001', subject: 'BK', part: 'K', type: 'mcq', level: 1, src: BKS + ' 1',
+  q: L('Why should a business maintain a cash book every day?', 'व्यवसाय को रोज़ कैश बुक क्यों बनानी चाहिए?'),
+  o: OL(['To record cash receipts and payments and know the cash balance.', 'To increase the sales of the business automatically.', 'To show the value of the building.', 'To calculate the depreciation of machinery only.'],
+        ['नकद प्राप्तियाँ और भुगतान दर्ज करने तथा नकद शेष जानने के लिए।', 'ताकि व्यवसाय की बिक्री अपने-आप बढ़ जाए।', 'भवन का मूल्य दिखाने के लिए।', 'केवल मशीनरी का मूल्यह्रास निकालने के लिए।']), a: 0,
+  e: L('A daily cash book records every cash receipt and payment, so the entrepreneur always knows the cash balance.', 'रोज़ की कैश बुक हर नकद प्राप्ति और भुगतान दर्ज करती है, जिससे उद्यमी को हमेशा नकद शेष पता रहता है।') });
+B({ id: 'BK-002', subject: 'BK', part: 'K', type: 'mcq', level: 2, src: BKS + ' 2',
+  q: L('Why should debtors be shown separately in a Balance Sheet?', 'तुलन पत्र में देनदारों को अलग क्यों दिखाना चाहिए?'),
+  o: OL(['They represent amounts receivable from customers and are not the same as cash or stock.', 'Because debtors are the same as cash in hand.', 'Because debtors are the owner’s personal savings.', 'Because debtors must always be added to stock.'],
+        ['वे ग्राहकों से प्राप्त होने वाली राशि हैं और नकद या स्टॉक के समान नहीं हैं।', 'क्योंकि देनदार और हाथ में नकद एक ही हैं।', 'क्योंकि देनदार मालिक की निजी बचत हैं।', 'क्योंकि देनदारों को हमेशा स्टॉक में जोड़ना होता है।']), a: 0,
+  e: L('Debtors are money still to be collected. Showing them separately from cash and stock gives a true picture of the business.', 'देनदार वह राशि हैं जो अभी वसूल होनी है। उन्हें नकद और स्टॉक से अलग दिखाने से व्यवसाय की सही तस्वीर मिलती है।') });
+B({ id: 'BK-003', subject: 'BK', part: 'K', type: 'mcq', level: 2, tags: ['acc'], src: BKS + ' 3',
+  q: L('Why should opening stock be considered while calculating cost of goods sold?', 'बेचे गए माल की लागत निकालते समय प्रारंभिक स्टॉक क्यों लिया जाना चाहिए?'),
+  o: OL(['Because goods available for sale include opening stock as well as purchases.', 'Because opening stock is always an expense paid in cash.', 'Because opening stock is the owner’s capital.', 'Because opening stock is the same as closing stock.'],
+        ['क्योंकि बिक्री के लिए उपलब्ध माल में प्रारंभिक स्टॉक और खरीद दोनों शामिल होते हैं।', 'क्योंकि प्रारंभिक स्टॉक हमेशा नकद में चुकाया गया खर्च होता है।', 'क्योंकि प्रारंभिक स्टॉक मालिक की पूँजी है।', 'क्योंकि प्रारंभिक स्टॉक और अंतिम स्टॉक एक ही हैं।']), a: 0,
+  e: L('Goods available for sale = Opening stock + Purchases. Deducting closing stock gives the cost of goods actually sold.', 'बिक्री के लिए उपलब्ध माल = प्रारंभिक स्टॉक + खरीद। इसमें से अंतिम स्टॉक घटाने पर वास्तव में बेचे गए माल की लागत मिलती है।') });
+B({ id: 'BK-004', subject: 'BK', part: 'K', type: 'mcq', level: 2, src: BKS + ' 4',
+  q: L('Is a house owned personally by the proprietor automatically a business fixed asset?', 'क्या मालिक का निजी घर अपने-आप व्यवसाय की स्थायी संपत्ति होता है?'),
+  o: OL(['Yes, because the proprietor owns the business.', 'No. Personal and business assets must be distinguished.', 'Yes, if the house is large.', 'Yes, it must always be shown in the Profit & Loss Account.'],
+        ['हाँ, क्योंकि मालिक ही व्यवसाय का स्वामी है।', 'नहीं। निजी और व्यावसायिक संपत्तियों में अंतर करना ज़रूरी है।', 'हाँ, यदि घर बड़ा हो।', 'हाँ, इसे हमेशा लाभ-हानि खाते में दिखाना होता है।']), a: 1,
+  e: L('Personal assets and business assets must be kept apart. A personally owned house is not automatically a business asset.', 'निजी और व्यावसायिक संपत्तियाँ अलग रखनी चाहिए। निजी घर अपने-आप व्यावसायिक संपत्ति नहीं बन जाता।') });
+B({ id: 'BK-005', subject: 'BK', part: 'K', type: 'mcq', level: 1, tags: ['acc'], src: BKS + ' 5',
+  q: L('Why is depreciation charged?', 'मूल्यह्रास क्यों लगाया जाता है?'),
+  o: OL(['To recognise the consumption or reduction in the useful value of a fixed asset over time.', 'To increase the cash balance of the business.', 'To record the purchase of stock.', 'To repay the bank loan.'],
+        ['समय के साथ स्थायी संपत्ति के उपयोग या उपयोगी मूल्य में आई कमी को दर्ज करने के लिए।', 'व्यवसाय का नकद शेष बढ़ाने के लिए।', 'स्टॉक की खरीद दर्ज करने के लिए।', 'बैंक ऋण चुकाने के लिए।']), a: 0,
+  e: L('Fixed assets such as equipment are used up over time. Depreciation spreads this reduction in value across the years of use.', 'उपकरण जैसी स्थायी संपत्तियाँ समय के साथ उपयोग में घिसती हैं। मूल्यह्रास इस मूल्य-ह्रास को उपयोग के वर्षों में बाँटता है।') });
+B({ id: 'BK-006', subject: 'BK', part: 'K', type: 'mcq', level: 1, tags: ['dec'], src: BKS + ' 6',
+  q: L('What happens when a business gives excessive credit to customers?', 'जब कोई व्यवसाय ग्राहकों को ज़रूरत से ज़्यादा उधार देता है तो क्या होता है?'),
+  o: OL(['Money may get blocked in debtors, creating a cash-flow problem.', 'The cash balance automatically increases.', 'The bank repays the business loan.', 'Debtors turn into cash on their own at once.'],
+        ['धन देनदारों में फँस सकता है, जिससे नकदी प्रवाह की समस्या होती है।', 'नकद शेष अपने-आप बढ़ जाता है।', 'बैंक व्यवसाय का ऋण चुका देता है।', 'देनदार अपने-आप तुरंत नकद बन जाते हैं।']), a: 0,
+  e: L('Credit sales raise sales but cash comes only when customers pay. Too much credit can leave the business short of cash.', 'उधार बिक्री से बिक्री बढ़ती है, पर नकद तभी मिलता है जब ग्राहक भुगतान करें। बहुत अधिक उधार से व्यवसाय में नकद की कमी हो सकती है।') });
+B({ id: 'BK-007', subject: 'BK', part: 'K', type: 'mcq', level: 1, src: BKS + ' 7',
+  q: L('Which statement helps an entrepreneur understand cash received and cash paid?', 'कौन-सा विवरण उद्यमी को प्राप्त और भुगतान किए गए नकद को समझने में मदद करता है?'),
+  o: OL(['Stock register', 'Cash-flow statement', 'Depreciation schedule', 'Quotation sent to customers'], ['स्टॉक रजिस्टर', 'नकदी प्रवाह विवरण (कैश-फ़्लो स्टेटमेंट)', 'मूल्यह्रास तालिका', 'ग्राहकों को भेजा गया कोटेशन']), a: 1,
+  e: L('A cash-flow statement shows the cash received and the cash paid during a period.', 'नकदी प्रवाह विवरण किसी अवधि में प्राप्त नकद और भुगतान किए गए नकद को दर्शाता है।') });
+B({ id: 'BK-008', subject: 'BK', part: 'K', type: 'mcq', level: 1, src: BKS + ' 8',
+  q: L('What is the difference between a trading business and a manufacturing business?', 'व्यापारिक व्यवसाय और विनिर्माण (मैन्युफैक्चरिंग) व्यवसाय में क्या अंतर है?'),
+  o: OL(['A trading business buys and sells goods, while a manufacturing business converts inputs into products.', 'A trading business converts raw materials into products, while a manufacturing business only buys and sells goods.', 'There is no difference between them.', 'A trading business never holds any stock.'],
+        ['व्यापारिक व्यवसाय माल खरीदता-बेचता है, जबकि विनिर्माण व्यवसाय कच्चे माल को उत्पाद में बदलता है।', 'व्यापारिक व्यवसाय कच्चे माल को उत्पाद में बदलता है, जबकि विनिर्माण व्यवसाय केवल खरीदता-बेचता है।', 'दोनों में कोई अंतर नहीं है।', 'व्यापारिक व्यवसाय कभी स्टॉक नहीं रखता।']), a: 0,
+  e: L('Traders buy and sell goods. Manufacturers convert inputs (such as raw materials) into products.', 'व्यापारी माल खरीदते और बेचते हैं। विनिर्माता कच्चे माल जैसे इनपुट को उत्पाद में बदलते हैं।') });
+B({ id: 'BK-009', subject: 'BK', part: 'K', type: 'mcq', level: 1, tags: ['dec'], src: BKS + ' 9',
+  q: L('Why should the entrepreneur separate personal and business transactions?', 'उद्यमी को निजी और व्यावसायिक लेन-देन अलग क्यों रखने चाहिए?'),
+  o: OL(['To maintain accurate business accounts and understand actual business performance.', 'To increase personal expenses.', 'Because personal transactions are always more important.', 'Because mixing them gives a clearer picture of the business.'],
+        ['ताकि व्यावसायिक खाते सही रहें और व्यवसाय का वास्तविक प्रदर्शन समझ आए।', 'ताकि निजी खर्च बढ़ाए जा सकें।', 'क्योंकि निजी लेन-देन हमेशा अधिक महत्वपूर्ण होते हैं।', 'क्योंकि दोनों को मिलाने से व्यवसाय की तस्वीर अधिक साफ़ दिखती है।']), a: 0,
+  e: L('When personal and business money are mixed, profit, cash and expenses cannot be measured correctly.', 'निजी और व्यावसायिक धन मिलाने पर लाभ, नकद और खर्च का सही माप नहीं हो पाता।') });
+B({ id: 'BK-010', subject: 'BK', part: 'K', type: 'mcq', level: 2, tags: ['dec'], src: BKS + ' 10',
+  q: L('Does a high turnover always mean that a business is financially healthy?', 'क्या ऊँचा टर्नओवर (कारोबार) हमेशा यह दर्शाता है कि व्यवसाय आर्थिक रूप से स्वस्थ है?'),
+  o: OL(['No. Profitability, cash flow, working capital and repayment obligations also matter.', 'Yes, high turnover always means high profit.', 'Yes, because turnover is the same as cash balance.', 'Yes, because debtors rise with turnover.'],
+        ['नहीं। लाभप्रदता, नकदी प्रवाह, कार्यशील पूँजी और ऋण चुकाने की ज़िम्मेदारियाँ भी मायने रखती हैं।', 'हाँ, ऊँचे टर्नओवर का मतलब हमेशा ऊँचा लाभ है।', 'हाँ, क्योंकि टर्नओवर और नकद शेष एक ही हैं।', 'हाँ, क्योंकि टर्नओवर के साथ देनदार बढ़ते हैं।']), a: 0,
+  e: L('Sales alone do not show health. Check profit, cash flow, working capital and loan repayments too.', 'केवल बिक्री से स्वास्थ्य नहीं दिखता। लाभ, नकदी प्रवाह, कार्यशील पूँजी और ऋण की किस्तें भी देखें।') });
+
+/* ---- Match the Following (built from the supplied Formula Reference and accounting rules) ---- */
+const FRS = 'Formula Reference / Important Rules';
+B({ id: 'BM-031', subject: 'BM', part: 'H', type: 'match', level: 1, tags: ['acc'], src: FRS,
+  q: L('Match each calculation with its formula.', 'हर गणना को उसके सूत्र से मिलाएँ।'),
+  pairs: { en: [['Gross Profit', 'Net Sales − Cost of Goods Sold'], ['Working Capital', 'Current Assets − Current Liabilities'], ['Break-Even Quantity', 'Fixed Costs ÷ Contribution per Unit'], ['Closing Cash', 'Opening Cash + Receipts − Payments']],
+           hi: [['सकल लाभ', 'शुद्ध बिक्री − बेचे गए माल की लागत'], ['कार्यशील पूँजी', 'चालू संपत्तियाँ − चालू देनदारियाँ'], ['ब्रेक-ईवन मात्रा', 'स्थायी लागत ÷ प्रति इकाई योगदान'], ['अंतिम नकद शेष', 'प्रारंभिक नकद + प्राप्तियाँ − भुगतान']] },
+  e: L('Gross Profit = Net Sales − COGS; Working Capital = Current Assets − Current Liabilities; Break-Even Quantity = Fixed Costs ÷ Contribution per Unit; Closing Cash = Opening Cash + Receipts − Payments.', 'सकल लाभ = शुद्ध बिक्री − बेचे गए माल की लागत; कार्यशील पूँजी = चालू संपत्तियाँ − चालू देनदारियाँ; ब्रेक-ईवन मात्रा = स्थायी लागत ÷ प्रति इकाई योगदान; अंतिम नकद = प्रारंभिक नकद + प्राप्तियाँ − भुगतान।') });
+B({ id: 'BM-032', subject: 'BM', part: 'D', type: 'match', level: 2, tags: ['acc'], src: FRS,
+  q: L('Match each item with its classification.', 'हर मद को उसके वर्गीकरण से मिलाएँ।'),
+  pairs: { en: [['Stock held for sale', 'Current asset'], ['Equipment after depreciation', 'Fixed asset'], ['Supplier dues', 'Liability'], ['Owner’s capital', 'Owner’s funds']],
+           hi: [['बिक्री के लिए रखा स्टॉक', 'चालू संपत्ति'], ['मूल्यह्रास के बाद उपकरण', 'स्थायी संपत्ति'], ['आपूर्तिकर्ताओं की देय राशि', 'देनदारी'], ['मालिक की पूँजी', 'मालिक की निधि']] },
+  e: L('Stock is a current asset; equipment is a fixed asset; amounts payable to suppliers are liabilities; capital is what the owner has put into the business (Assets = Liabilities + Capital).', 'स्टॉक चालू संपत्ति है; उपकरण स्थायी संपत्ति है; आपूर्तिकर्ताओं को देय राशि देनदारी है; पूँजी वह है जो मालिक ने व्यवसाय में लगाई है (संपत्तियाँ = देनदारियाँ + पूँजी)।') });
+B({ id: 'BM-033', subject: 'BM', part: 'C', type: 'match', level: 2, tags: ['acc', 'loan'], src: FRS,
+  q: L('Match each transaction with its accounting effect.', 'हर लेन-देन को उसके लेखांकन प्रभाव से मिलाएँ।'),
+  pairs: { en: [['Interest on a loan', 'Finance cost in the Profit & Loss Account'], ['Repayment of loan principal', 'Reduces the loan outstanding; not a P&L expense'], ['Depreciation', 'Reduction in the useful value of a fixed asset'], ['Credit sale', 'Increases debtors; cash comes later']],
+           hi: [['ऋण पर ब्याज', 'लाभ-हानि खाते में वित्तीय लागत'], ['ऋण के मूलधन की अदायगी', 'बकाया ऋण घटाती है; लाभ-हानि खर्च नहीं'], ['मूल्यह्रास', 'स्थायी संपत्ति के उपयोगी मूल्य में कमी'], ['उधार बिक्री', 'देनदार बढ़ते हैं; नकद बाद में आता है']] },
+  e: L('Interest is a finance cost. Principal repayment reduces the loan liability. Depreciation records the fall in an asset’s useful value. A credit sale raises debtors first; cash arrives later.', 'ब्याज वित्तीय लागत है। मूलधन की अदायगी ऋण देनदारी घटाती है। मूल्यह्रास संपत्ति के उपयोगी मूल्य में कमी दर्ज करता है। उधार बिक्री से पहले देनदार बढ़ते हैं; नकद बाद में आता है।') });
+
+/* ---- True or False (from the supplied accounting rules and formulas) ---- */
+const TF = (id, part, lvl, tags, qEn, qHi, isTrue, eEn, eHi) => B({ id, subject: 'BM', part, type: 'tf', level: lvl, tags, q: L(qEn, qHi), o: OL(['True', 'False'], ['सही', 'गलत']), a: isTrue ? 0 : 1, e: L(eEn, eHi), src: FRS });
+TF('BM-041', 'B', 2, ['acc'], 'A 25% mark-up on cost and a 25% gross profit margin on sales are the same thing.', 'लागत पर 25% मार्क-अप और बिक्री पर 25% सकल लाभ मार्जिन एक ही बात है।', false,
+   'Mark-up is on cost; margin is on sales. For a cost of ₹600, a 25% mark-up gives ₹750, but a 25% margin on sales needs ₹800.', 'मार्क-अप लागत पर होता है; मार्जिन बिक्री पर। ₹600 लागत पर 25% मार्क-अप से ₹750 मिलता है, पर बिक्री पर 25% मार्जिन के लिए ₹800 चाहिए।');
+TF('BM-042', 'C', 1, ['acc', 'loan'], 'Repayment of loan principal is an expense in the Profit & Loss Account.', 'ऋण के मूलधन की अदायगी लाभ-हानि खाते का खर्च है।', false,
+   'Principal repayment reduces the loan liability. Only the interest is a Profit & Loss expense (finance cost).', 'मूलधन की अदायगी ऋण देनदारी घटाती है। लाभ-हानि खाते का खर्च केवल ब्याज (वित्तीय लागत) है।');
+TF('BM-043', 'D', 1, ['acc'], 'Working capital = Current Assets − Current Liabilities.', 'कार्यशील पूँजी = चालू संपत्तियाँ − चालू देनदारियाँ।', true,
+   'Working capital shows the funds available for day-to-day operations.', 'कार्यशील पूँजी दैनिक संचालन के लिए उपलब्ध धन दर्शाती है।');
+TF('BM-044', 'D', 2, ['acc'], 'When a customer pays an amount owed, the business earns additional profit.', 'जब ग्राहक अपनी बकाया राशि चुकाता है, तो व्यवसाय को अतिरिक्त लाभ होता है।', false,
+   'Collection converts debtors into cash. The sale (and its profit) was already recorded earlier, so no additional profit arises.', 'वसूली से देनदार नकद में बदल जाते हैं। बिक्री (और उसका लाभ) पहले ही दर्ज हो चुका था, इसलिए अतिरिक्त लाभ नहीं होता।');
+TF('BM-045', 'D', 1, ['acc'], 'Debtors are the same as cash.', 'देनदार और नकद एक ही हैं।', false,
+   'Debtors are amounts still to be collected from customers. They must be shown separately from cash and stock.', 'देनदार वह राशि हैं जो ग्राहकों से अभी वसूल करनी है। इन्हें नकद और स्टॉक से अलग दिखाना चाहिए।');
+TF('BM-046', 'B', 1, ['acc'], 'Opening stock must be considered while calculating cost of goods sold.', 'बेचे गए माल की लागत निकालते समय प्रारंभिक स्टॉक को ध्यान में रखना चाहिए।', true,
+   'Cost of Goods Sold = Opening Stock + Purchases − Closing Stock.', 'बेचे गए माल की लागत = प्रारंभिक स्टॉक + खरीद − अंतिम स्टॉक।');
+TF('BM-047', 'D', 3, ['acc', 'loan'], 'The entire outstanding term loan is automatically a current liability.', 'पूरा बकाया सावधि ऋण (टर्म लोन) अपने-आप चालू देनदारी होता है।', false,
+   'Only the portion due within the relevant current-liability period is treated as current.', 'केवल संबंधित अवधि में देय भाग को ही चालू देनदारी माना जाता है।');
+TF('BM-048', 'C', 1, ['acc', 'loan'], 'Interest on a loan is deducted as a finance cost while calculating net profit.', 'नेट प्रॉफ़िट निकालते समय ऋण पर ब्याज को वित्तीय लागत के रूप में घटाया जाता है।', true,
+   'Net profit = Gross profit − operating expenses − finance costs (interest) − other applicable charges.', 'शुद्ध लाभ = सकल लाभ − परिचालन व्यय − वित्तीय लागत (ब्याज) − अन्य लागू शुल्क।');
+TF('BM-049', 'G', 1, ['acc'], 'A Balance Sheet shows the financial position of a business on a particular date.', 'तुलन पत्र किसी विशेष तिथि को व्यवसाय की वित्तीय स्थिति दर्शाता है।', true,
+   'It lists assets, liabilities and owner’s capital as on that date.', 'इसमें उस तिथि की संपत्तियाँ, देनदारियाँ और मालिक की पूँजी दिखाई जाती हैं।');
+TF('BM-050', 'G', 3, ['acc', 'loan'], 'In the book’s simplified method, DSCR = (Profit after Tax + Depreciation + Interest) ÷ (Principal + Interest due).', 'पुस्तक की सरल विधि में DSCR = (कर पश्चात लाभ + मूल्यह्रास + ब्याज) ÷ (मूलधन + देय ब्याज)।', true,
+   'Depreciation (a non-cash charge) and interest are added back to profit after tax to show the cash available to meet repayments.', 'मूल्यह्रास (जिसमें नकद खर्च नहीं होता) और ब्याज को कर पश्चात लाभ में जोड़ा जाता है ताकि अदायगी के लिए उपलब्ध नकद दिखे।');
+TF('BM-051', 'F', 1, ['acc'], 'Closing Cash = Opening Cash + Receipts − Payments.', 'अंतिम नकद = प्रारंभिक नकद + प्राप्तियाँ − भुगतान।', true,
+   'Start with the opening cash, add money received, and subtract money paid.', 'प्रारंभिक नकद से शुरू करें, प्राप्त धन जोड़ें और चुकाया धन घटाएँ।');
+
+/* ---- Identify the Mistake ---- */
+const IM = (id, part, lvl, tags, qL, oL, a, eL, cL) => B({ id, subject: 'BM', part, type: 'mistake', level: lvl, tags: ['acc', 'det'].concat(tags), q: qL, o: oL, a, e: eL, c: cL, src: FRS });
+IM('BM-061', 'B', 2, [], L('Meena calculated cost of goods sold as: Purchases ₹80,000 − Closing stock ₹25,000 = ₹55,000. Her opening stock was ₹20,000. What is the mistake?', 'मीना ने बेचे गए माल की लागत यूँ निकाली: खरीद ₹80,000 − अंतिम स्टॉक ₹25,000 = ₹55,000। उसका प्रारंभिक स्टॉक ₹20,000 था। गलती क्या है?'),
+   OL(['She ignored the opening stock.', 'She should have added the closing stock.', 'She should have deducted depreciation.', 'There is no mistake.'], ['उसने प्रारंभिक स्टॉक को छोड़ दिया।', 'उसे अंतिम स्टॉक जोड़ना चाहिए था।', 'उसे मूल्यह्रास घटाना चाहिए था।', 'कोई गलती नहीं है।']), 0,
+   L('Opening stock is part of the goods available for sale. Cost of goods sold = Opening Stock + Purchases − Closing Stock.', 'प्रारंभिक स्टॉक बिक्री के लिए उपलब्ध माल का हिस्सा है। बेचे गए माल की लागत = प्रारंभिक स्टॉक + खरीद − अंतिम स्टॉक।'),
+   L('Correct: 20,000 + 80,000 − 25,000 = ₹75,000 (not ₹55,000)'));
+IM('BM-062', 'B', 3, [], L('Sunita’s cost is ₹600. She wants a 25% gross profit margin on selling price, so she adds 25% to cost and sells at ₹750. What is the mistake?', 'सुनीता की लागत ₹600 है। वह बिक्री मूल्य पर 25% सकल लाभ मार्जिन चाहती है, इसलिए लागत में 25% जोड़कर ₹750 पर बेचती है। गलती क्या है?'),
+   OL(['She used a mark-up on cost instead of a margin on selling price.', 'She should have subtracted 25% from cost and sold at ₹450.', 'She should have sold at ₹700.', 'There is no mistake; ₹750 gives a 25% margin.'], ['उसने बिक्री मूल्य पर मार्जिन की जगह लागत पर मार्क-अप लगाया।', 'उसे लागत में से 25% घटाकर ₹450 पर बेचना चाहिए था।', 'उसे ₹700 पर बेचना चाहिए था।', 'कोई गलती नहीं; ₹750 पर 25% मार्जिन मिलता है।']), 0,
+   L('A margin is a share of the selling price. Selling price = Cost ÷ (1 − 0.25).', 'मार्जिन बिक्री मूल्य का हिस्सा होता है। विक्रय मूल्य = लागत ÷ (1 − 0.25)।'),
+   L('Correct price = 600 ÷ 0.75 = ₹800\nAt ₹750 the margin is 150 ÷ 750 × 100 = 20%, not 25%.'));
+IM('BM-063', 'C', 2, ['loan'], L('A trader’s Profit & Loss Account shows ₹10,000 repayment of loan principal as an expense. What is the mistake?', 'एक व्यापारी के लाभ-हानि खाते में ऋण के मूलधन की ₹10,000 अदायगी को खर्च दिखाया गया है। गलती क्या है?'),
+   OL(['Loan principal repayment reduces the loan liability; it is not a Profit & Loss expense.', 'Loan principal should have been added to sales.', 'Loan principal should have been shown as depreciation.', 'There is no mistake.'], ['मूलधन की अदायगी ऋण देनदारी घटाती है; यह लाभ-हानि खाते का खर्च नहीं है।', 'मूलधन को बिक्री में जोड़ना चाहिए था।', 'मूलधन को मूल्यह्रास के रूप में दिखाना चाहिए था।', 'कोई गलती नहीं है।']), 0,
+   L('Only interest is a finance cost in the Profit & Loss Account. Principal repayment is a cash outflow that reduces the loan outstanding.', 'लाभ-हानि खाते में केवल ब्याज वित्तीय लागत है। मूलधन की अदायगी नकद बहिर्प्रवाह है जो बकाया ऋण घटाता है।'));
+IM('BM-064', 'D', 2, [], L('A shopkeeper included her shop building worth ₹2,00,000 in current assets while calculating working capital. What is the mistake?', 'एक दुकानदार ने कार्यशील पूँजी निकालते समय अपनी ₹2,00,000 की दुकान की इमारत को चालू संपत्तियों में शामिल कर लिया। गलती क्या है?'),
+   OL(['A building is not a current asset; working capital uses only current assets and current liabilities.', 'The building should have been shown as stock.', 'The building should have been deducted from sales.', 'There is no mistake.'], ['इमारत चालू संपत्ति नहीं है; कार्यशील पूँजी में केवल चालू संपत्तियाँ और चालू देनदारियाँ ली जाती हैं।', 'इमारत को स्टॉक के रूप में दिखाना चाहिए था।', 'इमारत को बिक्री में से घटाना चाहिए था।', 'कोई गलती नहीं है।']), 0,
+   L('Working Capital = Current Assets − Current Liabilities. A building is a fixed asset, so it is left out.', 'कार्यशील पूँजी = चालू संपत्तियाँ − चालू देनदारियाँ। इमारत स्थायी संपत्ति है, इसलिए इसे शामिल नहीं किया जाता।'));
+IM('BM-065', 'D', 1, [], L('A business has cash and bank ₹18,000 and debtors ₹12,000. The owner says, “My cash is ₹30,000,” although the customer has not yet paid. What is the mistake?', 'एक व्यवसाय में नकद और बैंक ₹18,000 तथा देनदार ₹12,000 हैं। ग्राहक द्वारा भुगतान न करने पर भी मालिक कहता है, “मेरे पास ₹30,000 नकद हैं।” गलती क्या है?'),
+   OL(['Debtors (money still to be collected) were counted as cash.', 'Debtors should have been counted as stock.', 'Cash should include the bank loan.', 'There is no mistake.'], ['देनदारों (अभी वसूल होने वाली राशि) को नकद गिन लिया गया।', 'देनदारों को स्टॉक गिनना चाहिए था।', 'नकद में बैंक ऋण शामिल होना चाहिए।', 'कोई गलती नहीं है।']), 0,
+   L('Debtors become cash only after the customer pays. Until then they must be shown separately.', 'देनदार तभी नकद बनते हैं जब ग्राहक भुगतान कर दे। तब तक उन्हें अलग दिखाना चाहिए।'));
+IM('BM-066', 'D', 3, ['loan'], L('Radha treated her entire ₹45,000 term loan as a current liability, although only ₹9,000 falls due within the current-liability period. What is the mistake?', 'राधा ने अपना पूरा ₹45,000 का सावधि ऋण चालू देनदारी मान लिया, जबकि चालू-देनदारी अवधि में केवल ₹9,000 देय है। गलती क्या है?'),
+   OL(['Only the portion due within the relevant period (₹9,000) is a current liability.', 'The loan should be treated as stock.', 'The loan should be ignored in all calculations.', 'There is no mistake.'], ['केवल संबंधित अवधि में देय भाग (₹9,000) ही चालू देनदारी है।', 'ऋण को स्टॉक मानना चाहिए था।', 'ऋण को सभी गणनाओं में छोड़ देना चाहिए।', 'कोई गलती नहीं है।']), 0,
+   L('An outstanding term loan is not automatically current. Only the instalment portion due within the relevant period is.', 'बकाया सावधि ऋण अपने-आप चालू नहीं होता। केवल संबंधित अवधि में देय किस्त वाला भाग ही चालू होता है।'));
+
+/* ---- What Would You Do? (Business Decision Challenge) ---- */
+const WW = (id, lvl, tags, qL, oL, eL) => B({ id, subject: 'BK', part: 'S', type: 'wwyd', level: lvl, tags: ['dec'].concat(tags), q: qL, o: oL, a: 1, e: eL, src: FRS });
+WW('BK-101', 2, [], L('Rekha’s customers keep asking for goods on credit. ₹40,000 is already unpaid and her cash is running short. What is the best decision?', 'रेखा के ग्राहक उधार माल माँगते रहते हैं। ₹40,000 पहले से बकाया है और उसके पास नकद कम पड़ रहा है। सबसे अच्छा निर्णय क्या है?'),
+   OL(['Give more credit to every customer to increase sales.', 'Follow up the unpaid dues and be careful about giving further credit.', 'Stop recording credit sales.', 'Use household money without recording it.'], ['बिक्री बढ़ाने के लिए हर ग्राहक को और उधार दें।', 'बकाया राशि की वसूली करें और आगे उधार देने में सावधानी रखें।', 'उधार बिक्री दर्ज करना बंद कर दें।', 'घर का पैसा बिना दर्ज किए इस्तेमाल करें।']),
+   L('Too much credit blocks money in debtors and creates a cash-flow problem. Collecting dues and controlling credit protects cash.', 'बहुत अधिक उधार से धन देनदारों में फँस जाता है और नकदी की समस्या होती है। वसूली करने और उधार नियंत्रित रखने से नकद सुरक्षित रहता है।'));
+WW('BK-102', 1, [], L('Savita uses shop cash for family needs without recording it. She wants to know how well the shop is really doing. What should she do?', 'सविता दुकान के नकद से परिवार का खर्च बिना दर्ज किए चलाती है। वह जानना चाहती है कि दुकान वास्तव में कैसा चल रही है। उसे क्या करना चाहिए?'),
+   OL(['Keep mixing them; it makes accounts simpler.', 'Keep personal and business transactions separate and record the cash book daily.', 'Record only the sales and ignore expenses.', 'Stop keeping a cash book.'], ['दोनों को मिलाकर रखे; इससे हिसाब आसान रहता है।', 'निजी और व्यावसायिक लेन-देन अलग रखे और रोज़ कैश बुक लिखे।', 'केवल बिक्री दर्ज करे और खर्च छोड़ दे।', 'कैश बुक रखना बंद कर दे।']),
+   L('Separate records show the actual business performance. A daily cash book shows the cash balance.', 'अलग-अलग रिकॉर्ड से व्यवसाय का वास्तविक प्रदर्शन दिखता है। रोज़ की कैश बुक से नकद शेष पता चलता है।'));
+WW('BK-103', 2, [], L('A shop shows a profit of ₹15,000 but has little cash because ₹12,000 is yet to be collected from customers. What is the best decision?', 'एक दुकान ₹15,000 का लाभ दिखाती है, पर उसके पास नकद कम है क्योंकि ग्राहकों से ₹12,000 वसूल होना बाकी है। सबसे अच्छा निर्णय क्या है?'),
+   OL(['Treat the ₹12,000 as cash in hand.', 'Follow up and collect the ₹12,000 from the debtors.', 'Close the business.', 'Assume there is no profit.'], ['₹12,000 को हाथ में नकद मान लें।', 'देनदारों से ₹12,000 की वसूली के लिए संपर्क करें।', 'व्यवसाय बंद कर दें।', 'मान लें कि कोई लाभ नहीं हुआ।']),
+   L('Profit is not the same as cash. Credit sales raise profit and debtors, but cash comes only when customers pay.', 'लाभ और नकद एक नहीं हैं। उधार बिक्री से लाभ और देनदार बढ़ते हैं, पर नकद ग्राहकों के भुगतान से ही आता है।'));
+WW('BK-104', 3, ['acc', 'loan'], L('A bank term loan of ₹45,000 is repayable in instalments over several years. How should you treat it while calculating working capital?', '₹45,000 का बैंक सावधि ऋण कई वर्षों में किस्तों में चुकाना है। कार्यशील पूँजी निकालते समय इसे कैसे लें?'),
+   OL(['Include the entire ₹45,000 as a current liability.', 'Include only the part due within the relevant period as a current liability.', 'Deduct the entire loan from current assets.', 'Never consider bank loans at all.'], ['पूरे ₹45,000 को चालू देनदारी में शामिल करें।', 'केवल संबंधित अवधि में देय भाग को चालू देनदारी में शामिल करें।', 'पूरा ऋण चालू संपत्तियों में से घटा दें।', 'बैंक ऋण को कभी न गिनें।']),
+   L('Only the portion due within the relevant current-liability period is a current liability.', 'केवल संबंधित चालू-देनदारी अवधि में देय भाग ही चालू देनदारी है।'));
+WW('BK-105', 2, [], L('Your sales have doubled this year. A friend says the business must be healthy. What would you check before agreeing?', 'इस वर्ष आपकी बिक्री दोगुनी हो गई। एक मित्र कहता है कि व्यवसाय ज़रूर स्वस्थ होगा। सहमत होने से पहले आप क्या जाँचेंगे?'),
+   OL(['Nothing; high turnover always means a healthy business.', 'Profitability, cash flow, working capital and repayment obligations.', 'Only the size of the shop.', 'Only the number of customers.'], ['कुछ नहीं; ऊँचा टर्नओवर हमेशा स्वस्थ व्यवसाय दर्शाता है।', 'लाभप्रदता, नकदी प्रवाह, कार्यशील पूँजी और ऋण चुकाने की ज़िम्मेदारियाँ।', 'केवल दुकान का आकार।', 'केवल ग्राहकों की संख्या।']),
+   L('High turnover alone does not prove financial health. Profit, cash flow, working capital and repayments must also be checked.', 'केवल ऊँचा टर्नओवर आर्थिक स्वास्थ्य सिद्ध नहीं करता। लाभ, नकदी प्रवाह, कार्यशील पूँजी और अदायगी भी जाँचनी चाहिए।'));
+WW('BK-106', 2, ['acc'], L('A customer pays the ₹12,000 he owed. Your helper says to record it as extra sales of ₹12,000. What is the correct view?', 'एक ग्राहक अपना बकाया ₹12,000 चुका देता है। आपका सहायक कहता है कि इसे ₹12,000 की अतिरिक्त बिक्री दर्ज करें। सही दृष्टिकोण क्या है?'),
+   OL(['Record it as additional sales and profit.', 'It is collection from a debtor; the sale was already recorded when the credit sale was made.', 'Record it as new capital.', 'Ignore it completely.'], ['इसे अतिरिक्त बिक्री और लाभ के रूप में दर्ज करें।', 'यह देनदार से वसूली है; बिक्री उधार बेचते समय ही दर्ज हो चुकी थी।', 'इसे नई पूँजी के रूप में दर्ज करें।', 'इसे पूरी तरह अनदेखा करें।']),
+   L('Collection converts debtors into cash. It does not create additional sales or profit.', 'वसूली से देनदार नकद में बदलते हैं। इससे अतिरिक्त बिक्री या लाभ नहीं होता।'));
+
+/* ===================== PART 4 – PRACTICE GENERATORS =====================
+   Each generator makes a fresh calculation question from a random seed, with the
+   answer computed by code (so it is always arithmetically correct). Question id =
+   GEN-<template>-<seed>, which lets Revision Mode rebuild the same question later. */
+function inr(n) {
+  const neg = n < 0; n = Math.abs(n);
+  const parts = String(+n.toFixed(2)).split('.');
+  const i = parts[0], d = parts[1];
+  let last = i.slice(-3), rest = i.slice(0, -3);
+  if (rest) rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+  return (neg ? '-' : '') + '₹' + (rest ? rest + ',' + last : last) + (d ? '.' + d : '');
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function shuf(a, r) { r = r || Math.random; a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
+const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+const keyOf = v => String(Math.round(v * 1000) / 1000);
+const R1 = v => Math.round(v * 10) / 10;
+const W = (en, hi) => ({ en, hi });
+
+function buildOpts(r, correct, cands, fmt) {
+  const seen = new Set([keyOf(correct)]); const wrong = [];
+  shuf(cands, r).forEach(c => { if (wrong.length < 3 && isFinite(c.v) && c.v > 0 && !seen.has(keyOf(c.v))) { seen.add(keyOf(c.v)); wrong.push(c); } });
+  const isInt = Number.isInteger(correct);
+  let tries = 0;
+  while (wrong.length < 3 && tries++ < 200) {
+    const f = pick(r, [0.5, 0.6, 0.75, 0.8, 0.9, 1.1, 1.2, 1.25, 1.5, 2]);
+    let v = correct * f;
+    v = isInt ? (correct >= 1000 ? Math.round(v / 100) * 100 : Math.round(v)) : R1(v);
+    if (v > 0 && !seen.has(keyOf(v))) { seen.add(keyOf(v)); wrong.push({ v }); }
+  }
+  const all = [{ v: correct, ok: true }].concat(wrong).sort((x, y) => x.v - y.v);
+  const o = { en: all.map(x => fmt(x.v, 'en')), hi: all.map(x => fmt(x.v, 'hi')) };
+  const w = { en: {}, hi: {} };
+  all.forEach((x, i) => { if (x.w) { w.en[i] = x.w.en; w.hi[i] = x.w.hi; } });
+  return { o, a: all.findIndex(x => x.ok), w };
+}
+
+const GEN = {
+  pct: { sec: 'A', lvl: 1, tags: ['acc'], f(r) {
+    const amt = ri(r, 4, 40) * 500, p = pick(r, [5, 10, 12, 15, 18, 20, 25]), v = amt * p / 100;
+    return { v, q: L(`A shopkeeper buys goods worth ${inr(amt)}. What is ${p}% of ${inr(amt)}?`, `एक दुकानदार ${inr(amt)} का माल खरीदता है। ${inr(amt)} का ${p}% कितना होगा?`),
+      c: L(`${amt} × ${p} ÷ 100 = ${inr(v)}`), e: L('Percentage of an amount = Amount × Percentage ÷ 100.', 'किसी राशि का प्रतिशत = राशि × प्रतिशत ÷ 100।'),
+      cands: [{ v: amt * p / 10, w: W('This divides by 10 instead of 100.', 'यहाँ 100 की जगह 10 से भाग दिया गया है।') }, { v: amt + v, w: W(`This adds the ${p}% to the amount instead of finding only the ${p}%.`, `यहाँ ${p}% को राशि में जोड़ दिया गया है, जबकि केवल ${p}% निकालना था।`) }, { v: amt - v, w: W(`This subtracts the ${p}% from the amount.`, `यहाँ राशि में से ${p}% घटा दिया गया है।`) }, { v: amt * p / 1000 }] };
+  } },
+  inc: { sec: 'A', lvl: 2, tags: ['acc'], f(r) {
+    const old = pick(r, [50000, 80000, 100000, 200000]), p = pick(r, [10, 20, 25, 30, 40, 50]), nw = old + old * p / 100;
+    return { v: p, q: L(`Last month’s sales were ${inr(old)}. This month’s sales are ${inr(nw)}. What is the percentage increase?`, `पिछले महीने की बिक्री ${inr(old)} थी। इस महीने की बिक्री ${inr(nw)} है। प्रतिशत वृद्धि कितनी है?`),
+      c: L(`Increase = ${inr(nw)} − ${inr(old)} = ${inr(nw - old)}\nPercentage increase = ${nw - old} ÷ ${old} × 100 = ${p}%`), e: L('Percentage increase is calculated on the earlier (old) figure.', 'प्रतिशत वृद्धि पहले (पुराने) आँकड़े के आधार पर निकाली जाती है।'),
+      cands: [{ v: R1((nw - old) / nw * 100), w: W('The increase was divided by the new sales. It must be divided by the old sales.', 'वृद्धि को नई बिक्री से भाग दिया गया है। इसे पुरानी बिक्री से भाग देना चाहिए।') }, { v: R1(nw / old * 100), w: W('This is the new sales as a percentage of the old sales, not the increase.', 'यह नई बिक्री का पुरानी बिक्री से प्रतिशत है, वृद्धि नहीं।') }, { v: p + 10 }, { v: p - 5 }], fmt: v => v + '%' };
+  } },
+  gp: { sec: 'B', lvl: 1, tags: ['acc'], f(r) {
+    const s = ri(r, 6, 40) * 5000, c = Math.round(s * pick(r, [0.5, 0.6, 0.7, 0.75]) / 1000) * 1000, v = s - c;
+    return { v, q: L(`A business has net sales of ${inr(s)} and cost of goods sold of ${inr(c)}. What is its gross profit?`, `एक व्यवसाय की शुद्ध बिक्री ${inr(s)} और बेचे गए माल की लागत ${inr(c)} है। उसका सकल लाभ कितना है?`),
+      c: L(`${inr(s)} − ${inr(c)} = ${inr(v)}`), e: L('Gross Profit = Net Sales − Cost of Goods Sold.', 'सकल लाभ = शुद्ध बिक्री − बेचे गए माल की लागत।'),
+      cands: [{ v: s + c, w: W('Sales and cost were added. Gross profit is sales minus cost.', 'बिक्री और लागत जोड़ दी गई। सकल लाभ = बिक्री − लागत।') }, { v: c, w: W('This is the cost of goods sold, not the profit.', 'यह बेचे गए माल की लागत है, लाभ नहीं।') }, { v: s, w: W('This is the net sales, not the profit.', 'यह शुद्ध बिक्री है, लाभ नहीं।') }] };
+  } },
+  gpm: { sec: 'B', lvl: 2, tags: ['acc'], f(r) {
+    const s = pick(r, [80000, 100000, 120000, 160000, 200000, 240000]), p = pick(r, [20, 25, 30, 35, 40, 45]), gp = s * p / 100, c = s - gp;
+    return { v: p, q: L(`A business has net sales of ${inr(s)} and cost of goods sold of ${inr(c)}. What is its gross profit margin on sales?`, `एक व्यवसाय की शुद्ध बिक्री ${inr(s)} और बेचे गए माल की लागत ${inr(c)} है। बिक्री पर उसका सकल लाभ मार्जिन कितना है?`),
+      c: L(`Gross profit = ${inr(s)} − ${inr(c)} = ${inr(gp)}\nMargin = ${gp} ÷ ${s} × 100 = ${p}%`), e: L('Gross Profit Margin = Gross Profit ÷ Net Sales × 100. The base is sales.', 'सकल लाभ मार्जिन = सकल लाभ ÷ शुद्ध बिक्री × 100। आधार बिक्री है।'),
+      cands: [{ v: R1(gp / c * 100), w: W('This is the mark-up on cost (profit ÷ cost). A margin on sales is profit ÷ sales.', 'यह लागत पर मार्क-अप (लाभ ÷ लागत) है। बिक्री पर मार्जिन = लाभ ÷ बिक्री।') }, { v: 100 - p, w: W('This is the cost as a percentage of sales, not the profit.', 'यह बिक्री में लागत का प्रतिशत है, लाभ का नहीं।') }, { v: p + 10 }, { v: p - 10 }], fmt: v => v + '%' };
+  } },
+  mku: { sec: 'B', lvl: 2, tags: ['acc'], f(r) {
+    const c = ri(r, 2, 30) * 100, m = pick(r, [10, 15, 20, 25, 30, 40]), mk = c * m / 100, v = c + mk;
+    return { v, q: L(`A product costs ${inr(c)}. The entrepreneur adds a ${m}% mark-up on cost. What is the selling price, before any applicable tax?`, `एक वस्तु की लागत ${inr(c)} है। उद्यमी लागत पर ${m}% मार्क-अप जोड़ती है। किसी लागू कर से पहले विक्रय मूल्य कितना है?`),
+      c: L(`Mark-up = ${inr(c)} × ${m}% = ${inr(mk)}\nSelling price = ${inr(c)} + ${inr(mk)} = ${inr(v)}`), e: L('Selling Price = Cost + Mark-up. Mark-up is calculated on cost.', 'विक्रय मूल्य = लागत + मार्क-अप। मार्क-अप लागत पर निकाला जाता है।'),
+      cands: [{ v: mk, w: W('This is only the mark-up amount. Add it to the cost.', 'यह केवल मार्क-अप की राशि है। इसे लागत में जोड़ना है।') }, { v: c - mk, w: W('The mark-up was subtracted instead of added.', 'मार्क-अप जोड़ने की जगह घटा दिया गया।') }, { v: c + m, w: W(`₹${m} was added instead of ${m}% of the cost.`, `लागत का ${m}% जोड़ने की जगह ₹${m} जोड़ दिए गए।`) }, { v: Math.round(c / (1 - m / 100)), w: W('This uses a margin on selling price, but the question gives a mark-up on cost.', 'यह बिक्री मूल्य पर मार्जिन का तरीका है, जबकि प्रश्न में लागत पर मार्क-अप दिया है।') }] };
+  } },
+  tmg: { sec: 'B', lvl: 3, tags: ['acc'], f(r) {
+    const c = ri(r, 1, 10) * 120, m = pick(r, [20, 25, 40]), v = c * 100 / (100 - m);
+    return { v, q: L(`The cost of a product is ${inr(c)}. The entrepreneur wants a gross profit margin of ${m}% on the selling price. What should be the selling price, before applicable tax?`, `एक वस्तु की लागत ${inr(c)} है। उद्यमी बिक्री मूल्य पर ${m}% सकल लाभ मार्जिन चाहती है। लागू कर से पहले विक्रय मूल्य कितना होना चाहिए?`),
+      c: L(`Cost is ${100 - m}% of the selling price.\nSelling price = ${inr(c)} ÷ ${(100 - m) / 100} = ${inr(v)}\nGross profit = ${inr(v)} − ${inr(c)} = ${inr(v - c)}`), e: L(`Selling Price for a target margin = Cost ÷ (1 − Margin). A ${m}% mark-up on cost and a ${m}% margin on sales are not the same.`, `लक्षित मार्जिन हेतु विक्रय मूल्य = लागत ÷ (1 − मार्जिन)। लागत पर ${m}% मार्क-अप और बिक्री पर ${m}% मार्जिन एक जैसे नहीं हैं।`),
+      cands: [{ v: c + c * m / 100, w: W(`This adds ${m}% of cost (a mark-up). The question asks for a margin on the selling price.`, `यहाँ लागत का ${m}% जोड़ा गया है (मार्क-अप)। प्रश्न में बिक्री मूल्य पर मार्जिन माँगा गया है।`) }, { v: c - c * m / 100, w: W('This is lower than the cost, so the business would make a loss.', 'यह लागत से कम है, इसलिए व्यवसाय को हानि होगी।') }, { v: c + m, w: W(`₹${m} was added instead of working out the margin.`, `मार्जिन निकालने की जगह ₹${m} जोड़ दिए गए।`) }] };
+  } },
+  cogs: { sec: 'B', lvl: 2, tags: ['acc'], f(r) {
+    const o = ri(r, 2, 10) * 5000, p = ri(r, 6, 20) * 5000, cl = ri(r, 2, Math.min(10, (o + p) / 5000 - 2)) * 5000, v = o + p - cl;
+    return { v, q: L(`A trading business has opening stock ${inr(o)}, purchases ${inr(p)} and closing stock ${inr(cl)}. What is the cost of goods sold, assuming no other adjustments or direct costs?`, `एक व्यापारिक व्यवसाय में प्रारंभिक स्टॉक ${inr(o)}, खरीद ${inr(p)} और अंतिम स्टॉक ${inr(cl)} है। कोई अन्य समायोजन या प्रत्यक्ष लागत न मानें तो बेचे गए माल की लागत कितनी है?`),
+      c: L(`${inr(o)} + ${inr(p)} − ${inr(cl)} = ${inr(v)}`), e: L('Cost of Goods Sold = Opening Stock + Purchases − Closing Stock.', 'बेचे गए माल की लागत = प्रारंभिक स्टॉक + खरीद − अंतिम स्टॉक।'),
+      cands: [{ v: o + p + cl, w: W('The closing stock was added. It must be deducted.', 'अंतिम स्टॉक जोड़ दिया गया। इसे घटाना है।') }, { v: p - cl, w: W('The opening stock was ignored.', 'प्रारंभिक स्टॉक छोड़ दिया गया।') }, { v: o + p, w: W('The closing stock was not deducted.', 'अंतिम स्टॉक घटाया नहीं गया।') }] };
+  } },
+  cls: { sec: 'B', lvl: 2, tags: ['acc'], f(r) {
+    const o = ri(r, 2, 10) * 4000, p = ri(r, 8, 20) * 4000, cg = o + p - ri(r, 2, 8) * 4000, v = o + p - cg;
+    return { v, q: L(`A shop has opening stock ${inr(o)}, purchases ${inr(p)} and cost of goods sold ${inr(cg)}. What is the closing stock, assuming no other adjustments?`, `एक दुकान में प्रारंभिक स्टॉक ${inr(o)}, खरीद ${inr(p)} और बेचे गए माल की लागत ${inr(cg)} है। कोई अन्य समायोजन न मानें तो अंतिम स्टॉक कितना है?`),
+      c: L(`${inr(o)} + ${inr(p)} − ${inr(cg)} = ${inr(v)}`), e: L('Closing Stock = Opening Stock + Purchases − Cost of Goods Sold.', 'अंतिम स्टॉक = प्रारंभिक स्टॉक + खरीद − बेचे गए माल की लागत।'),
+      cands: [{ v: o + p + cg, w: W('The cost of goods sold was added. It must be deducted.', 'बेचे गए माल की लागत जोड़ दी गई। इसे घटाना है।') }, { v: p - cg, w: W('The opening stock was ignored.', 'प्रारंभिक स्टॉक छोड़ दिया गया।') }, { v: cg - o, w: W('This is not the stock formula; add opening stock and purchases first.', 'यह स्टॉक का सूत्र नहीं है; पहले प्रारंभिक स्टॉक और खरीद जोड़ें।') }] };
+  } },
+  np: { sec: 'C', lvl: 2, tags: ['acc'], f(r) {
+    const gp = ri(r, 8, 20) * 5000, wg = ri(r, 2, 6) * 2500, rt = ri(r, 1, 4) * 1500, ot = ri(r, 1, 4) * 1000, dp = ri(r, 1, 3) * 1000, it = ri(r, 1, 4) * 1000, tot = wg + rt + ot + dp + it, v = gp - tot;
+    return { v, q: L(`A business has: Gross profit ${inr(gp)}; Wages ${inr(wg)}; Rent ${inr(rt)}; Power and other expenses ${inr(ot)}; Depreciation ${inr(dp)}; Interest ${inr(it)}. What is the net profit before tax, assuming no other income or expenses?`, `एक व्यवसाय में: सकल लाभ ${inr(gp)}; मजदूरी ${inr(wg)}; किराया ${inr(rt)}; बिजली व अन्य खर्च ${inr(ot)}; मूल्यह्रास ${inr(dp)}; ब्याज ${inr(it)}। कोई अन्य आय या खर्च न मानें तो कर पूर्व शुद्ध लाभ कितना है?`),
+      c: L(`Total expenses = ${wg} + ${rt} + ${ot} + ${dp} + ${it} = ${inr(tot)}\nNet profit = ${inr(gp)} − ${inr(tot)} = ${inr(v)}`), e: L('Net profit = Gross profit − operating expenses − finance costs (interest) and other charges.', 'शुद्ध लाभ = सकल लाभ − परिचालन व्यय − वित्तीय लागत (ब्याज) और अन्य शुल्क।'),
+      cands: [{ v: gp - (tot - it), w: W('Interest was not deducted. Interest is a finance cost.', 'ब्याज नहीं घटाया गया। ब्याज एक वित्तीय लागत है।') }, { v: gp - (tot - dp), w: W('Depreciation was not deducted.', 'मूल्यह्रास नहीं घटाया गया।') }, { v: gp + tot, w: W('The expenses were added instead of deducted.', 'खर्च घटाने की जगह जोड़ दिए गए।') }] };
+  } },
+  npm: { sec: 'C', lvl: 2, tags: ['acc'], f(r) {
+    const s = pick(r, [80000, 120000, 160000, 200000]), p = pick(r, [5, 10, 12.5, 15, 20]), np = s * p / 100;
+    return { v: p, q: L(`A business earns net profit before tax of ${inr(np)} on net sales of ${inr(s)}. What is its net profit margin before tax?`, `एक व्यवसाय को ${inr(s)} की शुद्ध बिक्री पर ${inr(np)} कर पूर्व शुद्ध लाभ होता है। उसका कर पूर्व शुद्ध लाभ मार्जिन कितना है?`),
+      c: L(`${np} ÷ ${s} × 100 = ${p}%`), e: L('Net Profit Margin = Net Profit ÷ Net Sales × 100.', 'शुद्ध लाभ मार्जिन = शुद्ध लाभ ÷ शुद्ध बिक्री × 100।'),
+      cands: [{ v: R1(np / (s - np) * 100), w: W('The profit was divided by (sales − profit). The base must be net sales.', 'लाभ को (बिक्री − लाभ) से भाग दिया गया। आधार शुद्ध बिक्री होनी चाहिए।') }, { v: p * 2 }, { v: p + 5 }, { v: R1(p / 2) }], fmt: v => v + '%' };
+  } },
+  wc: { sec: 'D', lvl: 3, tags: ['acc'], f(r) {
+    let ca, cl, cash, st, db, cr, oc, g = 0;
+    do { cash = ri(r, 2, 8) * 5000; st = ri(r, 4, 10) * 5000; db = ri(r, 2, 8) * 5000; cr = ri(r, 3, 10) * 5000; oc = ri(r, 1, 4) * 2500; ca = cash + st + db; cl = cr + oc; g++; } while (ca - cl < 5000 && g < 50);
+    const v = ca - cl;
+    return { v, q: L(`A business has: Cash ${inr(cash)}; Stock ${inr(st)}; Debtors ${inr(db)}; Creditors due within the next 12 months ${inr(cr)}; Other current liabilities ${inr(oc)}. What is its working capital?`, `एक व्यवसाय में: नकद ${inr(cash)}; स्टॉक ${inr(st)}; देनदार ${inr(db)}; अगले 12 महीनों में देय लेनदार ${inr(cr)}; अन्य चालू देनदारियाँ ${inr(oc)}। उसकी कार्यशील पूँजी कितनी है?`),
+      c: L(`Current assets = ${cash} + ${st} + ${db} = ${inr(ca)}\nCurrent liabilities = ${cr} + ${oc} = ${inr(cl)}\nWorking capital = ${inr(ca)} − ${inr(cl)} = ${inr(v)}`), e: L('Working Capital = Current Assets − Current Liabilities.', 'कार्यशील पूँजी = चालू संपत्तियाँ − चालू देनदारियाँ।'),
+      cands: [{ v: ca, w: W('This is only the current assets. Subtract the current liabilities.', 'यह केवल चालू संपत्तियाँ हैं। चालू देनदारियाँ घटाइए।') }, { v: cl, w: W('This is only the current liabilities.', 'यह केवल चालू देनदारियाँ हैं।') }, { v: ca + cl, w: W('The liabilities were added. They must be subtracted.', 'देनदारियाँ जोड़ दी गईं। इन्हें घटाना है।') }, { v: ca - cr, w: W('The other current liabilities were left out.', 'अन्य चालू देनदारियाँ छोड़ दी गईं।') }] };
+  } },
+  cr: { sec: 'D', lvl: 3, tags: ['acc'], f(r) {
+    const cl = pick(r, [40000, 50000, 60000, 80000]), rt = pick(r, [1.25, 1.5, 2, 2.5]), ca = cl * rt;
+    return { v: rt, q: L(`A business has current assets of ${inr(ca)} and current liabilities of ${inr(cl)}. What is its current ratio?`, `एक व्यवसाय की चालू संपत्तियाँ ${inr(ca)} और चालू देनदारियाँ ${inr(cl)} हैं। उसका चालू अनुपात कितना है?`),
+      c: L(`${ca} ÷ ${cl} = ${rt}\nThe ratio is ${rt}:1`), e: L('Current Ratio = Current Assets ÷ Current Liabilities.', 'चालू अनुपात = चालू संपत्तियाँ ÷ चालू देनदारियाँ।'),
+      cands: [1, 1.25, 1.5, 2, 2.5, 3].map(x => ({ v: x })), fmt: v => v + ':1' };
+  } },
+  con: { sec: 'E', lvl: 2, tags: ['acc'], f(r) {
+    const vc = ri(r, 5, 25) * 10, c = pick(r, [30, 40, 50, 60, 80]), sp = vc + c;
+    return { v: c, q: L(`A product is sold for ${inr(sp)}. Its variable cost is ${inr(vc)} per unit. What is the contribution per unit?`, `एक वस्तु ${inr(sp)} में बिकती है। उसकी परिवर्तनशील लागत ${inr(vc)} प्रति इकाई है। प्रति इकाई योगदान कितना है?`),
+      c: L(`${inr(sp)} − ${inr(vc)} = ${inr(c)}`), e: L('Contribution = Selling Price − Variable Cost.', 'योगदान = विक्रय मूल्य − परिवर्तनशील लागत।'),
+      cands: [{ v: sp + vc, w: W('The costs were added. Contribution is selling price minus variable cost.', 'लागतें जोड़ दी गईं। योगदान = विक्रय मूल्य − परिवर्तनशील लागत।') }, { v: vc, w: W('This is the variable cost itself.', 'यह परिवर्तनशील लागत ही है।') }, { v: sp, w: W('This is the selling price itself.', 'यह विक्रय मूल्य ही है।') }] };
+  } },
+  beq: { sec: 'E', lvl: 3, tags: ['acc'], f(r) {
+    const c = pick(r, [40, 50, 60, 80, 100]), u = pick(r, [200, 300, 400, 500, 600]), F = c * u, vc = ri(r, 5, 20) * 10, sp = vc + c;
+    return { v: u, q: L(`A business has fixed costs of ${inr(F)}. A product sells for ${inr(sp)} and its variable cost is ${inr(vc)} per unit. How many units must it sell to break even?`, `एक व्यवसाय की स्थायी लागत ${inr(F)} है। एक वस्तु ${inr(sp)} में बिकती है और उसकी परिवर्तनशील लागत ${inr(vc)} प्रति इकाई है। ब्रेक-ईवन के लिए कितनी इकाइयाँ बेचनी होंगी?`),
+      c: L(`Contribution per unit = ${sp} − ${vc} = ${inr(c)}\nBreak-even quantity = ${F} ÷ ${c} = ${u} units`), e: L('Break-Even Quantity = Fixed Costs ÷ Contribution per Unit.', 'ब्रेक-ईवन मात्रा = स्थायी लागत ÷ प्रति इकाई योगदान।'),
+      cands: [{ v: Math.round(F / sp), w: W('Fixed costs were divided by the selling price. Divide by the contribution per unit.', 'स्थायी लागत को विक्रय मूल्य से भाग दिया गया। प्रति इकाई योगदान से भाग दें।') }, { v: Math.round(F / vc), w: W('Fixed costs were divided by the variable cost. Divide by the contribution per unit.', 'स्थायी लागत को परिवर्तनशील लागत से भाग दिया गया। प्रति इकाई योगदान से भाग दें।') }, { v: u + 100 }, { v: Math.max(u - 100, 50) }], fmt: (v, l) => v + (l === 'hi' ? ' इकाइयाँ' : ' units') };
+  } },
+  pbe: { sec: 'E', lvl: 3, tags: ['acc'], f(r) {
+    const c = pick(r, [40, 50, 60, 80]), be = pick(r, [300, 400, 500]), F = c * be, sold = be + pick(r, [50, 100, 150, 200]), v = sold * c - F;
+    return { v, q: L(`A business sells ${sold} units. Contribution per unit is ${inr(c)} and total fixed costs are ${inr(F)}. What is the operating profit, assuming no other costs?`, `एक व्यवसाय ${sold} इकाइयाँ बेचता है। प्रति इकाई योगदान ${inr(c)} और कुल स्थायी लागत ${inr(F)} है। कोई अन्य लागत न मानें तो परिचालन लाभ कितना है?`),
+      c: L(`Total contribution = ${sold} × ${inr(c)} = ${inr(sold * c)}\nOperating profit = ${inr(sold * c)} − ${inr(F)} = ${inr(v)}`), e: L('Profit = Total contribution − Fixed costs.', 'लाभ = कुल योगदान − स्थायी लागत।'),
+      cands: [{ v: sold * c, w: W('This is the total contribution. Fixed costs were not deducted.', 'यह कुल योगदान है। स्थायी लागत नहीं घटाई गई।') }, { v: F, w: W('This is the fixed cost, not the profit.', 'यह स्थायी लागत है, लाभ नहीं।') }, { v: sold * c + F, w: W('Fixed costs were added instead of deducted.', 'स्थायी लागत घटाने की जगह जोड़ दी गई।') }] };
+  } },
+  si: { sec: 'F', lvl: 2, tags: ['acc', 'loan'], f(r) {
+    const P = ri(r, 3, 10) * 10000, rt = pick(r, [12, 15, 18]), m = pick(r, [3, 6, 9, 12]), v = P * rt * m / 1200;
+    return { v, q: L(`A person borrows ${inr(P)} at ${rt}% simple interest per annum for ${m} months. What is the interest?`, `एक व्यक्ति ${inr(P)} साधारण ब्याज की ${rt}% वार्षिक दर पर ${m} महीने के लिए उधार लेता है। ब्याज कितना होगा?`),
+      c: L(`Interest = Principal × Rate × Time ÷ 100\n${P} × ${rt} × ${m} ÷ (100 × 12) = ${inr(v)}`), e: L('The rate is per year, so convert months into years (months ÷ 12).', 'दर वार्षिक है, इसलिए महीनों को वर्षों में बदलें (महीने ÷ 12)।'),
+      cands: [{ v: P * rt / 100, w: W('This is the interest for a full year. The time period was ignored.', 'यह पूरे एक वर्ष का ब्याज है। समय का ध्यान नहीं रखा गया।') }, { v: P * rt * m / 100, w: W('Months were used as if they were years.', 'महीनों को वर्ष मान लिया गया।') }, { v: v * 2 }] };
+  } },
+  cc: { sec: 'F', lvl: 1, tags: ['acc'], f(r) {
+    const o = ri(r, 1, 10) * 500, rc = ri(r, 4, 20) * 500, py = ri(r, 2, (o + rc) / 500 - 1) * 500, v = o + rc - py;
+    return { v, q: L(`A business has an opening cash balance of ${inr(o)}. During the day, it receives ${inr(rc)} and makes payments of ${inr(py)}. What is the closing cash balance?`, `एक व्यवसाय का प्रारंभिक नकद शेष ${inr(o)} है। दिन में वह ${inr(rc)} प्राप्त करता है और ${inr(py)} का भुगतान करता है। अंतिम नकद शेष कितना है?`),
+      c: L(`${inr(o)} + ${inr(rc)} − ${inr(py)} = ${inr(v)}`), e: L('Closing Cash = Opening Cash + Receipts − Payments.', 'अंतिम नकद = प्रारंभिक नकद + प्राप्तियाँ − भुगतान।'),
+      cands: [{ v: o + rc + py, w: W('The payments were added. They must be subtracted.', 'भुगतान जोड़ दिए गए। इन्हें घटाना है।') }, { v: rc - py, w: W('The opening cash balance was ignored.', 'प्रारंभिक नकद शेष छोड़ दिया गया।') }, { v: o + py - rc }] };
+  } },
+  cap: { sec: 'G', lvl: 3, tags: ['acc'], f(r) {
+    const A = ri(r, 16, 40) * 5000, d = ri(r, 1, 4) * 5000, ln = ri(r, 2, 8) * 5000, v = A - d - ln;
+    return { v, q: L(`A business has total assets of ${inr(A)}. Its supplier dues are ${inr(d)} and bank loan outstanding is ${inr(ln)}. What is the owner’s capital, assuming there are no other liabilities?`, `एक व्यवसाय की कुल संपत्तियाँ ${inr(A)} हैं। आपूर्तिकर्ताओं की देय राशि ${inr(d)} और बकाया बैंक ऋण ${inr(ln)} है। कोई अन्य देनदारी न मानें तो मालिक की पूँजी कितनी है?`),
+      c: L(`Capital = Assets − Liabilities\n${inr(A)} − (${inr(d)} + ${inr(ln)}) = ${inr(v)}`), e: L('Accounting equation: Assets = Liabilities + Capital.', 'लेखांकन समीकरण: संपत्तियाँ = देनदारियाँ + पूँजी।'),
+      cands: [{ v: A - ln, w: W('The supplier dues were not deducted.', 'आपूर्तिकर्ताओं की देय राशि नहीं घटाई गई।') }, { v: A - d, w: W('The bank loan was not deducted.', 'बैंक ऋण नहीं घटाया गया।') }, { v: d + ln, w: W('This is the total liabilities, not the capital.', 'यह कुल देनदारियाँ हैं, पूँजी नहीं।') }, { v: A + d + ln, w: W('The liabilities were added. They must be subtracted.', 'देनदारियाँ जोड़ दी गईं। इन्हें घटाना है।') }] };
+  } },
+  dscr: { sec: 'G', lvl: 3, tags: ['acc', 'loan'], f(r) {
+    const rt = pick(r, [1.25, 1.5, 1.75, 2]), D = pick(r, [40000, 48000, 60000, 80000]), N = D * rt, it = ri(r, 2, 5) * 2500, dp = ri(r, 1, 4) * 2500, pat = N - it - dp;
+    return { v: rt, q: L(`A business has: Profit after tax ${inr(pat)}; Depreciation ${inr(dp)}; Interest ${inr(it)}; Annual principal and interest due ${inr(D)}. Calculate DSCR using the simplified formula in the book.`, `एक व्यवसाय में: कर पश्चात लाभ ${inr(pat)}; मूल्यह्रास ${inr(dp)}; ब्याज ${inr(it)}; वार्षिक देय मूलधन और ब्याज ${inr(D)}। पुस्तक के सरल सूत्र से DSCR निकालें।`),
+      c: L(`DSCR = (${pat} + ${dp} + ${it}) ÷ ${D}\n= ${N} ÷ ${D} = ${rt.toFixed(2)}`), e: L('DSCR = (Profit after Tax + Depreciation + Interest) ÷ (Principal + Interest due). This is an illustrative calculation, not a universal bank sanction benchmark.', 'DSCR = (कर पश्चात लाभ + मूल्यह्रास + ब्याज) ÷ (मूलधन + देय ब्याज)। यह एक उदाहरणात्मक गणना है, सभी बैंकों के स्वीकृति मानदंड का सार्वभौमिक पैमाना नहीं।'),
+      cands: [{ v: Math.round(pat / D * 100) / 100, w: W('Only profit after tax was used. Depreciation and interest must be added back.', 'केवल कर पश्चात लाभ लिया गया। मूल्यह्रास और ब्याज जोड़ना है।') }, { v: Math.round((pat + dp) / D * 100) / 100, w: W('Interest was not added back.', 'ब्याज नहीं जोड़ा गया।') }, { v: 1 }, { v: 1.25 }, { v: 1.5 }, { v: 1.75 }, { v: 2 }, { v: 2.5 }], fmt: v => v.toFixed(2) };
+  } }
+};
+const GEN_IDS = Object.keys(GEN);
+
+function genQ(tid, seed) {
+  const t = GEN[tid], r = mulberry32(seed), d = t.f(r), fmt = d.fmt || (v => inr(v));
+  const ob = buildOpts(r, d.v, d.cands || [], fmt);
+  return { id: 'GEN-' + tid + '-' + seed, gen: true, tid, subject: 'BM', part: t.sec, type: 'calc', level: t.lvl, tags: t.tags.slice(), ord: true, marks: 1,
+    q: d.q, o: ob.o, a: ob.a, e: d.e, c: d.c, w: ob.w, src: 'Formula Reference (practice question)' };
+}
+function resolveQ(id) {
+  if (id.indexOf('GEN-') === 0) { const p = id.split('-'); if (GEN[p[1]]) return genQ(p[1], +p[2]); return null; }
+  return BANK.find(q => q.id === id) || null;
+}
+
+/* ===================== PART 5 – QUIZ ENGINE (no DOM code) ===================== */
+const letter = k => 'ABCDEFGH'[k];
+const tpick = (obj, lang) => (obj == null ? '' : (typeof obj === 'string' ? obj : (obj[lang] != null ? obj[lang] : obj.en)));
+const pairsOf = (q, lang) => q.pairs[lang] || q.pairs.en;
+const optsOf = (q, lang) => q.o[lang] || q.o.en;
+
+/* instance = a question plus a display order of its options */
+function prep(q, r) {
+  if (q.type === 'match') {
+    const n = q.pairs.en.length;
+    return { q, perm: shuf([...Array(n).keys()], r) };
+  }
+  const n = q.o.en.length;
+  let perm = [...Array(n).keys()];
+  if (!q.ord && q.type !== 'tf') perm = shuf(perm, r);
+  return { q, perm, ansPos: perm.indexOf(q.a) };
+}
+function optTexts(inst, lang) {
+  const q = inst.q;
+  if (q.type === 'match') { const p = pairsOf(q, lang); return inst.perm.map(i => p[i][1]); }
+  const a = optsOf(q, lang); return inst.perm.map(i => a[i]);
+}
+function correctText(inst, lang) {
+  const q = inst.q;
+  if (q.type === 'match') return pairsOf(q, lang).map(p => p[0] + '  →  ' + p[1]);
+  return optTexts(inst, lang)[inst.ansPos];
+}
+function isRight(inst, chosen) {
+  if (chosen == null) return false;
+  if (inst.q.type === 'match') return Array.isArray(chosen) && chosen.length === inst.perm.length && chosen.every((c, i) => c === inst.perm.indexOf(i));
+  return chosen === inst.ansPos;
+}
+/* "why a selected option is wrong" – optional note stored on the question (by original option index) */
+function whyWrong(inst, chosen, lang) {
+  const w = inst.q.w; if (!w || inst.q.type === 'match' || chosen == null) return '';
+  const oi = inst.perm[chosen]; const m = w[lang] || w.en || {};
+  return m[oi] || (w.en && w.en[oi]) || '';
+}
+
+/* ---------- choosing questions ---------- */
+function poolFor(f) {
+  return BANK.filter(q => (!f.subjects || !f.subjects.length || f.subjects.includes(q.subject)) && (!f.part || q.part === f.part) &&
+    (!f.level || q.level === f.level) && (!f.tag || q.tags.includes(f.tag)) && (!f.type || q.type === f.type));
+}
+function genTemplatesFor(f) {
+  if (f.noGen) return [];
+  if (f.type && f.type !== 'calc') return [];
+  if (f.subjects && f.subjects.length && !f.subjects.includes('BM')) return [];
+  return GEN_IDS.filter(id => { const t = GEN[id]; return (!f.part || t.sec === f.part) && (!f.level || t.lvl === f.level) && (!f.tag || t.tags.includes(f.tag)); });
+}
+/* returns an array of question objects (static + freshly generated), no duplicates */
+function assemble(f, count, r) {
+  r = r || Math.random;
+  const stat = shuf(poolFor(f), r), tpls = genTemplatesFor(f);
+  let nGen = tpls.length ? Math.round(count * (f.genShare != null ? f.genShare : 0.4)) : 0;
+  const nStat = Math.min(stat.length, count - nGen);
+  nGen = tpls.length ? count - nStat : 0;
+  const out = stat.slice(0, nStat), seenText = new Set(out.map(q => q.q.en));
+  const order = shuf(tpls, r);
+  for (let i = 0; i < nGen; i++) {
+    const tid = order[i % order.length];
+    for (let t = 0; t < 8; t++) {
+      const g = genQ(tid, Math.floor(r() * 1e9) + 1);
+      if (!seenText.has(g.q.en)) { seenText.add(g.q.en); out.push(g); break; }
+    }
+  }
+  return shuf(out, r);
+}
+function sectionsFor(subjects) {
+  const parts = new Set();
+  BANK.forEach(q => { if (!subjects.length || subjects.includes(q.subject)) parts.add(q.part); });
+  if (!subjects.length || subjects.includes('BM')) GEN_IDS.forEach(id => parts.add(GEN[id].sec));
+  return Object.keys(SECTIONS).filter(p => parts.has(p));
+}
+function countFor(f) {
+  const stat = poolFor(f).length; return genTemplatesFor(f).length ? Math.max(stat, 50) : stat;   /* generated practice is unlimited */
+}
+function subjectHasQuestions(id) { return BANK.some(q => q.subject === id); }
+
+/* ---------- levels, performance ---------- */
+function levelInfo(points) {
+  let idx = 0; LEVELS.forEach((l, i) => { if (points >= l.min) idx = i; });
+  const cur = LEVELS[idx], nxt = LEVELS[idx + 1];
+  return { idx, cur, next: nxt || null, pct: nxt ? Math.round((points - cur.min) / (nxt.min - cur.min) * 100) : 100 };
+}
+const perfIndex = pct => pct >= 90 ? 4 : pct >= 75 ? 3 : pct >= 60 ? 2 : pct >= 40 ? 1 : 0;
+const starsFor = pct => pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+
+/* ---------- summary of a finished quiz ---------- */
+function summarize(quiz) {
+  const total = quiz.list.length;
+  let attempted = 0, correct = 0, marks = 0, max = 0, accN = 0;
+  const groups = {}, multi = new Set(quiz.list.map(i => i.q.subject)).size > 1;
+  quiz.list.forEach((inst, i) => {
+    const a = quiz.ans[i], m = inst.q.marks || 1; max += m;
+    if (inst.q.tags.includes('acc')) accN++;
+    const key = multi ? 's:' + inst.q.subject : 'p:' + inst.q.part;
+    const g = groups[key] || (groups[key] = { key, att: 0, cor: 0, marks: 0, max: 0 });
+    g.max += m;
+    if (a) { attempted++; g.att++; if (a.ok) { correct++; marks += a.marks; g.cor++; g.marks += a.marks; } }
+  });
+  const pct = max ? Math.round(marks / max * 1000) / 10 : 0;
+  return { total, attempted, correct, wrong: attempted - correct, marks, max, pct, groups: Object.values(groups), accShare: total ? accN / total : 0, secs: Math.round(((quiz.t1 || Date.now()) - quiz.t0) / 1000) };
+}
+
+/* ---------- speech: speakable text & voice-answer matching ---------- */
+function speechClean(s, lang) {
+  const w = lang === 'hi' ? { r: 'रुपये', d: 'भाग', t: 'गुणा', m: 'घटा', p: 'जोड़', e: 'बराबर' } : { r: 'rupees', d: 'divided by', t: 'multiplied by', m: 'minus', p: 'plus', e: 'equals' };
+  return String(s).replace(/₹\s?([\d,\.]+)/g, '$1 ' + w.r).replace(/÷/g, ' ' + w.d + ' ').replace(/×/g, ' ' + w.t + ' ').replace(/−/g, ' ' + w.m + ' ').replace(/\s\+\s/g, ' ' + w.p + ' ').replace(/=/g, ' ' + w.e + ' ').replace(/%/g, lang === 'hi' ? ' प्रतिशत' : ' percent').replace(/\s+/g, ' ');
+}
+const OPTW = ['option', 'options', 'opt', 'answer', 'number', 'ऑप्शन', 'आप्शन', 'विकल्प', 'उत्तर', 'नंबर', 'नम्बर'];
+const REF = { a: 0, b: 1, c: 2, d: 3, ay: 0, ae: 0, bee: 1, be: 1, see: 2, sea: 2, dee: 3, de: 3, '1': 0, '2': 1, '3': 2, '4': 3, one: 0, two: 1, three: 2, four: 3, to: 1, too: 1, for: 3,
+  first: 0, second: 1, third: 2, fourth: 3, 'ए': 0, 'बी': 1, 'सी': 2, 'डी': 3, 'एक': 0, 'दो': 1, 'तीन': 2, 'चार': 3, 'क': 0, 'ख': 1, 'ग': 2, 'घ': 3, 'पहला': 0, 'दूसरा': 1, 'तीसरा': 2, 'चौथा': 3, 'पहले': 0, 'दूसरे': 1, 'तीसरे': 2, 'चौथे': 3, ek: 0, do: 1, teen: 2, char: 3, '१': 0, '२': 1, '३': 2, '४': 3 };
+const TF_SYN = { true: 0, right: 0, yes: 0, correct: 0, 'सही': 0, 'हाँ': 0, 'हां': 0, 'सत्य': 0, false: 1, wrong: 1, no: 1, incorrect: 1, 'गलत': 1, 'नहीं': 1, 'असत्य': 1 };
+function normSpeech(s) {
+  return String(s).toLowerCase().replace(/(\d),(?=\d)/g, '$1').replace(/₹/g, ' ').replace(/%/g, ' percent ').replace(/:/g, ' to ')
+    .replace(/[^\p{L}\p{M}\p{N}\.\s]/gu, ' ').replace(/(^|\s)\.+|\.+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+}
+/* returns the displayed option index (0-based) the person meant, or -1 */
+function matchSpoken(alts, opts, isTF) {
+  const n = opts.length;
+  for (const raw of alts) {
+    const toks = normSpeech(raw).split(' ').filter(Boolean);
+    const oi = toks.findIndex(x => OPTW.includes(x));
+    if (oi >= 0 && toks[oi + 1] !== undefined && REF[toks[oi + 1]] !== undefined && REF[toks[oi + 1]] < n) return REF[toks[oi + 1]];
+    if (toks.length === 1 && REF[toks[0]] !== undefined && REF[toks[0]] < n) return REF[toks[0]];
+    if (isTF && toks.length <= 3) { const k = toks.map(x => TF_SYN[x]).find(x => x !== undefined); if (k !== undefined) return k; }
+  }
+  let best = -1, bestS = 0, second = 0;
+  const scores = new Array(n).fill(0);
+  for (const raw of alts) {
+    const t = normSpeech(raw), sw = new Set(t.split(' ').filter(Boolean));
+    opts.forEach((o, k) => {
+      const on = normSpeech(o), ow = on.split(' ').filter(Boolean);
+      if (!ow.length || !sw.size) return;
+      let s = t === on || (on.length > 3 && t.indexOf(on) >= 0) ? 1 : ow.filter(x => sw.has(x)).length / Math.min(ow.length, sw.size);
+      if (s > scores[k]) scores[k] = s;
+    });
+  }
+  scores.forEach((s, k) => { if (s > bestS) { second = bestS; bestS = s; best = k; } else if (s > second) second = s; });
+  return bestS >= 0.6 && bestS > second ? best : -1;
+}
+
+/* ---------- small helpers ---------- */
+function dateKey(d) { d = d || new Date(); const p = x => String(x).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function fmtTime(sec, T) { return sec < 60 ? sec + ' ' + T('sec') : Math.floor(sec / 60) + ' ' + T('min') + ' ' + (sec % 60) + ' ' + T('sec'); }
+
+/* ===================== PART 6 – USER INTERFACE ===================== */
+/* ---- storage (localStorage; falls back to memory if the browser blocks it) ---- */
+function defaultStore() { return { v: 1, lang: 'en', name: '', rate: 0.9, voice: '', level: 0, history: [], qs: {}, wrong: {}, daily: {}, best: null, bestStreak: 0, points: 0, badges: {} }; }
+let store = defaultStore(), memOnly = false;
+function loadStore() { try { const s = localStorage.getItem(LS_KEY); if (s) store = Object.assign(defaultStore(), JSON.parse(s)); } catch (e) { memOnly = true; } }
+function saveStore() { try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) { memOnly = true; } }
+const T = k => { const l = UI[store.lang]; return (l && l[k] != null) ? l[k] : (UI.en[k] != null ? UI.en[k] : k); };
+const X = o => tpick(o, store.lang);
+const $ = id => document.getElementById(id);
+
+/* ---- state ---- */
+let S = { screen: 'home', quiz: null, setupMode: 'subject', setup: { subjects: ['BM'], part: '', count: 10 }, review: null, result: null, trainer: null, tsetup: { subjects: ['BM', 'BK'], count: 10, n: 20 }, matchSel: [], micMsg: '', lastCfg: null, modal: null };
+const MODES = [
+  { id: 'quick', icon: '⚡', k: 'mQuick', n: 10 }, { id: 'subject', icon: '📚', k: 'mSubject', setup: true }, { id: 'chapter', icon: '📖', k: 'mChapter', setup: true },
+  { id: 'full', icon: '📝', k: 'mFull', n: 50 }, { id: 'daily', icon: '📅', k: 'mDaily', n: 10 }, { id: 'acc', icon: '🧾', k: 'mAcc', n: 10, tag: 'acc' },
+  { id: 'dec', icon: '🧭', k: 'mDec', n: 10, tag: 'dec' }, { id: 'rev', icon: '🔁', k: 'mRev' }, { id: 'random', icon: '🎲', k: 'mRandom', n: 15 }
+];
+const TYPE_KEY = { mcq: 'typeMcq', tf: 'typeTf', wwyd: 'typeWwyd', case: 'typeCase', mistake: 'typeMistake', calc: 'typeCalc', match: 'typeMatch' };
+const app = () => $('app');
+
+/* ---- helpers ---- */
+function toast(msg, ms) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms || 2800); }
+function keepScroll(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
+function fmtDate(ts) { return new Date(ts).toLocaleDateString(store.lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function rnd(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function labelObj(cfg) {
+  if (cfg.labelKey) return { en: UI.en[cfg.labelKey], hi: UI.hi[cfg.labelKey] };
+  const o = {}; Object.keys(LANGS).forEach(l => { o[l] = (cfg.labelObjs || []).map(x => tpick(x, l)).join(' + '); }); return o;
+}
+function subjName(id) { const s = SUBJECTS.find(x => x.id === id); return s ? X(s.name) : id; }
+function activeSubjects() { return SUBJECTS.filter(s => subjectHasQuestions(s.id)); }
+function chalCount(c) { return countFor({ tag: c.tag, type: c.type }); }
+function bar(p, cls) { return `<div class="bar ${cls || ''}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`; }
+function levelChips() {
+  return `<div class="choice" role="group" aria-label="${T('difficulty')}">` + [0, 1, 2, 3].map(v => `<button data-act="level" data-v="${v}" aria-pressed="${store.level === v}">${v ? T('lv' + v) : T('allLevels')}</button>`).join('') + '</div>';
+}
+
+/* ---- speech: text to speech ---- */
+const synth = window.speechSynthesis;
+let voices = [], ttsState = 'idle', lastSpeech = null;
+function loadVoices() { if (synth) voices = synth.getVoices() || []; }
+if (synth) { loadVoices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices); else synth.onvoiceschanged = loadVoices; }
+const vlang = v => (v.lang || '').toLowerCase().replace('_', '-');
+function voicesFor(lang) { const p = LANGS[lang].speech.slice(0, 2).toLowerCase(); return voices.filter(v => vlang(v).startsWith(p)); }
+function chooseVoice(lang) {
+  const vs = voicesFor(lang);
+  if (store.voice) { const m = vs.find(v => v.voiceURI === store.voice || v.name === store.voice); if (m) return m; }
+  return vs.find(v => vlang(v) === LANGS[lang].speech.toLowerCase()) || vs[0] || null;
+}
+function setMsg(id, m) { const e = $(id); if (e) e.textContent = m || ''; }
+function updTTS() {
+  const b = $('ttsPause'); if (!b) return;
+  b.textContent = ttsState === 'paused' ? T('resume') : T('pause');
+  b.disabled = ttsState === 'idle';
+}
+function stopSpeak() { if (synth) { try { synth.cancel(); } catch (e) { } } ttsState = 'idle'; updTTS(); }
+function speakList(texts, lang) {
+  setMsg('ttsMsg', '');
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { setMsg('ttsMsg', T('noTTS')); toast(T('noTTS')); return false; }
+  loadVoices();
+  if (voices.length && !voicesFor(lang).length) { setMsg('ttsMsg', T('noVoice')); toast(T('noVoice'), 6000); return false; }
+  synth.cancel(); lastSpeech = { texts, lang };
+  const v = chooseVoice(lang);
+  texts.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(speechClean(t, lang));
+    u.lang = LANGS[lang].speech; u.rate = store.rate; if (v) u.voice = v;
+    u.onend = () => { if (i === texts.length - 1) { ttsState = 'idle'; updTTS(); } };
+    u.onerror = ev => { if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return; ttsState = 'idle'; updTTS(); };
+    synth.speak(u);
+  });
+  ttsState = 'playing'; updTTS(); return true;
+}
+function qSpeech(inst) {
+  const L = store.lang, q = inst.q, parts = [X(q.q)];
+  if (q.type === 'match') { pairsOf(q, L).forEach((p, i) => parts.push((i + 1) + '. ' + p[0])); parts.push(T('matchHint')); optTexts(inst, L).forEach((t, k) => parts.push(letter(k) + '. ' + t)); }
+  else optTexts(inst, L).forEach((t, k) => parts.push(T('option') + ' ' + letter(k) + '. ' + t));
+  return parts;
+}
+function explSpeech(inst, a) {
+  const L = store.lang, q = inst.q, p = [X(q.q), T('correctIs') + ': ' + (q.type === 'match' ? pairsOf(q, L).map(x => x[0] + ' - ' + x[1]).join('. ') : correctText(inst, L))];
+  p.push(T('explanation') + ': ' + X(q.e)); if (q.c) p.push(T('calc') + ': ' + X(q.c).replace(/\n/g, '. ')); return p;
+}
+
+/* ---- speech recognition (voice answers) ---- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
+function micUI(on) { const b = $('micBtn'); if (b) b.classList.toggle('on', on); }
+function startMic() {
+  if (!SR) { setMsg('micMsg', T('noMic')); toast(T('noMic')); return; }
+  const qz = S.quiz; if (!qz || qz.ans[qz.idx]) return;
+  if (rec) { try { rec.stop(); } catch (e) { } rec = null; micUI(false); return; }
+  const inst = qz.list[qz.idx]; stopSpeak();
+  rec = new SR(); rec.lang = LANGS[store.lang].speech; rec.interimResults = false; rec.maxAlternatives = 4; rec.continuous = false;
+  rec.onresult = e => {
+    const alts = Array.from(e.results[0]).map(x => x.transcript);
+    const k = matchSpoken(alts, optTexts(inst, store.lang), inst.q.type === 'tf');
+    if (k >= 0) { recordAnswer(k); } else setMsg('micMsg', T('heard') + ': “' + alts[0] + '”. ' + T('notUnderstood'));
+  };
+  rec.onerror = e => { setMsg('micMsg', (e.error === 'not-allowed' || e.error === 'service-not-allowed') ? T('micDenied') : T('notUnderstood')); };
+  rec.onend = () => { rec = null; micUI(false); };
+  try { rec.start(); micUI(true); setMsg('micMsg', T('listening')); } catch (e) { rec = null; setMsg('micMsg', T('noMic')); }
+}
+
+/* ---- rendering ---- */
+function header() {
+  const langs = Object.keys(LANGS).map(l => `<button data-act="lang" data-l="${l}" aria-pressed="${store.lang === l}" lang="${l}">${LANGS[l].native}</button>`).join('');
+  return `<header class="hdr noprint"><button class="brand" data-act="home" aria-label="${T('home')}"><span aria-hidden="true">📘</span><span class="t">${T('appName')}</span></button><span class="sp"></span>
+  <button class="hbtn" data-act="formulas" aria-label="${T('formulas')}">${T('formulasShort')}</button>
+  <div class="seg" role="group" aria-label="${T('language')}">${langs}</div></header>`;
+}
+function footer() { return `<div class="foot noprint">${T('credit')} · anilrajhor@gmail.com${memOnly ? '<br>⚠ Browser storage is blocked – progress will not be saved.' : ''}</div>`; }
+const SCREENS = {};
+function render() {
+  document.documentElement.lang = store.lang;
+  document.body.classList.toggle('big-mode', S.screen === 'trainer');
+  app().innerHTML = header() + '<main class="wrap" id="main" tabindex="-1">' + (SCREENS[S.screen] || SCREENS.home)() + '</main>' + footer();
+  renderModal(); updTTS();
+}
+function go(screen) { stopSpeak(); S.screen = screen; render(); window.scrollTo(0, 0); }
+
+/* ---- HOME ---- */
+SCREENS.home = function () {
+  const lv = levelInfo(store.points), dk = dateKey(), d = store.daily[dk];
+  const langBtns = Object.keys(LANGS).map(l => `<button class="btn ${store.lang === l ? 'pri' : 'ghost'}" data-act="lang" data-l="${l}" aria-pressed="${store.lang === l}" lang="${l}">${LANGS[l].native}</button>`).join('');
+  const active = activeSubjects(), more = SUBJECTS.filter(s => !subjectHasQuestions(s.id));
+  const subj = active.map(s => `<button class="tile" data-act="subj" data-id="${s.id}"><span class="ic">${s.icon}</span><span><b>${X(s.name)}</b><small>${X(s.desc)}</small><small>${BANK.filter(q => q.subject === s.id).length}${s.id === 'BM' ? '+' : ''} ${T('questions')}</small></span></button>`).join('');
+  const moreH = more.map(s => `<div class="tile" aria-disabled="true" style="opacity:.6;cursor:default"><span class="ic">${s.icon}</span><span><b>${X(s.name)}</b><small>${T('comingSoon')}</small></span></div>`).join('');
+  const ch = CHALLENGES.map(c => { const n = chalCount(c); return `<button class="tile" data-act="chal" data-id="${c.id}" ${n < 3 ? 'disabled' : ''}><span class="ic">${c.icon}</span><span><b>${X(c.name)}</b><small>${n < 3 ? T('comingSoon') : X(c.desc)}</small></span></button>`; }).join('');
+  return `<section class="hero">
+    <div class="logo"><div class="mark" aria-hidden="true">📘</div><div><h1>${T('appName')}</h1><p class="tag">${T('tagline')}</p></div></div>
+    <p class="sub">${T('subtitle')}</p>
+    <p><b>${T('welcome')}</b> ${T('about')}</p>
+    <div class="row" style="margin:8px 0 14px"><span class="chip">🏅 ${X(lv.cur.name)}</span><span class="chip">⭐ ${store.points} ${T('points')}</span>${store.bestStreak ? `<span class="chip">🔥 ${T('bestStreak')}: ${store.bestStreak}</span>` : ''}</div>
+    <button class="btn acc big" data-act="start">${T('startQuiz')}</button></section>
+  <div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">📅 ${T('dailyChallenge')}</h2><span class="hint">${d ? '✅ ' + T('dailyDone') + ' · ' + T('dailyScore') + ': ' + d.marks + '/' + d.max + ' (' + d.pct + '%)' : T('dailyTodo')}</span></div><button class="btn pri" data-act="mode" data-id="daily">${d ? T('mDaily') : T('start')}</button></div></div>
+  <div class="card"><h2>🌐 ${T('selectLanguage')}</h2><div class="row">${langBtns}</div></div>
+  <div class="grid2" style="margin-bottom:14px">
+    <button class="tile" data-act="progress"><span class="ic">📊</span><span><b>${T('myProgress')}</b></span></button>
+    <button class="tile" data-act="formulas"><span class="ic">📐</span><span><b>${T('formulas')}</b></span></button>
+    <button class="tile" data-act="help"><span class="ic">❓</span><span><b>${T('instructions')}</b></span></button>
+    <button class="tile" data-act="trainer"><span class="ic">🎓</span><span><b>${T('trainerMode')}</b></span></button></div>
+  <div class="sec-t"><h2>🎯 ${T('specialChallenges')}</h2></div><div class="grid">${ch}</div>
+  <div class="sec-t"><h2>📚 ${T('subjects')}</h2></div><div class="grid">${subj}</div>
+  <details style="margin-top:12px"><summary>${T('moreSubjects')}</summary><div class="grid" style="margin-top:8px">${moreH}</div></details>
+  <div class="note" style="margin-top:16px">${T('bankNote')}</div>
+  <div class="note noprint">${T('installNote')}</div>`;
+};
+
+/* ---- MODES ---- */
+SCREENS.modes = function () {
+  const dk = dateKey(), nrev = Object.keys(store.wrong).length;
+  const tiles = MODES.map(m => {
+    let desc = T(m.k + 'D'), dis = false;
+    if (m.id === 'rev') { desc += ' (' + nrev + ')'; dis = nrev === 0; }
+    if (m.id === 'daily' && store.daily[dk]) desc = '✅ ' + T('dailyDone');
+    if (m.tag && countFor({ tag: m.tag }) < 3) dis = true;
+    return `<button class="tile" data-act="mode" data-id="${m.id}" ${dis ? 'disabled' : ''}><span class="ic">${m.icon}</span><span><b>${T(m.k)}</b><small>${desc}</small></span></button>`;
+  }).join('');
+  return `<button class="btn ghost sm noprint" data-act="home">${T('back')}</button><h2 style="margin-top:12px">${T('chooseMode')}</h2>
+  <div class="card"><b>${T('difficulty')}</b><div style="margin-top:8px">${levelChips()}</div></div><div class="grid">${tiles}</div>`;
+};
+
+/* ---- SETUP (subject-wise / chapter-wise) ---- */
+SCREENS.setup = function () {
+  const m = S.setupMode, st = S.setup;
+  let body = '';
+  if (m === 'subject') {
+    const act = activeSubjects();
+    body += `<h3>${T('chooseSubjects')}</h3><button class="btn sm ghost" data-act="setupAll">${T('selectAll')}</button><div style="margin-top:10px">` + act.map(s => `<label class="chk ${st.subjects.includes(s.id) ? 'on' : ''}"><input type="checkbox" data-chg="setupSubj" value="${s.id}" ${st.subjects.includes(s.id) ? 'checked' : ''}><span>${s.icon} <b>${X(s.name)}</b></span></label>`).join('') + '</div>';
+  } else {
+    const parts = sectionsFor([]);
+    body += `<h3>${T('chooseChapter')}</h3>` + parts.map(p => {
+      const n = countFor({ part: p, level: store.level || 0 });
+      return `<label class="chk ${st.part === p ? 'on' : ''}"><input type="radio" name="part" data-chg="setupPart" value="${p}" ${st.part === p ? 'checked' : ''} ${n ? '' : 'disabled'}><span><b>${X(SECTIONS[p])}</b><br><small class="hint">${n}${GEN_IDS.some(id => GEN[id].sec === p) ? '+' : ''} ${T('available')}</small></span></label>`;
+    }).join('');
+  }
+  const counts = (m === 'subject' ? [10, 20, 25] : [5, 10, 20]);
+  const f = m === 'subject' ? { subjects: st.subjects, level: store.level } : { part: st.part, level: store.level };
+  const avail = (m === 'subject' && !st.subjects.length) || (m === 'chapter' && !st.part) ? 0 : countFor(f);
+  return `<button class="btn ghost sm noprint" data-act="start">${T('back')}</button><h2 style="margin-top:12px">${T(m === 'subject' ? 'mSubject' : 'mChapter')}</h2>
+  <div class="card">${body}</div>
+  <div class="card"><b>${T('difficulty')}</b><div style="margin:8px 0 14px">${levelChips()}</div><b>${T('howMany')}</b>
+  <div class="choice" style="margin-top:8px">${counts.map(c => `<button data-act="setupCount" data-v="${c}" aria-pressed="${st.count === c}">${c}</button>`).join('')}</div>
+  <p class="hint">${avail} ${T('available')}</p></div>
+  <button class="btn acc big" data-act="setupGo" ${avail ? '' : 'disabled'}>${T('start')} ▶</button>`;
+};
+
+/* ---- starting quizzes ---- */
+function startMode(id) {
+  const m = MODES.find(x => x.id === id), lvl = store.level || 0;
+  if (m.setup) {
+    S.setupMode = id; if (id === 'subject' && !S.setup.subjects.length) S.setup.subjects = ['BM'];
+    return go('setup');
+  }
+  if (id === 'rev') {
+    const ids = Object.keys(store.wrong).filter(i => resolveQ(i)).slice(0, 20);
+    if (!ids.length) return toast(T('noRevision'));
+    return startQuiz({ mode: 'rev', labelKey: 'mRev', ids });
+  }
+  if (id === 'daily') return startQuiz({ mode: 'daily', labelKey: 'mDaily', count: 10, daily: true });
+  const f = { level: lvl }; if (m.tag) f.tag = m.tag;
+  startQuiz({ mode: id, labelKey: m.k, filter: f, count: m.n });
+}
+function startQuiz(cfg) {
+  let qs, list;
+  if (cfg.ids) { qs = cfg.ids.map(resolveQ).filter(Boolean); list = qs.map(q => prep(q, Math.random)); }
+  else if (cfg.daily) { const r = mulberry32(hashStr('daily-' + dateKey())); qs = assemble({}, cfg.count, r); list = qs.map(q => prep(q, r)); }
+  else { qs = assemble(cfg.filter || {}, cfg.count); list = qs.map(q => prep(q, Math.random)); }
+  if (!list.length) { toast(T('noQuestions')); return; }
+  S.quiz = { cfg, mode: cfg.mode, list, ans: [], idx: 0, t0: Date.now(), streak: 0, bestStreak: 0 };
+  S.lastCfg = cfg; S.matchSel = []; S.micMsg = ''; go('quiz');
+}
+
+/* ---- QUIZ ---- */
+function optionsHTML(inst, a) {
+  const q = inst.q, L = store.lang, texts = optTexts(inst, L);
+  if (q.type === 'match') {
+    const pairs = pairsOf(q, L), locked = !!a, shown = a ? a.chosen : S.matchSel, showRes = a && (a.ok || a.revealed);
+    let h = `<p class="hint">${T('matchHint')}</p><div class="match">`;
+    pairs.forEach((p, i) => {
+      const sel = shown && shown[i] != null ? shown[i] : -1;
+      h += `<div class="mrow"><b>${i + 1}. ${esc(p[0])}</b><select data-m="${i}" data-chg="matchSel" ${locked ? 'disabled' : ''} aria-label="${esc(p[0])}"><option value="-1">${T('chooseOne')}</option>${texts.map((t, k) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+      if (showRes) { const ok = sel === inst.perm.indexOf(i); h += ok ? `<span class="ans-ok">✅ ${T('correctTag')}</span>` : `<span class="ans-bad">❌ ${T('wrongTag')} → ${T('rightMatch')}: ${esc(p[1])}</span>`; }
+      h += '</div>';
+    });
+    h += '</div>';
+    if (!a) h += `<div style="margin-top:12px"><button class="btn pri big" data-act="mcheck">${T('checkAns')}</button></div>`;
+    return h;
+  }
+  const isTF = q.type === 'tf';
+  const html = texts.map((t, k) => {
+    let cls = '', st = '';
+    if (a) {
+      if (k === a.chosen) { cls = a.ok ? 'ok' : 'bad'; st = a.ok ? '✅ ' + T('correctTag') : '❌ ' + T('wrongTag'); }
+      else if (a.revealed && k === inst.ansPos) { cls = 'ok'; st = '✅ ' + T('correctTag'); }
+    }
+    const lead = isTF ? '' : `<span class="ltr" aria-hidden="true">${letter(k)}</span>`;
+    const txt = isTF ? (k === 0 ? '✔ ' : '✘ ') + esc(t) : esc(t);
+    return `<button class="opt ${cls}" data-act="pick" data-k="${k}" ${a ? 'disabled' : ''} aria-label="${letter(k)}: ${esc(t)}${st ? ' – ' + st : ''}">${lead}<span class="otx">${txt}</span><span class="st">${st}</span></button>`;
+  }).join('');
+  return `<div class="opts ${isTF ? 'tfrow' : ''}" role="group" aria-label="${T('question')}">${html}</div>`;
+}
+function explBlocks(inst, a, ok) {
+  const q = inst.q, L = store.lang; let h = '';
+  if (a.revealed) h += `<div class="expl" style="border-left-color:var(--okln);background:var(--okbg)"><h4>✅ ${T('correctIs')}</h4><div class="ans-ok">${q.type === 'match' ? '' : letter(inst.ansPos) + '. '}${q.type === 'match' ? pairsOf(q, L).map(p => esc(p[0]) + ' → ' + esc(p[1])).join('<br>') : esc(correctText(inst, L))}</div></div>`;
+  if (ok || a.revealed) {
+    h += `<div class="expl"><h4>💡 ${T('explanation')}</h4>${esc(X(q.e))}</div>`;
+    if (q.c) h += `<div class="expl calc"><h4>🧮 ${T('calc')}</h4>${esc(X(q.c))}</div>`;
+    if (!ok && a.revealed) { const w = whyWrong(inst, a.chosen, L); if (w) h += `<div class="expl why"><h4>${T('whyWrong')}</h4>${esc(w)}</div>`; }
+  }
+  return h;
+}
+function feedbackHTML(inst, a) {
+  if (!a) return ''; const qz = S.quiz, q = inst.q;
+  if (a.ok) return `<div class="fb ok" role="status"><div class="big">✅ ${T('correct')}</div><p>${rnd(T('praise'))}</p><p><b>${T('plusMarks')} ${a.marks} ${a.marks === 1 ? T('mark') : T('marks')}</b>${qz.streak >= 3 ? ' · 🔥 ' + qz.streak + ' ' + T('streakMsg') : ''}</p></div>` + explBlocks(inst, a, true);
+  let h = `<div class="fb bad" role="alert"><div class="big">❌ ${T('incorrect')}</div>`;
+  if (q.type !== 'match' && a.chosen != null) h += `<p>${T('youSelected')}: <b>${esc(optTexts(inst, store.lang)[a.chosen])}</b></p>`;
+  h += `<p>${a.revealed ? T('noMarksRev') : T('noMarks') + ' ' + rnd(T('keep'))}</p>`;
+  if (!a.revealed) h += `<button class="btn bad" data-act="reveal">❌ ${T('viewCorrect')}</button>`;
+  return h + '</div>' + explBlocks(inst, a, false);
+}
+SCREENS.quiz = function () {
+  const qz = S.quiz; if (!qz) return SCREENS.home();
+  const i = qz.idx, inst = qz.list[i], q = inst.q, a = qz.ans[i], total = qz.list.length, done = qz.ans.filter(Boolean).length;
+  const marks = qz.ans.reduce((s, x) => s + (x ? x.marks : 0), 0), last = i === total - 1;
+  const speeds = [0.6, 0.75, 0.9, 1, 1.2, 1.4].map(v => `<option value="${v}" ${Math.abs(store.rate - v) < 0.01 ? 'selected' : ''}>${v}×</option>`).join('');
+  const vs = voicesFor(store.lang).map(v => `<option value="${esc(v.voiceURI || v.name)}" ${(store.voice && (v.voiceURI === store.voice || v.name === store.voice)) ? 'selected' : ''}>${esc(v.name)}</option>`).join('');
+  return `<div class="card">
+   <div class="qhead"><span>${T('question')} ${i + 1} ${T('of')} ${total}</span><span>⭐ ${marks} ${T('marks')}${qz.streak >= 2 ? ' · 🔥 ' + qz.streak : ''}</span></div>
+   ${bar(done / total * 100)}
+   <div class="row" style="margin-top:10px"><span class="chip d">${T(TYPE_KEY[q.type] || 'typeMcq')}</span><span class="chip lv${q.level}">${T('lv' + q.level)}</span>${q.gen ? `<span class="chip d">✨ ${T('fresh')}</span>` : ''}</div>
+   <div class="qtxt" id="qtxt">${esc(X(q.q))}</div>
+   <div class="tools noprint">
+     <button class="btn sm pri" data-act="listen" aria-label="${T('hearQ')}">${T('hearQ')}</button>
+     <button class="btn sm ghost" id="ttsPause" data-act="ttsPause" disabled>${T('pause')}</button>
+     <button class="btn sm ghost" data-act="ttsRepeat">${T('repeat')}</button>
+     <button class="btn sm ghost" data-act="ttsStop">${T('stop')}</button>
+     ${q.type !== 'match' && !a ? `<button class="btn sm acc mic" id="micBtn" data-act="mic">${T('speakAns')}</button>` : ''}
+     <button class="btn sm ghost" data-act="formulas">${T('formulasShort')}</button>
+   </div>
+   <div class="hint" id="ttsMsg" aria-live="polite"></div><div class="hint" id="micMsg" aria-live="polite">${esc(S.micMsg || '')}</div>
+   <details class="noprint"><summary>⚙ ${T('voiceSettings')}</summary>
+     <div class="row"><label>${T('speed')} <select data-chg="rate">${speeds}</select></label>
+     <label>${T('voice')} <select data-chg="voice"><option value="">${T('defaultVoice')}</option>${vs}</select></label></div><p class="hint">${T('micNote')}</p></details>
+   ${optionsHTML(inst, a)}
+   <div id="fb" aria-live="assertive">${feedbackHTML(inst, a)}</div>
+  </div>
+  ${a ? `<div class="sticky-next noprint"><button class="btn acc big" data-act="next">${last ? T('finish') : T('next')}</button></div>` : ''}
+  <div class="row noprint" style="justify-content:center"><button class="btn ghost sm" data-act="end">${T('endQuiz')}</button></div>`;
+};
+function recordAnswer(chosen) {
+  const qz = S.quiz, i = qz.idx; if (!qz || qz.ans[i]) return;
+  const inst = qz.list[i], ok = isRight(inst, chosen), marks = ok ? (inst.q.marks || 1) : 0;
+  qz.ans[i] = { chosen, ok, revealed: false, marks };
+  if (ok) { qz.streak++; qz.bestStreak = Math.max(qz.bestStreak, qz.streak); store.points += 10 + (qz.streak >= 3 ? 5 : 0); } else qz.streak = 0;
+  const sid = inst.q.gen ? 'GEN-' + inst.q.tid : inst.q.id;
+  const st = store.qs[sid] || (store.qs[sid] = { a: 0, c: 0, s: inst.q.subject, p: inst.q.part, t: inst.q.type });
+  st.a++; if (ok) st.c++;
+  if (ok) delete store.wrong[inst.q.id]; else store.wrong[inst.q.id] = 1;
+  store.bestStreak = Math.max(store.bestStreak, qz.bestStreak);
+  saveStore(); stopSpeak(); S.micMsg = ''; if (rec) { try { rec.stop(); } catch (e) { } rec = null; }
+  keepScroll(render);
+  const f = $('fb'); if (f) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function nextQuestion() { const qz = S.quiz; if (!qz.ans[qz.idx]) return; if (qz.idx < qz.list.length - 1) { qz.idx++; S.matchSel = []; S.micMsg = ''; go('quiz'); } else finishQuiz(); }
+function finishQuiz() {
+  const qz = S.quiz; qz.t1 = Date.now(); stopSpeak();
+  const sum = summarize(qz);
+  if (!sum.attempted) { go('home'); return; }
+  const label = labelObj(qz.cfg);
+  store.history.unshift({ d: Date.now(), mode: qz.mode, label, total: sum.total, att: sum.attempted, cor: sum.correct, marks: sum.marks, max: sum.max, pct: sum.pct, secs: sum.secs });
+  store.history = store.history.slice(0, 100);
+  if (sum.total >= 5 && (!store.best || sum.pct > store.best.pct)) store.best = { pct: sum.pct, marks: sum.marks, max: sum.max, d: Date.now(), label };
+  const dk = dateKey(); let dailySaved = false;
+  if (qz.mode === 'daily' && !store.daily[dk]) { store.daily[dk] = { pct: sum.pct, marks: sum.marks, max: sum.max, cor: sum.correct, total: sum.total }; dailySaved = true; }
+  const ctx = { sum, store, stat: sid => { let a = 0, c = 0; Object.values(store.qs).forEach(x => { if (x.s === sid) { a += x.a; c += x.c; } }); return { att: a, cor: c }; },
+    solved: t => { let c = 0; Object.values(store.qs).forEach(x => { if (x.t === t) c += x.c; }); return c; } };
+  const newB = [];
+  BADGES.forEach(b => { if (!store.badges[b.id] && b.rule(ctx)) { store.badges[b.id] = Date.now(); newB.push(b); } });
+  saveStore();
+  S.result = { sum, newB, label, dailySaved, isDaily: qz.mode === 'daily' };
+  go('result'); if (sum.pct >= 90 && sum.total >= 5) confetti();
+}
+
+/* ---- RESULT ---- */
+SCREENS.result = function () {
+  const R = S.result, qz = S.quiz; if (!R || !qz) return SCREENS.home();
+  const s = R.sum, perf = T('perf')[perfIndex(s.pct)], st = starsFor(s.pct), lv = levelInfo(store.points);
+  const groups = s.groups.map(g => { const nm = g.key[0] === 's' ? subjName(g.key.slice(2)) : X(SECTIONS[g.key.slice(2)] || g.key.slice(2)); const p = g.max ? Math.round(g.marks / g.max * 100) : 0; return `<tr><td>${esc(nm)}</td><td>${g.cor}/${g.att}</td><td>${g.marks}/${g.max}</td><td style="min-width:90px">${bar(p, p < 50 ? 'r' : p < 75 ? 'w' : '')}<small>${p}%</small></td></tr>`; }).join('');
+  const bd = R.newB.length ? `<div class="card"><h3>🎖️ ${T('newBadges')}</h3>${R.newB.map(b => `<span class="badge">${b.icon} ${X(b.name)}</span>`).join('')}</div>` : '';
+  return `<div class="card" id="scorecard"><div class="pr-only"><h2>${T('appName')} – ${T('result')}</h2></div>
+   <div style="text-align:center"><div class="stars" aria-label="${st}/3">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div><div class="score">${s.pct}%</div><h2>${perf}</h2>
+   ${R.isDaily && !R.dailySaved ? `<p class="hint">${T('dailyRetake')}</p>` : ''}</div>
+   <div class="noprint" style="margin:10px 0"><label class="hint">${T('yourName')}<br><input type="text" data-chg="name" value="${esc(store.name)}" maxlength="40" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label></div>
+   <table><tbody>
+    ${store.name ? `<tr><th>${T('yourName')}</th><td>${esc(store.name)}</td></tr>` : ''}
+    <tr><th>${T('category')}</th><td>${esc(X(R.label))}</td></tr><tr><th>${T('date')}</th><td>${fmtDate(Date.now())}</td></tr>
+    <tr><th>${T('totalQ')}</th><td>${s.total}</td></tr><tr><th>${T('attempted')}</th><td>${s.attempted}</td></tr>
+    <tr><th>${T('correctAns')}</th><td class="ans-ok">✅ ${s.correct}</td></tr><tr><th>${T('wrongAns')}</th><td class="ans-bad">❌ ${s.wrong}</td></tr>
+    <tr><th>${T('marksObt')}</th><td><b>${s.marks}</b></td></tr><tr><th>${T('maxMarks')}</th><td>${s.max}</td></tr>
+    <tr><th>${T('percent')}</th><td><b>${s.pct}%</b></td></tr><tr><th>${T('perfLevel')}</th><td>${perf}</td></tr>
+    <tr><th>${T('timeTaken')}</th><td>${fmtTime(s.secs, T)}</td></tr></tbody></table>
+   <p class="hint">${T('marksVsCorrect')}</p>
+   ${groups ? `<h3 style="margin-top:14px">${T('subjectWise')}</h3><table><tbody>${groups}</tbody></table>` : ''}</div>
+  ${bd}<div class="card noprint"><span class="chip d">🏅 ${X(lv.cur.name)}</span> <span class="chip d">⭐ ${store.points} ${T('points')}</span>${lv.next ? bar(lv.pct) : ''}</div>
+  <div class="grid noprint">
+   <button class="btn pri" data-act="reviewWrong" ${s.wrong ? '' : 'disabled'}>🔍 ${T('reviewWrong')}</button>
+   <button class="btn ghost" data-act="reviewAll">✅ ${T('viewAll')}</button>
+   <button class="btn acc" data-act="retake">🔄 ${T('retake')}</button>
+   <button class="btn ghost" data-act="start">📚 ${T('another')}</button>
+   <button class="btn ghost" data-act="listenExpl" ${s.wrong ? '' : 'disabled'}>${T('listenExpl')}</button>
+   <button class="btn ghost" data-act="share">📤 ${T('share')}</button>
+   <button class="btn ghost" data-act="print">🖨️ ${T('printIt')}</button>
+   <button class="btn ghost" data-act="home">🏠 ${T('home')}</button></div>
+  <div class="hint noprint" id="ttsMsg"></div>`;
+};
+
+/* ---- REVIEW ---- */
+SCREENS.review = function () {
+  const rv = S.review; if (!rv) return SCREENS.home();
+  const L = store.lang;
+  if (!rv.items.length) return `<div class="card"><h2>${T('noWrong')}</h2><button class="btn pri" data-act="backResult">${T('exitReview')}</button></div>`;
+  const items = rv.items.map((it, n) => {
+    const inst = it.inst, q = inst.q, a = it.a; let yours = '';
+    if (!a) yours = `<span class="hint">${T('notAnswered')}</span>`;
+    else if (q.type === 'match') yours = pairsOf(q, L).map((p, i) => `${esc(p[0])} → <span class="${a.chosen[i] === inst.perm.indexOf(i) ? 'ans-ok' : 'ans-bad'}">${a.chosen[i] >= 0 ? esc(optTexts(inst, L)[a.chosen[i]]) : '—'}</span>`).join('<br>');
+    else yours = `<span class="${a.ok ? 'ans-ok' : 'ans-bad'}">${a.ok ? '✅' : '❌'} ${letter(a.chosen)}. ${esc(optTexts(inst, L)[a.chosen])}</span>`;
+    const right = q.type === 'match' ? pairsOf(q, L).map(p => esc(p[0]) + ' → ' + esc(p[1])).join('<br>') : letter(inst.ansPos) + '. ' + esc(correctText(inst, L));
+    const w = a && !a.ok ? whyWrong(inst, a.chosen, L) : '';
+    return `<div class="rv"><div class="qhead"><b>${n + 1}.</b><span class="chip d">${T(TYPE_KEY[q.type])}</span></div><div class="qtxt" style="font-size:1.05rem">${esc(X(q.q))}</div>
+     <p><b>${T('yourAns')}:</b><br>${yours}</p><p><b>${T('correctIs')}:</b><br><span class="ans-ok">${right}</span></p>
+     <div class="expl"><h4>💡 ${T('explanation')}</h4>${esc(X(q.e))}</div>${q.c ? `<div class="expl calc"><h4>🧮 ${T('calc')}</h4>${esc(X(q.c))}</div>` : ''}${w ? `<div class="expl why"><h4>${T('whyWrong')}</h4>${esc(w)}</div>` : ''}
+     <button class="btn sm ghost noprint" data-act="listenItem" data-i="${n}" style="margin-top:8px">${T('hearQ')}</button></div>`;
+  }).join('');
+  const wrongIds = rv.items.filter(x => x.a && !x.a.ok).map(x => x.inst.q.id);
+  return `<div class="row noprint"><button class="btn ghost sm" data-act="backResult">${T('exitReview')}</button>${wrongIds.length ? `<button class="btn acc sm" data-act="retryWrong">🔁 ${T('tryAgain')} (${wrongIds.length})</button>` : ''}</div>
+  <h2 style="margin-top:12px">${rv.kind === 'wrong' ? T('reviewWrong') : T('viewAll')}</h2><div class="card">${items}</div><div class="hint" id="ttsMsg"></div>`;
+};
+function openReview(kind) {
+  const qz = S.quiz;
+  const items = qz.list.map((inst, i) => ({ inst, a: qz.ans[i] })).filter(x => kind === 'all' ? true : (x.a && !x.a.ok));
+  S.review = { kind, items }; go('review');
+}
+
+/* ---- PROGRESS ---- */
+function aggBy(fn) { const m = {}; Object.values(store.qs).forEach(x => { const k = fn(x), g = m[k] || (m[k] = { a: 0, c: 0 }); g.a += x.a; g.c += x.c; }); return m; }
+SCREENS.progress = function () {
+  const hs = store.history, tq = Object.values(store.qs).reduce((s, x) => s + x.a, 0), tc = Object.values(store.qs).reduce((s, x) => s + x.c, 0), acc = tq ? Math.round(tc / tq * 100) : 0;
+  const bySub = aggBy(x => x.s), byTopic = aggBy(x => x.s + ':' + x.p);
+  const subRows = Object.keys(bySub).map(k => { const g = bySub[k], p = Math.round(g.c / g.a * 100); return `<tr><td>${esc(subjName(k))}</td><td>${g.c}/${g.a}</td><td style="min-width:100px">${bar(p, p < 50 ? 'r' : p < 75 ? 'w' : '')}<small>${p}%</small></td></tr>`; }).join('');
+  const weak = Object.keys(byTopic).map(k => ({ k, g: byTopic[k], p: byTopic[k].c / byTopic[k].a })).filter(x => x.g.a >= 5 && x.p < 0.6).sort((a, b) => a.p - b.p)
+    .map(x => { const [s, p] = x.k.split(':'); return `<li>${esc(subjName(s))} – ${esc(X(SECTIONS[p] || p))}: <b>${Math.round(x.p * 100)}%</b> (${x.g.c}/${x.g.a})</li>`; }).join('');
+  const recent = hs.slice(0, 8).map(h => `<tr><td>${fmtDate(h.d)}</td><td>${esc(X(h.label))}</td><td>${h.marks}/${h.max}</td><td>${h.pct}%</td></tr>`).join('');
+  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dateKey(d), r = store.daily[k]; days.push(`<span class="chip ${r ? 'd' : ''}" style="${r ? '' : 'background:#e2e8f0;color:#475569'}" title="${k}">${d.getDate()} ${r ? '✅ ' + r.pct + '%' : '·'}</span>`); }
+  let streak = 0; for (let i = 0; i < 400; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (store.daily[dateKey(d)]) streak++; else if (i === 0) continue; else break; }
+  const lv = levelInfo(store.points), nrev = Object.keys(store.wrong).length;
+  const bd = BADGES.map(b => store.badges[b.id] ? `<span class="badge">${b.icon} ${X(b.name)}</span>` : `<span class="badge lock">🔒 ${X(b.name)}</span>`).join('');
+  return `<button class="btn ghost sm noprint" data-act="home">${T('back')}</button><h2 style="margin-top:12px">📊 ${T('myProgress')}</h2>
+  <div class="stats"><div class="stat"><b>${hs.length}</b><span>${T('totalQuizzes')}</span></div><div class="stat"><b>${tq}</b><span>${T('totalAnswered')}</span></div><div class="stat ${acc >= 60 ? 'ok' : ''}"><b>${acc}%</b><span>${T('accuracy')}</span></div>
+   <div class="stat"><b>${store.best ? store.best.pct + '%' : '–'}</b><span>${T('bestScore')}</span></div><div class="stat"><b>${store.bestStreak}</b><span>${T('bestStreak')}</span></div><div class="stat"><b>${store.points}</b><span>${T('totalPoints')}</span></div></div>
+  <div class="card" style="margin-top:14px"><span class="chip d">🏅 ${X(lv.cur.name)}</span> ${lv.next ? `<span class="hint">→ ${X(lv.next.name)} (${lv.next.min} ${T('points')})</span>${bar(lv.pct)}` : ''}</div>
+  <div class="card"><h3>🎖️ ${T('badges')}</h3>${bd}</div>
+  <div class="card"><h3>${T('subjectWise')}</h3>${subRows ? `<table><tbody>${subRows}</tbody></table>` : `<p class="hint">${T('none')}</p>`}</div>
+  <div class="card"><h3>⚠️ ${T('weak')}</h3>${weak ? `<ul>${weak}</ul>` : `<p class="hint">${T('noWeak')}</p>`}</div>
+  <div class="card"><h3>🔁 ${T('toRevise')}: ${nrev}</h3><button class="btn pri" data-act="reviseNow" ${nrev ? '' : 'disabled'}>${T('reviseNow')}</button></div>
+  <div class="card"><h3>📅 ${T('dailyRecord')}</h3><p><b>${T('dayStreak')}: ${streak} ${T('days')}</b></p><div class="row">${days.join('')}</div></div>
+  <div class="card"><h3>${T('recent')}</h3>${recent ? `<table><tbody>${recent}</tbody></table>` : `<p class="hint">${T('none')}</p>`}</div>
+  <div class="note">${T('progressNote')}</div><button class="btn bad" data-act="clear">🗑️ ${T('clearProgress')}</button>`;
+};
+
+/* ---- HELP & SETTINGS ---- */
+SCREENS.help = function () {
+  return `<button class="btn ghost sm" data-act="home">${T('back')}</button><h2 style="margin-top:12px">❓ ${T('helpTitle')}</h2><div class="card"><ol>${T('help').map(x => `<li style="margin-bottom:8px">${x}</li>`).join('')}</ol></div><div class="note">${T('micNote')}</div><div class="note">${T('installNote')}</div>`;
+};
+SCREENS.settings = function () {
+  const langs = Object.keys(LANGS).map(l => `<button class="btn ${store.lang === l ? 'pri' : 'ghost'}" data-act="lang" data-l="${l}" lang="${l}">${LANGS[l].native}</button>`).join('');
+  return `<button class="btn ghost sm" data-act="home">${T('back')}</button><h2 style="margin-top:12px">⚙ ${T('settingsTitle')}</h2>
+  <div class="card"><label>${T('yourName')}<br><input type="text" data-chg="name" value="${esc(store.name)}" maxlength="40" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label></div>
+  <div class="card"><b>${T('language')}</b><div class="row" style="margin-top:8px">${langs}</div></div>
+  <div class="card"><b>${T('clearProgress')}</b><p class="hint">${T('progressNote')}</p><button class="btn bad" data-act="clear">🗑️ ${T('clearProgress')}</button></div>`;
+};
+
+/* ---- TRAINER MODE ---- */
+SCREENS.trainerSetup = function () {
+  const t = S.tsetup, act = activeSubjects();
+  const avail = countFor({ subjects: t.subjects });
+  return `<button class="btn ghost sm" data-act="home">${T('back')}</button><h2 style="margin-top:12px">🎓 ${T('trainerTitle')}</h2><div class="note">${T('trainerIntro')}</div>
+  <div class="card"><h3>${T('chooseSubjects')}</h3>${act.map(s => `<label class="chk ${t.subjects.includes(s.id) ? 'on' : ''}"><input type="checkbox" data-chg="tSubj" value="${s.id}" ${t.subjects.includes(s.id) ? 'checked' : ''}><span>${s.icon} <b>${X(s.name)}</b></span></label>`).join('')}</div>
+  <div class="card"><b>${T('howMany')}</b><div class="choice" style="margin:8px 0">${[5, 10, 15, 20].map(c => `<button data-act="tCount" data-v="${c}" aria-pressed="${t.count === c}">${c}</button>`).join('')}</div>
+  <label><b>${T('participants')}</b><br><input type="number" min="1" max="500" value="${t.n}" data-chg="tN" style="min-height:48px;width:140px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label>
+  <p class="hint">${avail} ${T('available')}</p></div>
+  <button class="btn acc big" data-act="tStart" ${t.subjects.length ? '' : 'disabled'}>${T('startTrainer')} ▶</button>`;
+};
+SCREENS.trainer = function () {
+  const tr = S.trainer; if (!tr) return SCREENS.trainerSetup();
+  const inst = tr.list[tr.idx], q = inst.q, L = store.lang, texts = optTexts(inst, L), last = tr.idx === tr.list.length - 1;
+  let body;
+  if (q.type === 'match') body = pairsOf(q, L).map((p, i) => `<div class="mrow"><b>${i + 1}. ${esc(p[0])}</b>${tr.shown ? `<span class="ans-ok">→ ${esc(p[1])}</span>` : ''}</div>`).join('') + (tr.shown ? '' : `<div class="card" style="margin-top:10px">${texts.map((t, k) => `<div>${letter(k)}. ${esc(t)}</div>`).join('')}</div>`);
+  else body = `<div class="opts ${q.type === 'tf' ? 'tfrow' : ''}">` + texts.map((t, k) => `<div class="opt ${tr.shown && k === inst.ansPos ? 'ok' : ''}">${q.type === 'tf' ? '' : `<span class="ltr">${letter(k)}</span>`}<span class="otx">${esc(t)}</span><span class="st">${tr.shown && k === inst.ansPos ? '✅ ' + T('correctTag') : ''}</span></div>`).join('') + '</div>';
+  return `<div class="card"><div class="qhead"><span>${T('question')} ${tr.idx + 1} ${T('of')} ${tr.list.length}</span><button class="btn sm ghost noprint" data-act="tExit">${T('exitTrainer')}</button></div>${bar((tr.idx + (tr.shown ? 1 : 0)) / tr.list.length * 100)}
+   <div class="qtxt">${esc(X(q.q))}</div>
+   <div class="tools noprint"><button class="btn sm pri" data-act="tListen">${T('hearQ')}</button><button class="btn sm ghost" id="ttsPause" data-act="ttsPause" disabled>${T('pause')}</button><button class="btn sm ghost" data-act="ttsStop">${T('stop')}</button></div><div class="hint" id="ttsMsg"></div>
+   ${body}
+   ${tr.shown ? `<div class="expl"><h4>💡 ${T('explanation')}</h4>${esc(X(q.e))}</div>${q.c ? `<div class="expl calc"><h4>🧮 ${T('calc')}</h4>${esc(X(q.c))}</div>` : ''}
+    <div class="card" style="margin-top:12px"><b>${T('howManyRight')}</b><div class="row" style="margin-top:8px"><button class="btn ghost" data-act="tDec" aria-label="−">−</button><input type="number" id="tRight" min="0" max="${tr.n}" value="${tr.right[tr.idx] || 0}" data-chg="tRight" style="font-size:1.6rem;width:110px;text-align:center;min-height:56px;border:2px solid var(--line);border-radius:12px"><button class="btn ghost" data-act="tInc" aria-label="+">+</button><span class="hint">/ ${tr.n}</span></div></div>
+    <div style="margin-top:12px"><button class="btn acc big" data-act="tNext">${last ? T('finish') : T('trainerNext') + ' ➜'}</button></div>`
+    : `<div style="margin-top:14px"><button class="btn pri big" data-act="tShow">👁 ${T('showAnswer')}</button></div>`}</div>`;
+};
+SCREENS.trainerResult = function () {
+  const tr = S.trainer, n = tr.n, Q = tr.list.length, tot = tr.right.reduce((s, x) => s + (x || 0), 0), poss = n * Q, pct = poss ? Math.round(tot / poss * 1000) / 10 : 0;
+  const rows = tr.list.map((inst, i) => { const r = tr.right[i] || 0, p = Math.round(r / n * 100); return `<tr><td>${i + 1}</td><td>${esc(X(inst.q.q)).slice(0, 90)}${X(inst.q.q).length > 90 ? '…' : ''}</td><td>${r}/${n}</td><td style="min-width:80px">${bar(p, p < 50 ? 'r' : p < 75 ? 'w' : '')}<small>${p}%</small></td></tr>`; }).join('');
+  return `<div class="card"><div class="pr-only"><h2>${T('appName')} – ${T('trainerTitle')}</h2></div><div style="text-align:center"><h2>🎓 ${T('groupResult')}</h2><div class="score">${pct}%</div><p>${T('groupScore')}: <b>${tot}/${poss}</b></p></div>
+   <table><tbody><tr><th>${T('category')}</th><td>${esc(tr.label)}</td></tr><tr><th>${T('date')}</th><td>${fmtDate(Date.now())}</td></tr><tr><th>${T('participants')}</th><td>${n}</td></tr><tr><th>${T('totalQ')}</th><td>${Q}</td></tr>
+   <tr><th>${T('avgScore')}</th><td>${(tot / n).toFixed(1)} / ${Q}</td></tr></tbody></table>
+   <h3 style="margin-top:14px">${T('question')}</h3><table><tbody>${rows}</tbody></table></div>
+   <div class="row noprint"><button class="btn pri" data-act="print">🖨️ ${T('printIt')}</button><button class="btn ghost" data-act="home">🏠 ${T('home')}</button></div>`;
+};
+
+/* ---- MODALS (formulas, confirm) ---- */
+let confirmCb = null;
+function renderModal() {
+  const m = $('modal'); if (!S.modal) { m.innerHTML = ''; return; }
+  if (S.modal === 'formulas') {
+    m.innerHTML = `<div class="overlay" data-act="closeModalBg"><div class="dlg" role="dialog" aria-modal="true" aria-label="${T('formulaTitle')}"><div class="top"><h2 style="margin:0">📐 ${T('formulaTitle')}</h2><button class="btn sm" data-act="closeModal" id="mClose">✖ ${T('close')}</button></div>
+     <table><thead><tr><th>${T('formulaCol')}</th><th>${T('formulaCol2')}</th></tr></thead><tbody>${FORMULAS.map(f => `<tr><td><b>${esc(X(f[0]))}</b></td><td>${esc(X(f[1]))}</td></tr>`).join('')}</tbody></table>
+     <h3 style="margin-top:16px">${T('rulesTitle')}</h3><ol>${RULES.map(r => `<li style="margin-bottom:6px">${esc(X(r))}</li>`).join('')}</ol></div></div>`;
+  } else if (S.modal === 'confirm') {
+    m.innerHTML = `<div class="overlay"><div class="dlg" role="alertdialog" aria-modal="true"><p style="font-size:1.1rem">${esc(S.modalMsg)}</p><div class="row"><button class="btn bad" data-act="confirmYes" id="mClose">${S.modalYes || T('yes')}</button><button class="btn ghost" data-act="closeModal">${T('cancel')}</button></div></div></div>`;
+  }
+  const c = $('mClose'); if (c) c.focus();
+}
+function openModal(t) { S.modal = t; renderModal(); }
+function closeModal() { S.modal = null; renderModal(); }
+function askConfirm(msg, cb, yes) { S.modalMsg = msg; S.modalYes = yes; confirmCb = cb; openModal('confirm'); }
+
+/* ---- confetti (used sparingly: only for 90%+) ---- */
+function confetti() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols = ['#f59e0b', '#0f766e', '#2563eb', '#dc2626', '#16a34a', '#9333ea'];
+  for (let i = 0; i < 36; i++) { const d = document.createElement('div'); d.className = 'cf'; d.style.left = Math.random() * 100 + 'vw'; d.style.background = cols[i % cols.length]; d.style.animationDuration = 2 + Math.random() * 2 + 's'; d.style.animationDelay = Math.random() * .6 + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 5000); }
+}
+
+/* ---- actions ---- */
+function shareResult() {
+  const R = S.result, s = R.sum, txt = `${T('appName')}: ${X(R.label)}\n${store.name ? store.name + ' – ' : ''}${s.marks}/${s.max} (${s.pct}%) ✅ ${s.correct} ❌ ${s.wrong}\n${T('tagline')}` + (/^https?:/.test(location.href) ? '\n' + location.href.split('#')[0] : '');
+  if (navigator.share) navigator.share({ title: T('appName'), text: txt }).catch(() => { });
+  else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast(T('shared')), () => toast(txt));
+  else toast(txt, 6000);
+}
+function startTrainer() {
+  const t = S.tsetup, qs = assemble({ subjects: t.subjects, noGen: false }, t.count), list = qs.map(q => prep(q, Math.random));
+  if (!list.length) return toast(T('noQuestions'));
+  S.trainer = { list, idx: 0, shown: false, right: [], n: Math.max(1, +t.n || 1), label: t.subjects.map(subjName).join(' + ') };
+  go('trainer');
+}
+const ACT = {
+  home() { go('home'); }, start() { go('modes'); }, progress() { go('progress'); }, help() { go('help'); }, settings() { go('settings'); },
+  trainer() { go('trainerSetup'); }, formulas() { openModal('formulas'); }, closeModal() { closeModal(); },
+  closeModalBg(b, e) { if (e.target === b) closeModal(); },
+  confirmYes() { const cb = confirmCb; closeModal(); if (cb) cb(); },
+  mode(b) { startMode(b.dataset.id); },
+  subj(b) { S.setupMode = 'subject'; S.setup.subjects = [b.dataset.id]; go('setup'); },
+  chal(b) { const c = CHALLENGES.find(x => x.id === b.dataset.id); const f = { level: store.level }; if (c.tag) f.tag = c.tag; if (c.type) f.type = c.type; startQuiz({ mode: 'chal-' + c.id, labelObjs: [c.name], filter: f, count: 10 }); },
+  level(b) { store.level = +b.dataset.v; saveStore(); keepScroll(render); },
+  lang(b) { store.lang = b.dataset.l; saveStore(); stopSpeak(); keepScroll(render); },
+  setupAll() { S.setup.subjects = activeSubjects().map(s => s.id); keepScroll(render); },
+  setupCount(b) { S.setup.count = +b.dataset.v; keepScroll(render); },
+  setupGo() {
+    const st = S.setup, f = S.setupMode === 'subject' ? { subjects: st.subjects.slice(), level: store.level } : { part: st.part, level: store.level };
+    const labelObjs = S.setupMode === 'subject' ? st.subjects.map(id => SUBJECTS.find(s => s.id === id).name) : [SECTIONS[st.part]];
+    startQuiz({ mode: S.setupMode, labelObjs, filter: f, count: st.count });
+  },
+  pick(b) { recordAnswer(+b.dataset.k); },
+  mcheck() { const sel = Array.from(document.querySelectorAll('select[data-m]')).map(s => +s.value); if (sel.some(v => v < 0)) return toast(T('matchAll')); recordAnswer(sel); },
+  reveal() { const a = S.quiz.ans[S.quiz.idx]; if (a && !a.ok) { a.revealed = true; keepScroll(render); const f = $('fb'); if (f) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } },
+  next() { nextQuestion(); },
+  end() { askConfirm(T('endConfirm'), () => finishQuiz(), T('endQuiz')); },
+  listen() { const inst = S.quiz.list[S.quiz.idx]; speakList(qSpeech(inst), store.lang); },
+  ttsPause() { if (!synth) return; if (ttsState === 'playing') { synth.pause(); ttsState = 'paused'; } else if (ttsState === 'paused') { synth.resume(); ttsState = 'playing'; } updTTS(); },
+  ttsRepeat() { if (S.screen === 'quiz') ACT.listen(); else if (lastSpeech) speakList(lastSpeech.texts, lastSpeech.lang); },
+  ttsStop() { stopSpeak(); },
+  mic() { startMic(); },
+  reviewWrong() { openReview('wrong'); }, reviewAll() { openReview('all'); }, backResult() { go('result'); },
+  retake() { const c = S.lastCfg; if (c.ids) startQuiz(Object.assign({}, c)); else startQuiz(c); },
+  retryWrong() { const ids = S.review.items.filter(x => x.a && !x.a.ok).map(x => x.inst.q.id); startQuiz({ mode: 'retry', labelKey: 'tryAgain', ids }); },
+  reviseNow() { startMode('rev'); },
+  listenExpl() { const qz = S.quiz, parts = []; qz.list.forEach((inst, i) => { const a = qz.ans[i]; if (a && !a.ok && parts.length < 30) parts.push(...explSpeech(inst, a)); }); speakList(parts, store.lang); },
+  listenItem(b) { const it = S.review.items[+b.dataset.i]; speakList(explSpeech(it.inst, it.a), store.lang); },
+  share() { shareResult(); }, print() { window.print(); },
+  clear() { askConfirm(T('clearConfirm'), () => { store = defaultStore(); store.lang = store.lang; saveStore(); toast(T('cleared')); go('home'); }); },
+  tCount(b) { S.tsetup.count = +b.dataset.v; keepScroll(render); }, tStart() { startTrainer(); },
+  tShow() { S.trainer.shown = true; stopSpeak(); keepScroll(render); },
+  tListen() { const tr = S.trainer; speakList(qSpeech(tr.list[tr.idx]), store.lang); },
+  tInc() { const tr = S.trainer; tr.right[tr.idx] = Math.min(tr.n, (tr.right[tr.idx] || 0) + 1); keepScroll(render); },
+  tDec() { const tr = S.trainer; tr.right[tr.idx] = Math.max(0, (tr.right[tr.idx] || 0) - 1); keepScroll(render); },
+  tNext() { const tr = S.trainer; if (tr.idx < tr.list.length - 1) { tr.idx++; tr.shown = false; go('trainer'); } else go('trainerResult'); },
+  tExit() { askConfirm(T('exitTrainer') + '?', () => go('home'), T('yes')); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; const f = ACT[b.dataset.act]; if (f) f(b, e); });
+document.addEventListener('change', e => {
+  const t = e.target, k = t.dataset && t.dataset.chg; if (!k) return;
+  if (k === 'rate') { store.rate = +t.value; saveStore(); }
+  else if (k === 'voice') { store.voice = t.value; saveStore(); }
+  else if (k === 'name') { store.name = t.value.trim().slice(0, 40); saveStore(); if (S.screen === 'result') keepScroll(render); }
+  else if (k === 'matchSel') { const i = +t.dataset.m; S.matchSel[i] = +t.value; }
+  else if (k === 'setupSubj') { const s = S.setup.subjects, id = t.value; if (t.checked && !s.includes(id)) s.push(id); if (!t.checked) S.setup.subjects = s.filter(x => x !== id); keepScroll(render); }
+  else if (k === 'setupPart') { S.setup.part = t.value; keepScroll(render); }
+  else if (k === 'tSubj') { const s = S.tsetup.subjects, id = t.value; if (t.checked && !s.includes(id)) s.push(id); if (!t.checked) S.tsetup.subjects = s.filter(x => x !== id); keepScroll(render); }
+  else if (k === 'tN') { S.tsetup.n = Math.max(1, Math.min(500, +t.value || 1)); }
+  else if (k === 'tRight') { const tr = S.trainer; tr.right[tr.idx] = Math.max(0, Math.min(tr.n, +t.value || 0)); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.modal) { closeModal(); return; }
+  const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'select' || tag === 'textarea' || S.modal || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (S.screen === 'quiz' && S.quiz) {
+    const qz = S.quiz, a = qz.ans[qz.idx], inst = qz.list[qz.idx], k = e.key.toLowerCase();
+    if (!a && inst.q.type !== 'match') { const n = inst.perm.length, idx = '1234'.indexOf(k) >= 0 && k ? '1234'.indexOf(k) : 'abcd'.indexOf(k); if (idx >= 0 && idx < n && k.length === 1) { e.preventDefault(); recordAnswer(idx); } }
+    else if (a && (k === 'enter' || k === 'n') && tag !== 'button') { e.preventDefault(); nextQuestion(); }
+    else if (a && !a.ok && !a.revealed && k === 'r') { ACT.reveal(); }
+  }
+});
+
+/* ---- start-up ---- */
+loadStore(); if (!LANGS[store.lang]) store.lang = 'en';
+render();
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { })); }
+</script>
+</body>
+</html>
