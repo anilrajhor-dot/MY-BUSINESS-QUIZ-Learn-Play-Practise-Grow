@@ -1,4 +1,4 @@
-# Question Bank Audit – MY BUSINESS QUIZ v2.7.7 (05 Dec 2026)
+# Question Bank Audit – MY BUSINESS QUIZ v2.7.8 (05 Dec 2026)
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
 
@@ -263,7 +263,7 @@ No genuine error was found in any calculation, answer option, answer index or ex
 | S20 Case Studies | 20 |
 | **Total** | **1,668** |
 
-## 16. PWA package check (v2.7.7)
+## 16. PWA package check (v2.7.8)
 - `manifest.json` parses; it has name, short name, start URL `./index.html`, scope `./`, display `standalone`, theme `#0f766e`, background `#f1f5f7`, and three icons that all exist (192 and 512 PNG, SVG). Icon purpose is `any`.
 - `index.html` links `manifest.json`, `icon.svg` and `icon-192.png` (apple-touch icon); the theme colour matches the manifest. `sw.js` caches `./`, `index.html` as required, and the manifest and four icons as optional. All names exist in the folder. No external URL is loaded by the app.
 - Not checked against the book or a real device: see section 13 and `TEST_REPORT.md`.
@@ -274,7 +274,7 @@ No genuine error was found in any calculation, answer option, answer index or ex
 - Same design in all three (teal background, white two-panel card with a divider, ₹ on the left, amber tick badge on the right), confirmed by viewing the SVG rendered beside both PNGs. Two minor differences, left unchanged: the SVG has rounded corners while the PNGs are full-square (launchers apply their own mask), and the ₹ in the SVG is a text glyph, so its shape depends on the device font. No icon was created or changed.
 
 ## 17. Cross-document consistency (README, this audit, TEST_REPORT)
-Checked: name and version 2.7.7 (service worker `2.7.7`); 1,668 questions; 1,235 chapter-mapped across 41 chapters (669 page-checked + 566 PDF-imported); 433 additional; 23 subjects; Final Assessment 50 separate; Diagnosis 15 separate; the ₹6,000 emergency treatment (README, this audit and the in-app text now describe the same logic); icon filenames; browser, offline and mobile testing status (desktop Chrome only, real devices not tested); pending human verification. The only discrepancy found was the README's emergency-payment line, now corrected. The in-app option label, which used to say “as in the book”, was reworded in v2.4.3 to “default assumption”; the book (p. 311) says only “a family illness or a repair”, and its sample outcomes and score sheet treat the amount as cash only, which is why it is the default. Older "What was new" notes keep their own version numbers on purpose.
+Checked: name and version 2.7.8 (service worker `2.7.8`); 1,668 questions; 1,235 chapter-mapped across 41 chapters (669 page-checked + 566 PDF-imported); 433 additional; 23 subjects; Final Assessment 50 separate; Diagnosis 15 separate; the ₹6,000 emergency treatment (README, this audit and the in-app text now describe the same logic); icon filenames; browser, offline and mobile testing status (desktop Chrome only, real devices not tested); pending human verification. The only discrepancy found was the README's emergency-payment line, now corrected. The in-app option label, which used to say “as in the book”, was reworded in v2.4.3 to “default assumption”; the book (p. 311) says only “a family illness or a repair”, and its sample outcomes and score sheet treat the amount as cash only, which is why it is the default. Older "What was new" notes keep their own version numbers on purpose.
 
 ## 18. Question Bank PDF import (v2.6.0)
 Source: `My_Business_My_Future_Complete_Question_Bank.pdf` (429 pages; 41 chapters × 15 = **615** questions, each with English and Hindi, four options, a key and an explanation).
@@ -354,3 +354,6 @@ New feature “Ask the Book” (offline search and read-aloud over the app's own
 
 ## 26. Changes in v2.7.7
 Ask the Book search made stricter after a learner’s report (“what is fixed expenses” returned an unrelated drawings answer). No question or answer text changed; the 1,668 questions are as in v2.7.6. The app has no written definition of “fixed expenses”, so it shows related fixed-cost items or “could not find”. See TEST_REPORT.md for tests run and limits.
+
+## 27. Changes in v2.7.8
+Ask the Book: definition questions no longer return worked-figure problems. No question or answer text changed; 1,668 questions as before.

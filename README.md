@@ -41,7 +41,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.7.7`) to a new number, for example `2.7.8`.
+2. In `sw.js` change `const VERSION` (now `2.7.8`) to a new number, for example `2.7.9`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -49,6 +49,9 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
+
+## What is new in version 2.7.8
+- Ask the Book: “what is…” questions no longer show worked-figure problems as answers (for example “what is variable expenses” used to show “₹25”). Where the app has only worked examples and no definition, it says it could not find an answer. The example question “What is flat interest?” was replaced by “What is NPA?”. Service worker v2.7.8.
 
 ## What is new in version 2.7.7 (Ask the Book answers are more careful)
 - Ask the Book now shows an answer only when the words of your question appear together in the material, treats “expense” and “cost” alike, and says “could not find” when the app has nothing suitable. The app holds questions, formulas and rules, not the book’s full text, so some “what is…” questions will get the closest related item or no answer. Service worker v2.7.7. No question, answer, calculation, design or icon changed.
