@@ -263,7 +263,7 @@ No genuine error was found in any calculation, answer option, answer index or ex
 | S20 Case Studies | 20 |
 | **Total** | **1,668** |
 
-## 16. PWA package check (v2.6.0)
+## 16. PWA package check (v2.7.0)
 - `manifest.json` parses; it has name, short name, start URL `./index.html`, scope `./`, display `standalone`, theme `#0f766e`, background `#f1f5f7`, and three icons that all exist (192 and 512 PNG, SVG). Icon purpose is `any`.
 - `index.html` links `manifest.json`, `icon.svg` and `icon-192.png` (apple-touch icon); the theme colour matches the manifest. `sw.js` caches `./`, `index.html` as required, and the manifest and four icons as optional. All names exist in the folder. No external URL is loaded by the app.
 - Not checked against the book or a real device: see section 13 and `TEST_REPORT.md`.
@@ -305,3 +305,9 @@ Source: `My_Business_My_Future_Complete_Question_Bank.pdf` (429 pages; 41 chapte
 **Skipped PDF questions (49): PDF number → existing app question it duplicates (stem similarity)**
 
 2.11 → CH02-012 (0.91); 3.1 → CH03-003 (1.00); 3.7 → CH03-009 (1.00); 4.1 → CH04-014 (1.00); 4.7 → CH04-004 (0.90); 5.1 → CH05-014 (1.00); 5.2 → CH05-001 (1.00); 6.4 → CH06-013 (0.93); 6.6 → CH05-003 (0.50); 7.1 → CH07-014 (1.00); 7.6 → CH07-009 (1.00); 8.1 → CH08-014 (1.00); 8.2 → CH08-001 (1.00); 9.1 → CH09-014 (1.00); 9.9 → CH09-005 (0.94); 10.1 → CH10-004 (0.97); 10.7 → CH10-013 (0.93); 10.8 → CH10-009 (0.94); 12.10 → CH12-013 (1.00); 13.2 → CH13-002 (0.97); 13.4 → CH13-004 (1.00); 14.2 → CH14-004 (0.97); 16.14 → CH16-010 (0.95); 18.1 → CH18-013 (1.00); 18.6 → CH18-005 (0.92); 18.7 → CH18-009 (0.90); 20.7 → CH20-013 (0.91); 22.2 → CH22-009 (1.00); 22.7 → CH22-006 (0.93); 23.7 → CH23-015 (0.94); 24.1 → CH24-014 (1.00); 24.8 → CH24-015 (0.97); 25.3 → CH25-002 (1.00); 25.6 → CH25-012 (0.93); 26.2 → CH26-004 (1.00); 26.3 → CH26-002 (1.00); 28.1 → CH28-015 (1.00); 30.1 → CH30-016 (1.00); 30.7 → CH30-018 (1.00); 30.13 → CH30-006 (1.00); 31.1 → BM-029 (0.39); 31.8 → CH31-008 (0.90); 31.12 → CH31-017 (0.96); 32.6 → CH32-005 (1.00); 32.9 → CH32-023 (0.94); 32.11 → CH32-021 (0.98); 33.7 → CH33-012 (0.91); 37.7 → CH37-009 (0.94); 41.9 → CH41-015 (0.91)
+
+## 19. Punjabi translation (v2.7.0)
+- Coverage: all 1,668 questions (1,102 original plus 566 PDF-import) have Punjabi question text, options and explanations; the Final Assessment (50 questions), Diagnosis, Simulation and fixed screens are also in Punjabi. Structural checks: option and match-pair counts equal the English; no question removed.
+- Status: Claude's own translation, **not reviewed by a native Punjabi reader**. Answer keys are unchanged from English and were not re-verified. Numbers and acronyms (EMI, GST, UPI, DSCR and similar) are kept as in English.
+- Pending: native Punjabi review; testing with a real `pa-IN` device voice; testing on real phones.
+- The v2.6.0 Diagnosis blank-text bug is fixed in this package.

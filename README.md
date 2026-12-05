@@ -1,6 +1,6 @@
 # MY BUSINESS QUIZ – Learn • Play • Practise • Grow
 
-An interactive, bilingual (English / हिन्दी) learning companion to the book *My Business, My Future*. It is a single-file web app (`index.html`) that works in the browser, can be installed on a phone, and works offline after the first online visit. No login, no server, no external libraries.
+An interactive, three-language (English / हिन्दी / ਪੰਜਾਬੀ) learning companion to the book *My Business, My Future*. It is a single-file web app (`index.html`) that works in the browser, can be installed on a phone, and works offline after the first online visit. No login, no server, no external libraries.
 
 Developed by Anil Sharma · anilrajhor@gmail.com
 
@@ -40,7 +40,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.6.0`) to a new number, for example `2.6.1`.
+2. In `sw.js` change `const VERSION` (now `2.7.0`) to a new number, for example `2.7.1`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -48,6 +48,13 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
+
+## What is new in version 2.7.0 (Punjabi added)
+- **Punjabi (ਪੰਜਾਬੀ) is a third language** beside English and Hindi: all 1,668 questions with options and explanations, the Final Assessment, Business Diagnosis, Simulation, App Guide, formulas, badges, challenges, level names and all screens.
+- **Status of the Punjabi:** it is Claude's own translation. **No Punjabi reader has reviewed it.** Please have a native reader check it, especially numbers, business terms and the book's names, before relying on it. An in-app note says this on the question-bank screen when Punjabi is selected. Any text without Punjabi falls back to English.
+- **Voice:** Punjabi uses the device voice (language `pa-IN`). If the phone has no Punjabi voice, the app shows its usual note, as it does for Hindi.
+- **Fix to the Business Diagnosis screen:** version 2.6.0 could show blank text on the Diagnosis screen. This package corrects it.
+- Service worker v2.7.0, because `index.html` changed.
 
 ## What is new in version 2.6.0 (Question Bank PDF imported)
 - **566 new chapter-wise questions** (English and Hindi, with explanations) from the Complete Question Bank PDF, in a new section called “Chapter Question Bank (extra practice)”. They also appear in chapter-wise quizzes, so every chapter now has 27–40 questions.

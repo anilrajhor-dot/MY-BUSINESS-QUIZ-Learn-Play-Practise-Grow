@@ -1,4 +1,4 @@
-# Test Report – MY BUSINESS QUIZ v2.6.0 (05 Dec 2026)
+# Test Report – MY BUSINESS QUIZ v2.7.0 (05 Dec 2026)
 
 Developed by Anil Sharma · anilrajhor@gmail.com
 
@@ -49,6 +49,13 @@ Only tests actually run on the final package are listed. Browser tests were run 
 | test-mobile.py (new) | ALL PASSED (narrow-screen overflow; Final retake in English and Hindi) |
 | test-sw.py | ALL PASSED (now also checks saved data survives an update) |
 | test-offline.py | Passed |
+
+## Changes made in v2.7.0 (Punjabi)
+- Added Punjabi for all 1,668 questions and all fixed text. Not reviewed by a native Punjabi reader; not checked by anyone other than the automated structural tests below.
+- New `test-pa.py` (all passed): 1,668 of 1,668 questions have Punjabi, option and pair counts match English, no question removed by validation, three languages present, static-text report all "ok" (SUBJECTS 26, SECTIONS 13, FORMULAS 38, RULES 10, BADGES 7, CHALLENGES 18, CHAPTERS 41, GUIDE 59, FINAL_Q 306, DIAG 150), Gurmukhi shown on screen, English fallback works, page voice asked for `pa-IN`, no page errors.
+- Re-run after the change and all passed: test-engine (the language-parity check now covers `paNote`), test-final (783), test-diag (380), test-sim (60,337), test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw (now v2.7.0 / v2.7.1) and offline.
+- Fixed the blank Business Diagnosis text found in v2.6.0.
+- Screen check: one screenshot of the Punjabi home screen at 390 px showed Gurmukhi rendering and the three-language switcher correctly. Not tested on a real phone, and no real Punjabi voice was tested (the voice test uses a recorder, so it only shows that `pa-IN` is requested).
 
 ## Changes made in v2.6.0
 - 566 questions imported from the Complete Question Bank PDF (see `QUESTION_BANK_AUDIT.md`, section 18). Service worker 2.6.0.
