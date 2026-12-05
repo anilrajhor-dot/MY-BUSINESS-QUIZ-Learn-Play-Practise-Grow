@@ -1,0 +1,60 @@
+# Test Report – MY BUSINESS QUIZ v2.4.2 (05 Dec 2026)
+
+Developed by Anil Sharma · anilrajhor@gmail.com
+
+Only tests actually run on the final package are listed. Browser tests were run in desktop Chrome (headless, Playwright) on a local test server; a narrow-screen run used Chrome's 390 × 844 phone emulation. **No real phone, no other browser and no live GitHub Pages site was used.** A pass means the stated check passed; it does not mean every answer has been compared with the book.
+
+## Results
+
+| Test | Result |
+|---|---|
+| HTML and JavaScript syntax | **Pass.** The inline script (about 866 KB) parses with `node --check` |
+| Manifest JSON validation | **Pass.** Parses; name, short name, start URL `./index.html`, scope `./`, display `standalone`, theme `#0f766e`, background `#f1f5f7`; all 3 icon files exist with the stated sizes |
+| Service worker syntax | **Pass.** `node --check sw.js` |
+| Question bank structure | **Pass.** 1,102 validated, 0 removed (test-engine.js) |
+| Duplicate question IDs | **Pass.** 1,152 IDs (bank + Final), 0 duplicates |
+| Chapter-wise question coverage | **Pass.** All 41 chapters have questions (15 to 25 each) and are playable; 669 chapter questions |
+| Hindi translation completeness | **Pass for completeness.** Every question has Hindi text and options. The scan's 42 items are acronyms, names, addresses or a deliberate gloss. **Hindi quality: pending** (no human read of every question) |
+| Final Assessment | **Pass.** 50 fixed questions, 8 areas (6/6/7/7/6/6/6/6), unique IDs, separate from the bank, English and Hindi, answers and explanations mapped (783 checks); can be retaken (two full runs in English and Hindi both scored 50/50 = 100%); points, progress and revision list unchanged |
+| Business Diagnosis | **Pass.** 15 situations; all five fields; 4 options each, exactly one correct; Hindi introduction is the specified wording (380 checks) |
+| Numerical calculations | **Pass for scripted checks; independent human verification pending.** 130 generated questions recomputed with 0 mismatches; 476 figure-based questions scanned, no calculation error found, 2 Hindi wording gaps fixed; the 3 simulation outcomes reproduced (60,337 checks). Not compared with the book by a person |
+| Scorecard and scoring logic | **Pass.** 30 correct, 10 wrong, 10 unanswered gives total 50, attempted 40, correct 30, incorrect 10, marks 30/50, 60% and "Good", in English and Hindi |
+| Local storage and progress | **Pass.** Saving, export/import sanitiser, Final and Diagnosis kept apart; a stored value survived a service-worker version update |
+| PWA manifest and icons | **Pass in desktop Chrome.** Manifest and icons are served and cached, including offline. Installation prompt: see below |
+| Service worker caching | **Pass.** Required files cached; a missing optional icon does not stop installation; only this app's older cache removed, another app's cache kept; update bar and "Update now" work |
+| Offline operation | **Pass in desktop Chrome.** Quiz works with the network off after one online visit. **Real devices: NOT TESTED** |
+| Icon package | **Pass.** 3 files exist; PNGs exactly 192 × 192 and 512 × 512; SVG parses and has a viewBox; names match in manifest, HTML and service worker; same design when viewed side by side (minor: SVG corners rounded, ₹ is font-dependent) |
+| Simulation emergency payment (default and alternative) | **Pass.** Default personal/family payment: cash only, profit unchanged. Business repair: cash and profit both reduced. Cash identical either way (test-sim.js, 60,337 checks) |
+| Android installation | **NOT TESTED** |
+| iPhone installation | **NOT TESTED** |
+| GitHub Pages deployment | **NOT TESTED** (served only from a local test server) |
+| Mobile screen layout | **Partly tested.** No sideways overflow at 390 px wide on home, Diagnosis, simulation, progress, formulas, Final question and result, in English and Hindi. Real devices: NOT TESTED |
+| Missing functions / undefined variables | **No error found at run time.** All suites ran with no page errors. No static lint was run |
+
+## Suites that were run
+
+| Suite | Result |
+|---|---|
+| test-engine.js | ALL PASSED (1,102 validated) |
+| nverify.js | 130 checked, 0 mismatches |
+| review-num.js | 476 numeric questions scanned; 10 flagged; 9 false alarms; CH07-013 fixed (Hindi) |
+| bookcheck.js | 669/669 keywords found on the cited page (a relevance check, not proof of answer correctness) |
+| test-final.js | 783 checks passed |
+| test-diag.js | 380 checks passed |
+| test-sim.js | 60,337 checks passed |
+| test-ui.py, test-ui2.py, test-ui3.py | ALL PASSED |
+| test-scorecard.py | ALL PASSED |
+| test-mobile.py (new) | ALL PASSED (narrow-screen overflow; Final retake in English and Hindi) |
+| test-sw.py | ALL PASSED (now also checks saved data survives an update) |
+| test-offline.py | Passed |
+
+## Changes made in this round (v2.4.2 documentation pass)
+- README simulation section corrected: the ₹6,000 emergency is by default a personal/family payment (not a business expense); business repair is the alternative. No code changed; `index.html` and `sw.js` are byte-identical to the previous delivery, so the version stays 2.4.2.
+- Audit and README cross-checked (audit section 17); icon package verified (audit section 16).
+
+## Earlier changes in v2.4.2
+- Manifest icon purpose changed from "any maskable" to "any"; manifest `id` added. Service worker version 2.4.2.
+- Everything else from the previous round is retained: Hindi Diagnosis wording, menu wording, three challenges that said "Coming soon" now start, CH07-013 and CS-019 Hindi fixes.
+
+## Release assessment
+The package is **ready for GitHub Pages upload and field testing**. It should **not** yet be called fully release-verified, because these are still pending or not tested: real Android and iPhone installation and offline use, other browsers, a live GitHub Pages check, a person's check of answer keys and page references against the book, and a full Hindi read-through. Please do the four phone checks in the README after publishing.
