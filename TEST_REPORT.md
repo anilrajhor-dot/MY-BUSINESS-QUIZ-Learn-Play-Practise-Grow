@@ -1,4 +1,4 @@
-# Test Report – MY BUSINESS QUIZ v2.4.2 (05 Dec 2026)
+# Test Report – MY BUSINESS QUIZ v2.4.3 (05 Dec 2026)
 
 Developed by Anil Sharma · anilrajhor@gmail.com
 
@@ -48,8 +48,12 @@ Only tests actually run on the final package are listed. Browser tests were run 
 | test-sw.py | ALL PASSED (now also checks saved data survives an update) |
 | test-offline.py | Passed |
 
-## Changes made in this round (v2.4.2 documentation pass)
-- README simulation section corrected: the ₹6,000 emergency is by default a personal/family payment (not a business expense); business repair is the alternative. No code changed; `index.html` and `sw.js` are byte-identical to the previous delivery, so the version stays 2.4.2.
+## Changes made in v2.4.3
+- In-app emergency option label reworded to “default assumption” (English and Hindi); service worker raised to 2.4.3 because `index.html` changed. Nothing else in the application changed.
+- README, audit and this report synchronised; the ZIP was rebuilt and compared file by file with the project folder.
+
+## Changes made in v2.4.2 (documentation pass)
+- README simulation section corrected: the ₹6,000 emergency is by default a personal/family payment (not a business expense); business repair is the alternative. No code changed; (v2.4.2 at that time; the label change above followed.)
 - Audit and README cross-checked (audit section 17); icon package verified (audit section 16).
 
 ## Earlier changes in v2.4.2

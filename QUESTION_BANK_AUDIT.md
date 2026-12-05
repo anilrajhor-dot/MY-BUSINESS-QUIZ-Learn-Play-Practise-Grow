@@ -1,4 +1,4 @@
-# Question Bank Audit – MY BUSINESS QUIZ v2.4.2 (05 Dec 2026)
+# Question Bank Audit – MY BUSINESS QUIZ v2.4.3 (05 Dec 2026)
 
 Developed by Anil Sharma · anilrajhor@gmail.com
 
@@ -208,6 +208,11 @@ No genuine error was found in any calculation, answer option, answer index or ex
 2. README: the Simulation assumption about the ₹6,000 emergency was wrong (it said business expense). Corrected to the real logic: default personal/family payment (cash only), optional business repair (cash and profit); both are simulation assumptions. `index.html` and `sw.js` were not changed for this, so the version stays 2.4.2.
 3. Documentation cross-checked (section 17).
 
+## 14c. Changes in v2.4.3
+1. In-app wording: the personal/family emergency option now reads “Personal / family payment (default assumption): cash only, not a business expense” (Hindi: “निजी / पारिवारिक भुगतान (मूल मान्यता): केवल नकद, व्यावसायिक खर्च नहीं”). It no longer says “as in the book”. No calculation, default or other option changed.
+2. Service worker 2.4.3, because `index.html` (a cached file) changed.
+3. README corrected (section 14b item 2) and all three documents re-synchronised.
+
 ## 15. Question types and subject-wise distribution (inside the 1,102)
 
 | Type | Questions |
@@ -247,7 +252,7 @@ No genuine error was found in any calculation, answer option, answer index or ex
 | S20 Case Studies | 20 |
 | **Total** | **1,102** |
 
-## 16. PWA package check (v2.4.2)
+## 16. PWA package check (v2.4.3)
 - `manifest.json` parses; it has name, short name, start URL `./index.html`, scope `./`, display `standalone`, theme `#0f766e`, background `#f1f5f7`, and three icons that all exist (192 and 512 PNG, SVG). Icon purpose is `any`.
 - `index.html` links `manifest.json`, `icon.svg` and `icon-192.png` (apple-touch icon); the theme colour matches the manifest. `sw.js` caches `./`, `index.html` as required, and the manifest and four icons as optional. All names exist in the folder. No external URL is loaded by the app.
 - Not checked against the book or a real device: see section 13 and `TEST_REPORT.md`.
@@ -258,4 +263,4 @@ No genuine error was found in any calculation, answer option, answer index or ex
 - Same design in all three (teal background, white two-panel card with a divider, ₹ on the left, amber tick badge on the right), confirmed by viewing the SVG rendered beside both PNGs. Two minor differences, left unchanged: the SVG has rounded corners while the PNGs are full-square (launchers apply their own mask), and the ₹ in the SVG is a text glyph, so its shape depends on the device font. No icon was created or changed.
 
 ## 17. Cross-document consistency (README, this audit, TEST_REPORT)
-Checked: name and version 2.4.2; 1,102 questions; 669 chapter-mapped across 41 chapters; 433 additional; 23 subjects; Final Assessment 50 separate; Diagnosis 15 separate; the ₹6,000 emergency treatment (README, this audit and the in-app text now describe the same logic); icon filenames; browser, offline and mobile testing status (desktop Chrome only, real devices not tested); pending human verification. The only discrepancy found was the README's emergency-payment line, now corrected. One wording point is left unchanged because the interface was not to be altered: the in-app option label says the personal payment is “as in the book”, while the book (p. 311) says “a family illness or a repair” and its sample outcomes and score sheet treat it as cash only; the in-app assumption note and these documents call it a default assumption. This is for your editorial decision. Older "What was new" notes keep their own version numbers on purpose.
+Checked: name and version 2.4.3 (service worker `2.4.3`); 1,102 questions; 669 chapter-mapped across 41 chapters; 433 additional; 23 subjects; Final Assessment 50 separate; Diagnosis 15 separate; the ₹6,000 emergency treatment (README, this audit and the in-app text now describe the same logic); icon filenames; browser, offline and mobile testing status (desktop Chrome only, real devices not tested); pending human verification. The only discrepancy found was the README's emergency-payment line, now corrected. The in-app option label, which used to say “as in the book”, was reworded in v2.4.3 to “default assumption”; the book (p. 311) says only “a family illness or a repair”, and its sample outcomes and score sheet treat the amount as cash only, which is why it is the default. Older "What was new" notes keep their own version numbers on purpose.

@@ -39,7 +39,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.4.2`) to a new number, for example `2.4.3`.
+2. In `sw.js` change `const VERSION` (now `2.4.3`) to a new number, for example `2.4.4`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -48,11 +48,15 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
 
-## What is new in version 2.4.2 (release-readiness corrections)
+## What is new in version 2.4.3 (documentation and packaging corrections)
+- Simulation: the personal/family option is now labelled “Personal / family payment (default assumption): cash only, not a business expense” (Hindi: “निजी / पारिवारिक भुगतान (मूल मान्यता): …”), because the book only says “a family illness or a repair” and does not prescribe either treatment. Calculations, default and the business-repair option are unchanged.
+- README, audit and test report corrected and synchronised. Service worker raised to 2.4.3 only because this label changed in `index.html`.
+
+## Version 2.4.2 (release-readiness corrections)
 - Manifest icon `purpose` set to `any` (the combined “any maskable” setting can crop the icon on some Android launchers) and a manifest `id` added.
 - Audit now lists question types and subject-wise counts; the test report lists every test requested, with untested items marked NOT TESTED.
 - Documentation corrected: the simulation section now describes the ₹6,000 emergency payment as the application actually treats it (default personal/family payment, optional business repair).
-- Icons checked (see audit section 16). No application code changed; service worker stays v2.4.2.
+- Icons checked (see audit section 16). Service worker v2.4.2 at that time.
 
 ## Version 2.4.1 (final pre-release corrections)
 - **Business Diagnosis introduction:** the Hindi text no longer suggests the figures are verified; English and Hindi now say the same (original situations, based on assumptions, learning only, not from the book, not audited cases). The 15 situations and answer keys are unchanged.
