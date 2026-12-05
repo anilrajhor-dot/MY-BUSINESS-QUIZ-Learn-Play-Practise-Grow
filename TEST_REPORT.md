@@ -1,4 +1,4 @@
-# Test Report – MY BUSINESS QUIZ v2.4.3 (05 Dec 2026)
+# Test Report – MY BUSINESS QUIZ v2.6.0 (05 Dec 2026)
 
 Developed by Anil Sharma · anilrajhor@gmail.com
 
@@ -8,12 +8,12 @@ Only tests actually run on the final package are listed. Browser tests were run 
 
 | Test | Result |
 |---|---|
-| HTML and JavaScript syntax | **Pass.** The inline script (about 866 KB) parses with `node --check` |
+| HTML and JavaScript syntax | **Pass.** The inline script (about 1.2 MB) parses with `node --check` |
 | Manifest JSON validation | **Pass.** Parses; name, short name, start URL `./index.html`, scope `./`, display `standalone`, theme `#0f766e`, background `#f1f5f7`; all 3 icon files exist with the stated sizes |
 | Service worker syntax | **Pass.** `node --check sw.js` |
-| Question bank structure | **Pass.** 1,102 validated, 0 removed (test-engine.js) |
-| Duplicate question IDs | **Pass.** 1,152 IDs (bank + Final), 0 duplicates |
-| Chapter-wise question coverage | **Pass.** All 41 chapters have questions (15 to 25 each) and are playable; 669 chapter questions |
+| Question bank structure | **Pass.** 1,668 validated, 0 removed (test-engine.js) |
+| Duplicate question IDs | **Pass.** 1,718 IDs (bank + Final), 0 duplicates |
+| Chapter-wise question coverage | **Pass.** All 41 chapters have questions (27 to 40 chapter-mapped questions each) and are playable; 1,235 chapter-mapped questions (669 book-page checked, 566 from the Question Bank PDF not page-checked) |
 | Hindi translation completeness | **Pass for completeness.** Every question has Hindi text and options. The scan's 42 items are acronyms, names, addresses or a deliberate gloss. **Hindi quality: pending** (no human read of every question) |
 | Final Assessment | **Pass.** 50 fixed questions, 8 areas (6/6/7/7/6/6/6/6), unique IDs, separate from the bank, English and Hindi, answers and explanations mapped (783 checks); can be retaken (two full runs in English and Hindi both scored 50/50 = 100%); points, progress and revision list unchanged |
 | Business Diagnosis | **Pass.** 15 situations; all five fields; 4 options each, exactly one correct; Hindi introduction is the specified wording (380 checks) |
@@ -25,6 +25,7 @@ Only tests actually run on the final package are listed. Browser tests were run 
 | Offline operation | **Pass in desktop Chrome.** Quiz works with the network off after one online visit. **Real devices: NOT TESTED** |
 | Icon package | **Pass.** 3 files exist; PNGs exactly 192 × 192 and 512 × 512; SVG parses and has a viewBox; names match in manifest, HTML and service worker; same design when viewed side by side (minor: SVG corners rounded, ₹ is font-dependent) |
 | Simulation emergency payment (default and alternative) | **Pass.** Default personal/family payment: cash only, profit unchanged. Business repair: cash and profit both reduced. Cash identical either way (test-sim.js, 60,337 checks) |
+| Voice features (page voice bar, App Guide, dialogs, quiz and Trainer explanations) | **Pass for what the app asks the browser to speak** (test-voice.py: every non-quiz screen in English and Hindi, 13 guide sections in both languages, the Formulas box, quiz and Trainer explanation buttons, correct speech language, no emoji or voice-bar text spoken, no page errors). Chrome's speech engine was replaced by a recorder, so **actual sound, voice quality and Hindi voices on real phones: NOT TESTED** |
 | Android installation | **NOT TESTED** |
 | iPhone installation | **NOT TESTED** |
 | GitHub Pages deployment | **NOT TESTED** (served only from a local test server) |
@@ -35,18 +36,28 @@ Only tests actually run on the final package are listed. Browser tests were run 
 
 | Suite | Result |
 |---|---|
-| test-engine.js | ALL PASSED (1,102 validated) |
+| test-engine.js | ALL PASSED (1,668 validated) |
 | nverify.js | 130 checked, 0 mismatches |
-| review-num.js | 476 numeric questions scanned; 10 flagged; 9 false alarms; CH07-013 fixed (Hindi) |
-| bookcheck.js | 669/669 keywords found on the cited page (a relevance check, not proof of answer correctness) |
+| review-num.js | 707 numeric questions scanned; 11 flagged. The earlier items were reviewed previously (CH07-013 fixed); the two new ones (QB15-13, QB32-14) were read and are harmless (a repeated amount and a month label in the Hindi wording) |
+| bookcheck.js | 669/669 keywords found on the cited page (a relevance check, not proof of answer correctness). The 566 imported PDF questions are excluded by design: they have no page reference |
 | test-final.js | 783 checks passed |
 | test-diag.js | 380 checks passed |
 | test-sim.js | 60,337 checks passed |
 | test-ui.py, test-ui2.py, test-ui3.py | ALL PASSED |
 | test-scorecard.py | ALL PASSED |
+| test-voice.py (new in v2.5.0) | ALL PASSED (speech requests recorded with a stand-in speech engine; no audio was produced or heard) |
 | test-mobile.py (new) | ALL PASSED (narrow-screen overflow; Final retake in English and Hindi) |
 | test-sw.py | ALL PASSED (now also checks saved data survives an update) |
 | test-offline.py | Passed |
+
+## Changes made in v2.6.0
+- 566 questions imported from the Complete Question Bank PDF (see `QUESTION_BANK_AUDIT.md`, section 18). Service worker 2.6.0.
+- Tests edited only where they hard-coded the old counts: test-ui2.py (chapter 1 quiz now holds every chapter-1 question, 28, instead of exactly 15), test-ui3.py (bank 1,668), test-sw.py (version strings), test-engine.js and bookcheck.js (PDF-imported questions are required to have no page reference and a “Question Bank PDF” source note instead of a page and keyword), audit2.js (new category). No check was loosened for the earlier questions.
+- **What these tests do and do not show for the new questions:** they show that all 566 are structurally valid, have English and Hindi text, four options, a valid answer index and unique IDs, appear in the right chapter and play in the app. They do **not** show that the PDF's answers are correct, that the facts match the book, or that the Hindi reads naturally. Numeric answers of the imported questions were not recomputed by script.
+- Not run again in this version: real-phone, iPhone and live GitHub Pages tests (still **NOT TESTED**).
+
+## Changes made in v2.5.0
+- App Guide menu, page voice bar on every screen, dialog and explanation voice (see README). Service worker 2.5.0. The guide screen was also viewed at 390 px wide in Hindi: no sideways overflow.
 
 ## Changes made in v2.4.3
 - In-app emergency option label reworded to “default assumption” (English and Hindi); service worker raised to 2.4.3 because `index.html` changed. Nothing else in the application changed.
@@ -61,4 +72,4 @@ Only tests actually run on the final package are listed. Browser tests were run 
 - Everything else from the previous round is retained: Hindi Diagnosis wording, menu wording, three challenges that said "Coming soon" now start, CH07-013 and CS-019 Hindi fixes.
 
 ## Release assessment
-The package is **ready for GitHub Pages upload and field testing**. It should **not** yet be called fully release-verified, because these are still pending or not tested: real Android and iPhone installation and offline use, other browsers, a live GitHub Pages check, a person's check of answer keys and page references against the book, and a full Hindi read-through. Please do the four phone checks in the README after publishing.
+The package is **ready for GitHub Pages upload and field testing**. Voice has been tested only as speech requests, not as sound; please listen on a real phone in English and Hindi. It should **not** yet be called fully release-verified, because these are still pending or not tested: real Android and iPhone installation and offline use, other browsers, a live GitHub Pages check, a person's check of answer keys and page references against the book, and a full Hindi read-through. Please do the four phone checks in the README after publishing.

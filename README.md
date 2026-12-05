@@ -5,12 +5,13 @@ An interactive, bilingual (English / हिन्दी) learning companion to t
 Developed by Anil Sharma · anilrajhor@gmail.com
 
 ## Main features
-- 1,102 practice questions in 23 subjects: 669 chapter-mapped questions across all 41 book chapters (at least 15 each) and 433 additional practice questions (business mathematics, accounting, practical situations, digital safety, SHG enterprises and case studies). Quick, subject-wise, chapter-wise, daily, mistake-review and special-challenge quizzes; bookmarks and a revision list.
+- 1,668 practice questions in 23 subjects: 1,235 chapter-mapped questions across all 41 book chapters (669 checked against book pages, plus 566 from the Question Bank PDF that are **not** page-checked) and 433 additional practice questions (business mathematics, accounting, practical situations, digital safety, SHG enterprises and case studies). Quick, subject-wise, chapter-wise, daily, mistake-review and special-challenge quizzes; bookmarks and a revision list.
 - **Final Assessment:** a fixed paper of 50 questions in eight areas with its own scorecard and best score; it does not change practice points or progress.
 - **Business Diagnosis:** 15 original warning-sign situations (assumed figures, not from the book).
 - **Business Simulation:** three months of running a snack-packet unit, with an optional protected cash reserve.
 - Formula reference, explanations after every answer, scorecards, badges, Trainer Mode, printable and text reports.
-- Read-aloud questions and spoken answers (see compatibility below).
+- **Voice on every screen:** a “Listen to this page” button (with Pause and Stop) at the top of every screen reads the menu and its contents aloud in the chosen language; the Formulas box has its own Listen button; quizzes read the question and options, and read the explanation after you answer; you can also speak your answer.
+- **App Guide – Listen & Learn:** a separate menu on the home screen with a 13-section, step-by-step guide in English and Hindi. Each section has its own Listen button, and “Listen to this page” reads the whole guide.
 
 ## Files (exact names, keep them in one folder)
 `index.html`, `sw.js`, `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png`, `QUESTION_BANK_AUDIT.md`, `TEST_REPORT.md`, `README.md`. The app itself needs only the first six; the core quiz also works if only `index.html` is uploaded.
@@ -39,7 +40,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.4.3`) to a new number, for example `2.4.4`.
+2. In `sw.js` change `const VERSION` (now `2.6.0`) to a new number, for example `2.6.1`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -48,7 +49,20 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
 
-## What is new in version 2.4.3 (documentation and packaging corrections)
+## What is new in version 2.6.0 (Question Bank PDF imported)
+- **566 new chapter-wise questions** (English and Hindi, with explanations) from the Complete Question Bank PDF, in a new section called “Chapter Question Bank (extra practice)”. They also appear in chapter-wise quizzes, so every chapter now has 27–40 questions.
+- 49 PDF questions that were almost identical to questions already in the app were not added again. The existing 1,102 questions, the Final Assessment, the Diagnosis and the Simulation are unchanged.
+- **Status of the new questions:** answer keys and explanations are as written in the PDF. They have **not** been checked against the book's pages or any outside source, and the Hindi has been tidied by script (broken letter spacing repaired) but **not** read by a native Hindi reader. Please review before wide release. See `QUESTION_BANK_AUDIT.md`, section 18.
+- Service worker v2.6.0, because `index.html` changed.
+
+## What is new in version 2.5.0 (voice everywhere and App Guide)
+- New **App Guide – Listen & Learn** menu (home screen): 13 sections covering getting started, choosing a quiz, answering, listening and speaking, marks and badges, revision and bookmarks, Final Assessment, Business Diagnosis, Business Simulation, Trainer Mode, Formulas, settings/backup/offline, and what to do if voice does not work. English and Hindi; a Listen button for each section.
+- **Listen to this page** on every screen except the quiz and Trainer question screens (they already have their own Listen controls). It reads the visible text of the screen, skipping icons and the voice bar itself, and follows the language you chose. Pause and Stop work as in quizzes.
+- Listen button in the Formulas box and in confirmation dialogs; **Listen to explanation** after answering in a quiz and after “Show Answer” in Trainer Mode.
+- No existing feature, question, calculation or saved progress was changed. Service worker v2.5.0, because `index.html` changed.
+- Voice uses the device’s own text-to-speech, so it works only where the phone or browser provides a voice for the language (see Browser compatibility).
+
+## Version 2.4.3 (documentation and packaging corrections)
 - Simulation: the personal/family option is now labelled “Personal / family payment (default assumption): cash only, not a business expense” (Hindi: “निजी / पारिवारिक भुगतान (मूल मान्यता): …”), because the book only says “a family illness or a repair” and does not prescribe either treatment. Calculations, default and the business-repair option are unchanged.
 - README, audit and test report corrected and synchronised. Service worker raised to 2.4.3 only because this label changed in `index.html`.
 

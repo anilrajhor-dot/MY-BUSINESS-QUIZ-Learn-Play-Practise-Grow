@@ -1,4 +1,4 @@
-# Question Bank Audit – MY BUSINESS QUIZ v2.4.3 (05 Dec 2026)
+# Question Bank Audit – MY BUSINESS QUIZ v2.6.0 (05 Dec 2026)
 
 Developed by Anil Sharma · anilrajhor@gmail.com
 
@@ -9,12 +9,12 @@ Each check is reported separately. A pass in one category does not imply a pass 
 
 | Item | Result |
 |---|---|
-| Practice question bank | **1,102** questions |
-| Chapter-mapped questions | **669** (chapters 1–41) |
+| Practice question bank | **1,668** questions (1,102 earlier + 566 imported from the Question Bank PDF in v2.6.0) |
+| Chapter-mapped questions | **1,235** (chapters 1–41): 669 page-and-keyword checked against the book + 566 imported from the PDF, **not** page-checked |
 | Additional practice questions | **433** (1,102 − 669: maths 100, accounting 75, practical 75, cyber 40, SHG 40, case studies 20, earlier supplied 83) |
-| Chapters | **41**, each with **at least 15** questions (minimum 15, maximum 25) |
-| Unique IDs | 1,152 IDs checked (bank + Final), **0 duplicates** |
-| Structure | 1,102 validated, 0 removed: unique ID, subject, type, level, option count, valid answer index, English and Hindi text |
+| Chapters | **41**, each with **at least 27** chapter-mapped questions (minimum 27, maximum 40); the original 669 alone gave at least 15 per chapter |
+| Unique IDs | 1,718 IDs checked (bank + Final), **0 duplicates** |
+| Structure | 1,668 validated, 0 removed: unique ID, subject, type, level, option count, valid answer index, English and Hindi text |
 | Final Assessment | 50 fixed questions FA-001..FA-050, **separate** from the bank |
 | Business Diagnosis | 15 original situations DG-01..DG-15, **separate** from the bank |
 | Independent factual verification of every answer and page | **Not done. Pending.** See sections 8, 9 and 12 |
@@ -23,12 +23,12 @@ Each check is reported separately. A pass in one category does not imply a pass 
 
 | Item | Count |
 |---|---|
-| **Total fixed questions in the general bank** | **1102** |
-| Final Assessment (separate fixed paper, FA-001..FA-050; **not** in the 1102) | **50** |
-| Business Diagnosis situations (separate module, DG-01..DG-15; **not** in the 1102) | **15** |
-| Questions covered by the duplicate-ID check (bank + Final) | 1152 |
+| **Total fixed questions in the general bank** | **1668** |
+| Final Assessment (separate fixed paper, FA-001..FA-050; **not** in the 1668) | **50** |
+| Business Diagnosis situations (separate module, DG-01..DG-15; **not** in the 1668) | **15** |
+| Questions covered by the duplicate-ID check (bank + Final) | 1718 |
 
-### By category (inside the 1102)
+### By category (inside the 1668)
 | Category | Planned | In the bank |
 |---|---|---|
 | Chapter questions (41 chapters, at least 15 each) | 615 | 669 |
@@ -40,12 +40,13 @@ Each check is reported separately. A pass in one category does not imply a pass 
 | **Sub-total against the 945 plan** | **945** | **999** |
 | Case-study questions (CS-001..020, Part VII) | – | 20 |
 | Earlier questions kept from versions 1 and 2 (BM-001..050 etc.) | – | 83 |
-| **Total** | – | **1102** |
+| Chapter Question Bank PDF import (QB01-01..QB41-15, added in v2.6.0; see section 18) | – | 566 |
+| **Total** | – | **1668** |
 
-### Reconciling the 945 plan with the 1102 bank
+### Reconciling the 945 plan with the 1668 bank
 - The plan was 615 chapter + 330 other = 945. The bank holds 999 in those same categories, which is 54 more than planned. All of the surplus is in chapters: some chapters have 16–25 questions because the book gave more checkable material (section 2). The 330 non-chapter questions are exactly on plan.
-- Beyond the 945 there are 20 case-study questions (Part VII, subject S20) and 83 earlier questions kept as instructed. 999 + 20 + 83 = 1102.
-- The Final Assessment (50) and Business Diagnosis (15) are **not** part of the 1102 and are never drawn into other quizzes.
+- Beyond the 945 there are 20 case-study questions (Part VII, subject S20) and 83 earlier questions kept as instructed. 999 + 20 + 83 = 1102 (the v2.5.0 bank). In v2.6.0 the 566 PDF questions were added on top: 1102 + 566 = 1668.
+- The Final Assessment (50) and Business Diagnosis (15) are **not** part of the 1668 and are never drawn into other quizzes.
 - Nothing was removed to make the count match 945.
 
 ## 2. Chapter-wise counts (all 41 chapters playable)
@@ -117,25 +118,25 @@ Status: structure and the 10 numeric answers were verified by script (test-final
 ## 5. Checks, reported separately
 | Check | Tool | Result |
 |---|---|---|
-| Duplicate IDs | audit2.js | 0 duplicates in 1152 questions |
-| Structural validation | test-engine.js | 1102 validated, 0 removed (unique id, subject, section, type, level, option count, valid answer index, EN and HI text) |
+| Duplicate IDs | audit2.js | 0 duplicates in 1718 questions |
+| Structural validation | test-engine.js | 1668 validated, 0 removed (unique id, subject, section, type, level, option count, valid answer index, EN and HI text) |
 | Final Assessment structure | test-final.js | 783 checks passed |
 | Diagnosis structure | test-diag.js | 380 checks passed |
 | Duplicate stems | test-engine.js, audit.js, test-final.js | 0 exact duplicates; no Final question repeats a bank stem. Textual only, not a check of meaning |
 | Numeric answers, generated | nverify.js | 130 recomputed independently, 0 mismatches (plus 7,600 generated practice questions re-checked in test-engine) |
 | Numeric answers, hand-written | script comparing last worked step with the correct option; separate recomputation for GR, FA and BM-001..027 | 191 worked calculations: 188 matched, 3 flagged and reviewed by hand (all correct); 11 GR, 10 FA and 25 BM-001..027 recomputed, 0 mismatches |
-| Book source (page and keyword) | bookcheck.js | 669 chapter questions: 669 keywords found on their cited printed pages; 0 problems |
+| Book source (page and keyword) | bookcheck.js | 669 book-page chapter questions: 669 keywords found on their cited printed pages; 0 problems. The 566 imported PDF questions are excluded from this check by design (they carry no page reference) |
 | Hindi completeness | audit.js, audit2.js, hiscan.js | see section 6 |
 
 ## 6. Hindi completeness and quality
-- **Completeness:** all 1152 questions (bank and Final) have a Devanagari question and explanation and four (or two) Hindi options. Matching questions have Hindi pairs. The scan (hiscan.js) lists 42 items. Every one is an acronym, scheme or app name, web address, an SMA stage label such as SMA-0/1/2, or a deliberate English gloss in brackets (CH06-001 “viable”); none is untranslated sentence text. **BM-031, BM-032 and BM-033:** the Hindi answer options are complete in the version supplied and display in the Hindi quiz (checked in the running app). One term in BM-031's explanation was made consistent with its option.
+- **Completeness:** all 1718 questions (bank and Final) have a Devanagari question and explanation and four (or two) Hindi options. Matching questions have Hindi pairs. The scan (hiscan.js) lists 63 items (21 of them in the imported PDF questions). Every one is an acronym, scheme or app name, web address, an SMA stage label such as SMA-0/1/2, or a deliberate English gloss in brackets (CH06-001 “viable”); none is untranslated sentence text. **BM-031, BM-032 and BM-033:** the Hindi answer options are complete in the version supplied and display in the Hindi quiz (checked in the running app). One term in BM-031's explanation was made consistent with its option.
 - **Fixed in this version:** options holding only a number and a unit word in English (for example “40 days”, “About ₹583”, “2 times”) now show Hindi words in Hindi mode; worked calculation steps (about 300 questions) are now translated and no longer show English words in Hindi mode; one distractor (“her caste”) was replaced by a neutral one.
 - **Quality:** an automated scan checks for English words, spacing and punctuation faults, and a read of a random sample of 14 questions found the Hindi natural. **No complete human read-through of every Hindi question has been done.** A native Hindi reviewer should read the full bank before wide release.
 
 ## 7. Page-reference coverage
 - 669 of 669 chapter questions carry a printed page and are verified (page and keyword) against the PDF.
 - 20 case-study questions cite a Part VII page, and the keyword was confirmed on that page.
-- 413 questions carry no book page, deliberately: original practice questions and earlier supplied questions. The Final Assessment also claims no page.
+- 979 questions carry no book page: 413 original practice and earlier supplied questions, and the 566 imported PDF questions (their answers and explanations come from the PDF and were not page-checked against the book; see section 18). The Final Assessment also claims no page.
 
 ## 8. Questions requiring editorial verification
 Not checked against the book and not read by a second person. Please review before treating them as verified:
@@ -213,46 +214,56 @@ No genuine error was found in any calculation, answer option, answer index or ex
 2. Service worker 2.4.3, because `index.html` (a cached file) changed.
 3. README corrected (section 14b item 2) and all three documents re-synchronised.
 
-## 15. Question types and subject-wise distribution (inside the 1,102)
+## 14d. Changes in v2.5.0
+1. New **App Guide** screen (13 sections, English and Hindi) and a “Listen to this page” voice bar on every screen except the quiz and Trainer question screens; Listen buttons in the Formulas and confirmation dialogs; “Listen to explanation” in quizzes and Trainer Mode. Service worker 2.5.0.
+2. **Nature of the new text:** the guide is operating instructions written for this app. It contains no quiz questions, no book facts and no figures other than the app's own settings, so it needs no book verification. Its **Hindi has not been read by a native reviewer** (pending, like the rest of the Hindi). The guide's description of the Business Simulation and Diagnosis repeats the existing in-app wording (default personal/family emergency assumption; Diagnosis situations are original, assumption-based, not from the book).
+3. The question bank (1,102), Final Assessment (50), Diagnosis (15), simulation calculations and saved progress are untouched; all earlier suites still pass.
+
+## 14e. Changes in v2.6.0
+1. **Question Bank PDF imported** (section 18): 566 new chapter-mapped questions (IDs QB01-01..QB41-15), English and Hindi, in a new section “Chapter Question Bank (extra practice)”. The existing 1,102 questions, the Final Assessment (50), the Diagnosis (15) and the simulation are untouched.
+2. In-app bank note updated to say these extra questions are not page-checked against the book.
+3. Service worker 2.6.0, because `index.html` (a cached file) changed. Test scripts updated only where they hard-coded the old counts (1,102; 15 per chapter) or required a book page for every chapter-mapped question; the page-and-keyword check still covers all 669 original chapter questions.
+
+## 15. Question types and subject-wise distribution (inside the 1,668)
 
 | Type | Questions |
 |---|---|
-| Multiple choice (mcq) | 593 |
+| Multiple choice (mcq) | 1,040 |
 | Calculation (calc) | 332 |
-| What would you do (wwyd) | 100 |
+| What would you do (wwyd) | 219 |
 | True / false (tf) | 68 |
 | Spot the mistake (mistake) | 6 |
 | Matching (match) | 3 |
-| **Total** | **1,102** |
+| **Total** | **1,668** |
 
 | Subject | Questions |
 |---|---|
 | BM Business Mathematics & Financial Statements | 150 |
 | BK Business Knowledge & Smart Decisions | 91 |
 | AC Accounting and Financial Statements | 72 |
-| S01 Becoming an Entrepreneur | 45 |
-| S02 Business Ideas and Opportunity Identification | 45 |
-| S03 Business Planning | 30 |
-| S04 Market Survey and Customer Understanding | 30 |
-| S05 Project Report Preparation | 15 |
-| S06 Banking and Financial Literacy | 30 |
-| S07 Business Loans and Credit Appraisal | 69 |
-| S08 Government Schemes and Institutional Support | 45 |
-| S09 Business Establishment and Legal Formalities | 30 |
-| S10 Business Operations and Management | 61 |
-| S11 Marketing and Sales | 30 |
-| S12 Business Accounting | 18 |
-| S13 Profit and Loss Account | 20 |
+| S01 Becoming an Entrepreneur | 87 |
+| S02 Business Ideas and Opportunity Identification | 84 |
+| S03 Business Planning | 58 |
+| S04 Market Survey and Customer Understanding | 56 |
+| S05 Project Report Preparation | 29 |
+| S06 Banking and Financial Literacy | 57 |
+| S07 Business Loans and Credit Appraisal | 127 |
+| S08 Government Schemes and Institutional Support | 86 |
+| S09 Business Establishment and Legal Formalities | 58 |
+| S10 Business Operations and Management | 114 |
+| S11 Marketing and Sales | 59 |
+| S12 Business Accounting | 30 |
+| S13 Profit and Loss Account | 32 |
 | S14 Balance Sheet | 20 |
-| S15 Cash Flow and Working Capital | 23 |
-| S16 Pricing and Costing | 15 |
-| S17 Business Growth and Expansion | 25 |
-| S18 SHG-Based Enterprises | 162 |
-| S19 Digital Payments and Cyber Safety | 56 |
+| S15 Cash Flow and Working Capital | 35 |
+| S16 Pricing and Costing | 27 |
+| S17 Business Growth and Expansion | 40 |
+| S18 SHG-Based Enterprises | 265 |
+| S19 Digital Payments and Cyber Safety | 71 |
 | S20 Case Studies | 20 |
-| **Total** | **1,102** |
+| **Total** | **1,668** |
 
-## 16. PWA package check (v2.4.3)
+## 16. PWA package check (v2.6.0)
 - `manifest.json` parses; it has name, short name, start URL `./index.html`, scope `./`, display `standalone`, theme `#0f766e`, background `#f1f5f7`, and three icons that all exist (192 and 512 PNG, SVG). Icon purpose is `any`.
 - `index.html` links `manifest.json`, `icon.svg` and `icon-192.png` (apple-touch icon); the theme colour matches the manifest. `sw.js` caches `./`, `index.html` as required, and the manifest and four icons as optional. All names exist in the folder. No external URL is loaded by the app.
 - Not checked against the book or a real device: see section 13 and `TEST_REPORT.md`.
@@ -263,4 +274,34 @@ No genuine error was found in any calculation, answer option, answer index or ex
 - Same design in all three (teal background, white two-panel card with a divider, ₹ on the left, amber tick badge on the right), confirmed by viewing the SVG rendered beside both PNGs. Two minor differences, left unchanged: the SVG has rounded corners while the PNGs are full-square (launchers apply their own mask), and the ₹ in the SVG is a text glyph, so its shape depends on the device font. No icon was created or changed.
 
 ## 17. Cross-document consistency (README, this audit, TEST_REPORT)
-Checked: name and version 2.4.3 (service worker `2.4.3`); 1,102 questions; 669 chapter-mapped across 41 chapters; 433 additional; 23 subjects; Final Assessment 50 separate; Diagnosis 15 separate; the ₹6,000 emergency treatment (README, this audit and the in-app text now describe the same logic); icon filenames; browser, offline and mobile testing status (desktop Chrome only, real devices not tested); pending human verification. The only discrepancy found was the README's emergency-payment line, now corrected. The in-app option label, which used to say “as in the book”, was reworded in v2.4.3 to “default assumption”; the book (p. 311) says only “a family illness or a repair”, and its sample outcomes and score sheet treat the amount as cash only, which is why it is the default. Older "What was new" notes keep their own version numbers on purpose.
+Checked: name and version 2.6.0 (service worker `2.6.0`); 1,668 questions; 1,235 chapter-mapped across 41 chapters (669 page-checked + 566 PDF-imported); 433 additional; 23 subjects; Final Assessment 50 separate; Diagnosis 15 separate; the ₹6,000 emergency treatment (README, this audit and the in-app text now describe the same logic); icon filenames; browser, offline and mobile testing status (desktop Chrome only, real devices not tested); pending human verification. The only discrepancy found was the README's emergency-payment line, now corrected. The in-app option label, which used to say “as in the book”, was reworded in v2.4.3 to “default assumption”; the book (p. 311) says only “a family illness or a repair”, and its sample outcomes and score sheet treat the amount as cash only, which is why it is the default. Older "What was new" notes keep their own version numbers on purpose.
+
+## 18. Question Bank PDF import (v2.6.0)
+Source: `My_Business_My_Future_Complete_Question_Bank.pdf` (429 pages; 41 chapters × 15 = **615** questions, each with English and Hindi, four options, a key and an explanation).
+
+| Step | Result |
+|---|---|
+| Questions parsed from the PDF | 615 (all with four options, a key letter and an explanation in English and Hindi) |
+| Skipped as near-identical to an existing question | **49** (47 with stem similarity ≥ 0.9 and 2 whose stems are identical to an existing question's while the options differ: PDF 6.6 ≈ CH05-003 and 31.1 ≈ BM-029). The full list is at the end of this section |
+| Imported | **566** (IDs QBcc-nn: cc = chapter, nn = PDF question number) |
+| Added per chapter | 12 to 15 (chapter totals are now 27 to 40) |
+| Types | 447 multiple choice and 119 situation-based (“What would you do”); level from the PDF tag (Easy 1, Medium 2, Hard 3) |
+| Original wording | The existing 1,102 questions were not changed, including the roughly 75 that are reworded versions of PDF questions; both versions are kept |
+
+**Checks done (by script):**
+- Every question's **answer key letter** was matched against the key block: the key's English answer text equals the text of that option for all 615 (one wrapped line in 23.14 needed a manual fix), so the answer index is aligned with the PDF's key.
+- Every Hindi explanation begins with the Hindi text of the keyed option for 614 of 615 (one fixed by hand).
+- Numbers and ₹ amounts in English and Hindi were compared question by question (stem, options, explanation) as a multiset; the 11 differences found were fixed by hand or confirmed harmless (a bare number written with ₹ in only one language).
+- The engine's checks (unique IDs, subject, type, level, four options, valid answer index, EN/HI present, no duplicate stems, 41 chapters) pass on all 1,668 questions.
+
+**Hindi repairs made to the PDF text:** the PDF's Hindi text has broken conjuncts when extracted (for example “कु छ”, “ख़ रीद”, “के वल”, “कै से”) and misplaced ₹ signs. These were repaired by rule and by hand (a fixed word list, a nukta/conjunct joining rule, ₹ restored from the English). Thirteen question stems whose Hindi could not be repaired reliably were rewritten by hand to match the English. **This is an automated repair, not a human read-through.**
+
+**Not done / limits (honest status):**
+- The PDF's **answer keys, explanations and facts were not independently verified** against the book or any outside source. They carry **no page reference or keyword**, and the book page check (bookcheck.js) skips them by design. Questions that use a rate, a limit or a scheme rule (for example SMA stages or subsidy percentages) are reproduced from the PDF as written; several PDF explanations themselves tell the learner to confirm current terms with the lender or agency.
+- **Hindi has not been read by a native reader.** Machine scans found no leftover garbled spacing in the common patterns, but rarer ones may remain.
+- Numeric answers in the imported questions were **not** recomputed by script (nverify.js covers the earlier 130 calc questions only). The review-num scan compared numerals between English and Hindi and flagged two harmless items (QB15-13, QB32-14).
+- Source marking in the app: the section is labelled “Chapter Question Bank (extra practice)” and the bank note says the answers are not page-checked.
+
+**Skipped PDF questions (49): PDF number → existing app question it duplicates (stem similarity)**
+
+2.11 → CH02-012 (0.91); 3.1 → CH03-003 (1.00); 3.7 → CH03-009 (1.00); 4.1 → CH04-014 (1.00); 4.7 → CH04-004 (0.90); 5.1 → CH05-014 (1.00); 5.2 → CH05-001 (1.00); 6.4 → CH06-013 (0.93); 6.6 → CH05-003 (0.50); 7.1 → CH07-014 (1.00); 7.6 → CH07-009 (1.00); 8.1 → CH08-014 (1.00); 8.2 → CH08-001 (1.00); 9.1 → CH09-014 (1.00); 9.9 → CH09-005 (0.94); 10.1 → CH10-004 (0.97); 10.7 → CH10-013 (0.93); 10.8 → CH10-009 (0.94); 12.10 → CH12-013 (1.00); 13.2 → CH13-002 (0.97); 13.4 → CH13-004 (1.00); 14.2 → CH14-004 (0.97); 16.14 → CH16-010 (0.95); 18.1 → CH18-013 (1.00); 18.6 → CH18-005 (0.92); 18.7 → CH18-009 (0.90); 20.7 → CH20-013 (0.91); 22.2 → CH22-009 (1.00); 22.7 → CH22-006 (0.93); 23.7 → CH23-015 (0.94); 24.1 → CH24-014 (1.00); 24.8 → CH24-015 (0.97); 25.3 → CH25-002 (1.00); 25.6 → CH25-012 (0.93); 26.2 → CH26-004 (1.00); 26.3 → CH26-002 (1.00); 28.1 → CH28-015 (1.00); 30.1 → CH30-016 (1.00); 30.7 → CH30-018 (1.00); 30.13 → CH30-006 (1.00); 31.1 → BM-029 (0.39); 31.8 → CH31-008 (0.90); 31.12 → CH31-017 (0.96); 32.6 → CH32-005 (1.00); 32.9 → CH32-023 (0.94); 32.11 → CH32-021 (0.98); 33.7 → CH33-012 (0.91); 37.7 → CH37-009 (0.94); 41.9 → CH41-015 (0.91)
