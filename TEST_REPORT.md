@@ -1,4 +1,4 @@
-# Test Report – MY BUSINESS QUIZ v2.7.2 (05 Dec 2026)
+# Test Report – MY BUSINESS QUIZ v2.7.3 (05 Dec 2026)
 
 Developed by Anil Sharma · anilrajhor@gmail.com
 
@@ -47,28 +47,31 @@ Only tests actually run on the final package are listed. Browser tests were run 
 | test-scorecard.py | ALL PASSED |
 | test-voice.py (new in v2.5.0) | ALL PASSED (speech requests recorded with a stand-in speech engine; no audio was produced or heard) |
 | test-mobile.py (new) | ALL PASSED (narrow-screen overflow; Final retake in English and Hindi) |
-| test-sw.py | ALL PASSED (also checks saved data survives an update; re-run on v2.7.2) |
+| test-sw.py | ALL PASSED (also checks saved data survives an update; re-run on v2.7.3) |
 | test-offline.py | Passed |
 
-## Release-readiness summary for v2.7.2 (final package)
+## Release-readiness summary for v2.7.3 (final package)
 
-**What changed since v2.7.1:** only `manifest.json` (description text) and `sw.js` (`VERSION` 2.7.2). `index.html` and the three icon files were compared byte for byte with the v2.7.1 package and are identical. The full suite below was run on v2.7.1; for v2.7.2 the checks that can be affected by a manifest or service-worker change were run again (listed first). The other suites test `index.html`, which did not change, and were **not** re-run on v2.7.2.
+**What changed since v2.7.2:** `index.html` (wrong-answer pop-up; Trainer how-to box; new UI text in three languages) and `sw.js` (`VERSION` 2.7.3). `manifest.json` and the icons are unchanged. Because `index.html` changed, **every suite below was re-run on this final package.**
 
-**Re-run on v2.7.2 and passed:** `node --check sw.js`; manifest JSON parses (name, short name, start URL `./index.html`, scope `./`, display `standalone`, theme `#0f766e`, `id`, new description); all three manifest icon files exist, PNGs exactly 192 × 192 and 512 × 512, and `index.html` still links `manifest.json`, `icon.svg` and `icon-192.png`; test-sw.py (cache `mybusinessquiz-v2.7.2`, update to v2.7.3 simulated, update bar, saved data kept, other app's cache kept); test-offline.py; test-ui.py; test-pa.py.
+**A. Executed and passed (desktop Chrome headless via Playwright, or Node):**
+- Syntax of `sw.js`; manifest JSON; icon files exist at 192 × 192 and 512 × 512.
+- test-engine (1,668 validated, 0 removed; Hindi key parity covers the new keys), test-final (783), test-diag (380), test-sim (60,337).
+- test-pa (1,668 of 1,668 Punjabi; static text; `pa-IN` requested).
+- **test-popup (new):** in English, Hindi and Punjabi a wrong answer opens the pop-up showing the correct letter and text, what was selected and the explanation; Close and tapping outside close it; a right answer opens no pop-up; a wrong answer still scores 0; matching questions list the correct pairs; no sideways overflow at 390 px with the pop-up open; the Trainer how-to box shows its heading and 7 steps in all three languages without overflow.
+- test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw (cache v2.7.3, update to v2.7.4 simulated), offline; nverify (130, 0 mismatches); bookcheck (669/669).
+- Two assertions in test-ui were edited because they looked at the whole page: they now look only at the answer area (`#fb`), since the explanation is now deliberately in the pop-up. The other UI tests use a small helper (`popfix.py`) that closes the pop-up before the next click. No check was loosened beyond that.
+- One screenshot of the Punjabi pop-up at 390 px was viewed: Gurmukhi and layout looked correct.
 
-**Results below are from the v2.7.1 run (same `index.html`):**
+**B. Executed and failed:** none in the final run. During development the old UI tests failed because the new pop-up covered the page; they were adapted as described above and then passed.
 
-**A. Executed and passed (desktop Chrome headless via Playwright, or Node):** inline script and `sw.js` syntax; manifest JSON valid with icon references; icons exist, PNGs exactly 192 × 192 and 512 × 512; test-engine (1,668 validated, 0 removed); test-final (783); test-diag (380); test-sim (60,337); test-pa (1,668 of 1,668 Punjabi, option counts, static text, pa-IN requested, no page errors); test-ui, ui2, ui3 (including language switching, progress save, export/import); test-scorecard; test-mobile (390 px, no sideways overflow); test-voice (speech requests recorded; language selection); test-sw (caching, update bar, saved data kept, other app's cache kept); test-offline (quiz works offline after one visit); nverify (130, 0 mismatches); bookcheck (669/669 keywords found); review-num and hiscan (scans, only the known harmless items listed above).
+**C. Not performed:** static lint; any browser other than desktop Chrome; a live GitHub Pages check; checking that Listen in the pop-up produces real sound.
 
-**B. Executed and failed:** none in the final run. One earlier failure in this version cycle (test-engine, “UI.hi missing paNote”) was fixed by adding the Hindi note before the final run.
+**D. Needs real devices (NOT TESTED):** Android and iPhone installation and offline use; real Hindi and Punjabi voices; voice recognition; real-phone layout and how the pop-up feels on a phone.
 
-**C. Not performed:** static lint; any browser other than desktop Chrome; a live GitHub Pages check; testing the Punjabi display beyond one 390 px screenshot of the home screen.
+**E. Needs human verification (pending):** answer keys, explanations and page references against the book; the 166 worked calculations and the three simulation outcomes; the 566 PDF-import questions; the Hindi read-through; **the Punjabi translation and the new Trainer instructions in Hindi and Punjabi, which no native reader has reviewed.**
 
-**D. Needs real devices (NOT TESTED):** Android install and offline use; iPhone install and offline use; real Hindi and Punjabi voices (the voice test records requests only; no sound was produced or heard); voice recognition; real-phone layout.
-
-**E. Needs human verification (pending):** answer keys and explanations against the book; page references; the 166 worked calculations and the three simulation outcomes; the 566 PDF-import questions; the full Hindi read-through; **the complete Punjabi translation, which no native Punjabi reader has reviewed.**
-
-**Changes in v2.7.1:** page meta description changed to “three-language (English, Hindi and Punjabi)”; service worker 2.7.1. **Changes in v2.7.2:** manifest description changed the same way; service worker 2.7.2; documentation labels updated. No other change.
+**Changes by version:** v2.7.1 page meta description; v2.7.2 manifest description; v2.7.3 pop-up and Trainer how-to.
 
 ## Changes made in v2.7.0 (Punjabi)
 - Added Punjabi for all 1,668 questions and all fixed text. Not reviewed by a native Punjabi reader; not checked by anyone other than the automated structural tests below.

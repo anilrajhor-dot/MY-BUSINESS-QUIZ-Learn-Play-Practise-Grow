@@ -40,7 +40,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.7.2`) to a new number, for example `2.7.3`.
+2. In `sw.js` change `const VERSION` (now `2.7.3`) to a new number, for example `2.7.4`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -48,6 +48,11 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
+
+## What is new in version 2.7.3 (wrong-answer pop-up and Trainer how-to)
+- **Wrong-answer pop-up:** when a learner picks a wrong answer, a pop-up now opens at once showing what they chose, the **correct answer** (with its letter, or the correct pairs for matching questions) and the explanation. It has a Listen button and a Close button, and also closes when you tap outside it. It works in English, Hindi and Punjabi, and in the Final Assessment. Marks, points, the revision list and scorecards are unchanged: a wrong answer still scores 0. After closing, the red result box and the “View Correct Answer” button are still on the screen as before.
+- **Trainer Mode instructions:** the Trainer Mode setup screen now has a “How a trainer uses this” box with seven steps (choose topics, enter participants, show the question, let people answer, Show Answer, enter how many were right, print the group summary), in English, Hindi and Punjabi. The Hindi and Punjabi wording is my own and is not reviewed by a native reader.
+- Service worker v2.7.3, because `index.html` changed. No question, answer, calculation, design or icon changed.
 
 ## What is new in version 2.7.2 (manifest description)
 - `manifest.json` description now says “three-language (English, Hindi and Punjabi)”, matching the page description. Service worker v2.7.2, because `manifest.json` is a cached file. `index.html`, the questions, translations, design and icons are unchanged from v2.7.1.
