@@ -11,7 +11,7 @@ Developed by Anil Sharma · anilrajhor@gmail.com
 - **Business Simulation:** three months of running a snack-packet unit, with an optional protected cash reserve.
 - Formula reference, explanations after every answer, scorecards, badges, Trainer Mode, printable and text reports.
 - **Voice on every screen:** a “Listen to this page” button (with Pause and Stop) at the top of every screen reads the menu and its contents aloud in the chosen language; the Formulas box has its own Listen button; quizzes read the question and options, and read the explanation after you answer; you can also speak your answer.
-- **App Guide – Listen & Learn:** a separate menu on the home screen with a 13-section, step-by-step guide in English and Hindi. Each section has its own Listen button, and “Listen to this page” reads the whole guide.
+- **App Guide – Listen & Learn:** a separate menu on the home screen with a 13-section, step-by-step guide in English, Hindi and Punjabi. Each section has its own Listen button, and “Listen to this page” reads the whole guide.
 
 ## Files (exact names, keep them in one folder)
 `index.html`, `sw.js`, `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png`, `QUESTION_BANK_AUDIT.md`, `TEST_REPORT.md`, `README.md`. The app itself needs only the first six; the core quiz also works if only `index.html` is uploaded.
@@ -40,7 +40,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.7.0`) to a new number, for example `2.7.1`.
+2. In `sw.js` change `const VERSION` (now `2.7.1`) to a new number, for example `2.7.2`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -48,6 +48,10 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
+
+## What is new in version 2.7.1 (description and version correction)
+- The page's meta description now says “three-language (English, Hindi and Punjabi)” instead of “bilingual”. The App Guide line above was corrected the same way.
+- Nothing else in the application changed: no question, answer, calculation, design, icon or feature. Service worker v2.7.1, because `index.html` changed.
 
 ## What is new in version 2.7.0 (Punjabi added)
 - **Punjabi (ਪੰਜਾਬੀ) is a third language** beside English and Hindi: all 1,668 questions with options and explanations, the Final Assessment, Business Diagnosis, Simulation, App Guide, formulas, badges, challenges, level names and all screens.
@@ -57,7 +61,7 @@ See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TE
 - Service worker v2.7.0, because `index.html` changed.
 
 ## What is new in version 2.6.0 (Question Bank PDF imported)
-- **566 new chapter-wise questions** (English and Hindi, with explanations) from the Complete Question Bank PDF, in a new section called “Chapter Question Bank (extra practice)”. They also appear in chapter-wise quizzes, so every chapter now has 27–40 questions.
+- **566 new chapter-wise questions** (English and Hindi, with explanations; Punjabi added in 2.7.0) from the Complete Question Bank PDF, in a new section called “Chapter Question Bank (extra practice)”. They also appear in chapter-wise quizzes, so every chapter now has 27–40 questions.
 - 49 PDF questions that were almost identical to questions already in the app were not added again. The existing 1,102 questions, the Final Assessment, the Diagnosis and the Simulation are unchanged.
 - **Status of the new questions:** answer keys and explanations are as written in the PDF. They have **not** been checked against the book's pages or any outside source, and the Hindi has been tidied by script (broken letter spacing repaired) but **not** read by a native Hindi reader. Please review before wide release. See `QUESTION_BANK_AUDIT.md`, section 18.
 - Service worker v2.6.0, because `index.html` changed.

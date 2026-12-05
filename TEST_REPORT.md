@@ -1,4 +1,4 @@
-# Test Report – MY BUSINESS QUIZ v2.7.0 (05 Dec 2026)
+# Test Report – MY BUSINESS QUIZ v2.7.1 (05 Dec 2026)
 
 Developed by Anil Sharma · anilrajhor@gmail.com
 
@@ -50,10 +50,24 @@ Only tests actually run on the final package are listed. Browser tests were run 
 | test-sw.py | ALL PASSED (now also checks saved data survives an update) |
 | test-offline.py | Passed |
 
+## Release-readiness summary for v2.7.1 (all suites re-run on this final package)
+
+**A. Executed and passed (desktop Chrome headless via Playwright, or Node):** inline script and `sw.js` syntax; manifest JSON valid with icon references; icons exist, PNGs exactly 192 × 192 and 512 × 512; test-engine (1,668 validated, 0 removed); test-final (783); test-diag (380); test-sim (60,337); test-pa (1,668 of 1,668 Punjabi, option counts, static text, pa-IN requested, no page errors); test-ui, ui2, ui3 (including language switching, progress save, export/import); test-scorecard; test-mobile (390 px, no sideways overflow); test-voice (speech requests recorded; language selection); test-sw (caching, update bar, saved data kept, other app's cache kept); test-offline (quiz works offline after one visit); nverify (130, 0 mismatches); bookcheck (669/669 keywords found); review-num and hiscan (scans, only the known harmless items listed above).
+
+**B. Executed and failed:** none in the final run. One earlier failure in this version cycle (test-engine, “UI.hi missing paNote”) was fixed by adding the Hindi note before the final run.
+
+**C. Not performed:** static lint; any browser other than desktop Chrome; a live GitHub Pages check; testing the Punjabi display beyond one 390 px screenshot of the home screen.
+
+**D. Needs real devices (NOT TESTED):** Android install and offline use; iPhone install and offline use; real Hindi and Punjabi voices (the voice test records requests only; no sound was produced or heard); voice recognition; real-phone layout.
+
+**E. Needs human verification (pending):** answer keys and explanations against the book; page references; the 166 worked calculations and the three simulation outcomes; the 566 PDF-import questions; the full Hindi read-through; **the complete Punjabi translation, which no native Punjabi reader has reviewed.**
+
+**Changes in v2.7.1:** meta description changed to “three-language (English, Hindi and Punjabi)”; service worker 2.7.1; README and audit labels updated. No other change.
+
 ## Changes made in v2.7.0 (Punjabi)
 - Added Punjabi for all 1,668 questions and all fixed text. Not reviewed by a native Punjabi reader; not checked by anyone other than the automated structural tests below.
 - New `test-pa.py` (all passed): 1,668 of 1,668 questions have Punjabi, option and pair counts match English, no question removed by validation, three languages present, static-text report all "ok" (SUBJECTS 26, SECTIONS 13, FORMULAS 38, RULES 10, BADGES 7, CHALLENGES 18, CHAPTERS 41, GUIDE 59, FINAL_Q 306, DIAG 150), Gurmukhi shown on screen, English fallback works, page voice asked for `pa-IN`, no page errors.
-- Re-run after the change and all passed: test-engine (the language-parity check now covers `paNote`), test-final (783), test-diag (380), test-sim (60,337), test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw (now v2.7.0 / v2.7.1) and offline.
+- Re-run after the change and all passed: test-engine (the language-parity check now covers `paNote`), test-final (783), test-diag (380), test-sim (60,337), test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw (now v2.7.1 / v2.7.2) and offline.
 - Fixed the blank Business Diagnosis text found in v2.6.0.
 - Screen check: one screenshot of the Punjabi home screen at 390 px showed Gurmukhi rendering and the three-language switcher correctly. Not tested on a real phone, and no real Punjabi voice was tested (the voice test uses a recorder, so it only shows that `pa-IN` is requested).
 
