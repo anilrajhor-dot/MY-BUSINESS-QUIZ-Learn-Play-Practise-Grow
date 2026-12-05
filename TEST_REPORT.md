@@ -1,4 +1,4 @@
-# Test Report – MY BUSINESS QUIZ v2.7.1 (05 Dec 2026)
+# Test Report – MY BUSINESS QUIZ v2.7.2 (05 Dec 2026)
 
 Developed by Anil Sharma · anilrajhor@gmail.com
 
@@ -47,10 +47,16 @@ Only tests actually run on the final package are listed. Browser tests were run 
 | test-scorecard.py | ALL PASSED |
 | test-voice.py (new in v2.5.0) | ALL PASSED (speech requests recorded with a stand-in speech engine; no audio was produced or heard) |
 | test-mobile.py (new) | ALL PASSED (narrow-screen overflow; Final retake in English and Hindi) |
-| test-sw.py | ALL PASSED (now also checks saved data survives an update) |
+| test-sw.py | ALL PASSED (also checks saved data survives an update; re-run on v2.7.2) |
 | test-offline.py | Passed |
 
-## Release-readiness summary for v2.7.1 (all suites re-run on this final package)
+## Release-readiness summary for v2.7.2 (final package)
+
+**What changed since v2.7.1:** only `manifest.json` (description text) and `sw.js` (`VERSION` 2.7.2). `index.html` and the three icon files were compared byte for byte with the v2.7.1 package and are identical. The full suite below was run on v2.7.1; for v2.7.2 the checks that can be affected by a manifest or service-worker change were run again (listed first). The other suites test `index.html`, which did not change, and were **not** re-run on v2.7.2.
+
+**Re-run on v2.7.2 and passed:** `node --check sw.js`; manifest JSON parses (name, short name, start URL `./index.html`, scope `./`, display `standalone`, theme `#0f766e`, `id`, new description); all three manifest icon files exist, PNGs exactly 192 × 192 and 512 × 512, and `index.html` still links `manifest.json`, `icon.svg` and `icon-192.png`; test-sw.py (cache `mybusinessquiz-v2.7.2`, update to v2.7.3 simulated, update bar, saved data kept, other app's cache kept); test-offline.py; test-ui.py; test-pa.py.
+
+**Results below are from the v2.7.1 run (same `index.html`):**
 
 **A. Executed and passed (desktop Chrome headless via Playwright, or Node):** inline script and `sw.js` syntax; manifest JSON valid with icon references; icons exist, PNGs exactly 192 × 192 and 512 × 512; test-engine (1,668 validated, 0 removed); test-final (783); test-diag (380); test-sim (60,337); test-pa (1,668 of 1,668 Punjabi, option counts, static text, pa-IN requested, no page errors); test-ui, ui2, ui3 (including language switching, progress save, export/import); test-scorecard; test-mobile (390 px, no sideways overflow); test-voice (speech requests recorded; language selection); test-sw (caching, update bar, saved data kept, other app's cache kept); test-offline (quiz works offline after one visit); nverify (130, 0 mismatches); bookcheck (669/669 keywords found); review-num and hiscan (scans, only the known harmless items listed above).
 
@@ -62,12 +68,12 @@ Only tests actually run on the final package are listed. Browser tests were run 
 
 **E. Needs human verification (pending):** answer keys and explanations against the book; page references; the 166 worked calculations and the three simulation outcomes; the 566 PDF-import questions; the full Hindi read-through; **the complete Punjabi translation, which no native Punjabi reader has reviewed.**
 
-**Changes in v2.7.1:** meta description changed to “three-language (English, Hindi and Punjabi)”; service worker 2.7.1; README and audit labels updated. No other change.
+**Changes in v2.7.1:** page meta description changed to “three-language (English, Hindi and Punjabi)”; service worker 2.7.1. **Changes in v2.7.2:** manifest description changed the same way; service worker 2.7.2; documentation labels updated. No other change.
 
 ## Changes made in v2.7.0 (Punjabi)
 - Added Punjabi for all 1,668 questions and all fixed text. Not reviewed by a native Punjabi reader; not checked by anyone other than the automated structural tests below.
 - New `test-pa.py` (all passed): 1,668 of 1,668 questions have Punjabi, option and pair counts match English, no question removed by validation, three languages present, static-text report all "ok" (SUBJECTS 26, SECTIONS 13, FORMULAS 38, RULES 10, BADGES 7, CHALLENGES 18, CHAPTERS 41, GUIDE 59, FINAL_Q 306, DIAG 150), Gurmukhi shown on screen, English fallback works, page voice asked for `pa-IN`, no page errors.
-- Re-run after the change and all passed: test-engine (the language-parity check now covers `paNote`), test-final (783), test-diag (380), test-sim (60,337), test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw (now v2.7.1 / v2.7.2) and offline.
+- Re-run after the change and all passed: test-engine (the language-parity check now covers `paNote`), test-final (783), test-diag (380), test-sim (60,337), test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw and offline (at the time of v2.7.0).
 - Fixed the blank Business Diagnosis text found in v2.6.0.
 - Screen check: one screenshot of the Punjabi home screen at 390 px showed Gurmukhi rendering and the three-language switcher correctly. Not tested on a real phone, and no real Punjabi voice was tested (the voice test uses a recorder, so it only shows that `pa-IN` is requested).
 
