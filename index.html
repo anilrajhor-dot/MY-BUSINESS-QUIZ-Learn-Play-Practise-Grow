@@ -8216,7 +8216,9 @@ const ASK_STOP = {
   pa: new Set('ਕੀ ਹੈ ਹਨ ਦਾ ਦੀ ਦੇ ਵਿੱਚ ਤੋਂ ਨੂੰ ਅਤੇ ਜਾਂ ਕਦੋਂ ਕਿਵੇਂ ਕਿਉਂ ਇਹ ਉਹ ਇੱਕ ਤੇ ਸੀ ਹੋ ਕਰੋ ਕਰਨਾ ਦੱਸੋ'.split(' '))
 };
 function askLang(s) { return /[਀-੿]/.test(s) ? 'pa' : /[ऀ-ॿ]/.test(s) ? 'hi' : 'en'; }
-function askStem(w, lang) { return lang === 'en' && w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w; }
+const ASK_SYN = { expense: 'cost', expenses: 'cost', expenditure: 'cost', spending: 'cost', costs: 'cost', profits: 'profit', loans: 'loan' };
+function askStem(w, lang) { if (lang === 'en') { if (ASK_SYN[w]) return ASK_SYN[w]; if (w.length > 4) w = w.replace(/(ing|ed|es|s)$/, ''); return ASK_SYN[w] || w; } return w; }
+const ASK_DEF = /^\s*(what\s+(is|are|does)|define|meaning\s+of|explain|क्या\s|ਕੀ\s)|\b(meaning|define|definition)\b|क्या\s+(है|होता|होती|हैं)|ਕੀ\s+(ਹੈ|ਹੁੰਦਾ|ਹੁੰਦੀ|ਹਨ)|(का|की)\s+मतलब|ਦਾ\s+ਮਤਲਬ/i;
 function askTok(s, lang) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0A3C\u093C]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').split(' ')
     .filter(w => w && (w.length > 1 || /\d/.test(w)) && !ASK_STOP[lang].has(w)).map(w => askStem(w, lang));
@@ -8225,26 +8227,53 @@ const ASK = { idx: {} };
 function askDocs(lang) {
   if (ASK.idx[lang]) return ASK.idx[lang];
   const docs = [];
-  const add = (d, text) => { const toks = askTok(text, lang); if (!toks.length) return; d.toks = toks; d.tf = {}; toks.forEach(t => { d.tf[t] = (d.tf[t] || 0) + 1; }); docs.push(d); };
+  const add = (d, text, stem) => { const toks = askTok(text, lang); if (!toks.length) return; d.toks = toks; d.stem = askTok(stem, lang); d.num = /[0-9₹%]/.test(stem); d.tf = {}; toks.forEach(t => { d.tf[t] = (d.tf[t] || 0) + 1; }); docs.push(d); };
   BANK.forEach(q => {
     const qs = q.q && q.q[lang], es = q.e && q.e[lang];
     if (typeof qs !== 'string' || typeof es !== 'string' || !es || !q.o) return;
     const os = q.o[lang]; if (!os || typeof os[q.a] !== 'string') return;
-    add({ kind: 'q', id: q.id, q }, qs + ' ' + qs + ' ' + os[q.a] + ' ' + es);
+    add({ kind: 'q', id: q.id, q }, qs + ' ' + qs + ' ' + os[q.a] + ' ' + es, qs);
   });
-  FORMULAS.forEach((f, i) => { const n = f[0][lang], x = f[1][lang]; if (n && x) add({ kind: 'f', i }, n + ' ' + n + ' ' + n + ' ' + x); });
-  RULES.forEach((r, i) => { const x = r[lang]; if (x) add({ kind: 'r', i }, x); });
-  GUIDE.forEach((g, i) => { const t = g.t[lang], s = g.s[lang]; if (t && s) add({ kind: 'g', i }, t + ' ' + t + ' ' + s.join(' ')); });
+  FORMULAS.forEach((f, i) => { const n = f[0][lang], x = f[1][lang]; if (n && x) add({ kind: 'f', i }, n + ' ' + n + ' ' + n + ' ' + x, n); });
+  RULES.forEach((r, i) => { const x = r[lang]; if (x) add({ kind: 'r', i }, x, x); });
+  GUIDE.forEach((g, i) => { const t = g.t[lang], s = g.s[lang]; if (t && s) add({ kind: 'g', i }, t + ' ' + t + ' ' + s.join(' '), t); });
   const N = docs.length, df = {}; docs.forEach(d => Object.keys(d.tf).forEach(t => { df[t] = (df[t] || 0) + 1; }));
   docs.forEach(d => { d.len = d.toks.length; });
   ASK.idx[lang] = { docs, df, N, avg: docs.reduce((a, d) => a + d.len, 0) / (N || 1) };
   return ASK.idx[lang];
 }
+
+/* do all query words occur close together (within about 1.5n words) in this token list? prefix matches count as in the scoring */
+const ASK_IND = /[\u0900-\u0DFF]/;
+function askNear(toks, qt) {
+  const pos = qt.map(t => { const p = []; toks.forEach((x, i) => { if (x === t || (t.length >= 4 && x.length >= 4 && (x.indexOf(t) === 0 || t.indexOf(x) === 0 || (ASK_IND.test(t) && t.length >= 5 && x.length >= 5 && t.slice(0, 5) === x.slice(0, 5))))) p.push(i); }); return p; });
+  if (pos.some(p => !p.length)) return false;
+  if (qt.length === 1) return true;
+  const lim = qt.length + Math.ceil(qt.length / 2);
+  for (const start of pos[0]) {                                  /* try each occurrence of the first word as an anchor, other words either side */
+    let lo = start, hi = start, okAll = true;
+    for (let k = 1; k < pos.length; k++) { let best = null; pos[k].forEach(i => { const nl = Math.min(lo, i), nh = Math.max(hi, i); if (best === null || nh - nl < best[1] - best[0]) best = [nl, nh]; }); lo = best[0]; hi = best[1]; if (hi - lo + 1 > lim) { okAll = false; break; } }
+    if (okAll) return true;
+  }
+  return false;
+}
 function askSearch(query, max) {
+  const r = askSearch1(query, max, true);
+  if (r.hits.length) return r;
+  const r2 = askSearch1(query, max, false);
+  if (r2.hits.length) return r2;
+  const w = query.trim().split(/\s+/).map(x => x.replace(/[?!.,।]+$/, ''));   /* last resort: drop trailing words such as a verb ("... कैसे निकालते हैं") but keep at least two */
+  if (askLang(query) !== 'en') for (let n = w.length - 1; n >= 2; n--) { const r3 = askSearch1(w.slice(0, n).join(' '), max, false); if (r3.hits.length) return r3; }
+  return r2;
+}
+function askSearch1(query, max, stemOnly) {
   const lang = askLang(query), I = askDocs(lang), qt = Array.from(new Set(askTok(query, lang)));
   if (!qt.length) return { lang, hits: [] };
-  const hits = [];
+  const known = qt.filter(t => I.df[t] || Object.keys(I.df).some(x => x.length >= 4 && t.length >= 4 && (x.indexOf(t) === 0 || t.indexOf(x) === 0)));
+  if (known.length >= 2 && known.length < qt.length) { qt.length = 0; known.forEach(t => qt.push(t)); }   /* ignore words the book never uses (e.g. a verb ending) */
+  const def = ASK_DEF.test(query), hits = [];
   I.docs.forEach(d => {
+    if (!askNear(def && stemOnly ? d.stem : d.toks, qt)) return;              /* all words must appear together; for "what is X" in the question/title itself */
     let sc = 0, matched = 0;
     qt.forEach(t => {
       let tf = d.tf[t], w = 1;
@@ -8253,7 +8282,7 @@ function askSearch(query, max) {
       const idf = Math.log(1 + (I.N - (I.df[t] || 1) + 0.5) / ((I.df[t] || 1) + 0.5));
       sc += w * idf * (tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * d.len / I.avg));
     });
-    if (matched && matched >= Math.ceil(qt.length * 0.6)) hits.push({ d, sc: sc * (0.5 + 0.5 * matched / qt.length) });
+    if (matched) hits.push({ d, sc: sc * (0.5 + 0.5 * matched / qt.length) * (def && d.num && !/[0-9₹%]/.test(query) ? 0.6 : 1) });   /* a definition is less likely to sit in a worked-figure problem */
   });
   hits.sort((a, b) => b.sc - a.sc);
   const out = [], seen = new Set();
@@ -8262,7 +8291,7 @@ function askSearch(query, max) {
     if (seen.has(key)) continue; seen.add(key); out.push(h);
     if (out.length >= (max || 3)) break;
   }
-  if (out.length && out[0].sc < 1.2) return { lang, hits: [] };
+  if (out.length && out[0].sc < (def ? 5.5 : 1.2)) return { lang, hits: [] };   /* a definition question needs a strong match or an honest "not found" */
   return { lang, hits: out };
 }
 /* what to show and speak for one hit, in the learner's current language (English if a translation is missing) */

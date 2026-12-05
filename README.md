@@ -41,7 +41,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.7.6`) to a new number, for example `2.7.7`.
+2. In `sw.js` change `const VERSION` (now `2.7.7`) to a new number, for example `2.7.8`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -49,6 +49,9 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
+
+## What is new in version 2.7.7 (Ask the Book answers are more careful)
+- Ask the Book now shows an answer only when the words of your question appear together in the material, treats “expense” and “cost” alike, and says “could not find” when the app has nothing suitable. The app holds questions, formulas and rules, not the book’s full text, so some “what is…” questions will get the closest related item or no answer. Service worker v2.7.7. No question, answer, calculation, design or icon changed.
 
 ## What is new in version 2.7.6 (Ask the Book)
 - **Ask the Book:** a new tile on the home screen. The learner types a question (English, Hindi or Punjabi; the answer is shown in the language chosen in the app). The app shows up to three closest matches, each with the answer, the explanation and where it came from (chapter and question ID, a formula, a rule or the App Guide). Each answer has a **Listen** button, and there is a **Listen to all answers** button and the usual Pause/Stop. Speech uses the device voice (Punjabi: `pa-IN`).
