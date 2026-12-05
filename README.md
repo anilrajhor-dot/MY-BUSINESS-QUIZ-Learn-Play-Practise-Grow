@@ -40,7 +40,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.7.4`) to a new number, for example `2.7.5`.
+2. In `sw.js` change `const VERSION` (now `2.7.5`) to a new number, for example `2.7.6`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -48,6 +48,12 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
+
+## What is new in version 2.7.5 (two question corrections)
+- **QB02-10 (Chapter 2)** replaced: “Which of the following is one of the nine boxes on the one-page business sheet?” Correct answer C, Main risks (the old question had no valid answer).
+- **QB33-05 (Chapter 33)** revised: the correct option now lists all three out-of-order conditions for CC/OD accounts (balance above limit or drawing power for more than 90 days; no credits for 90 days; credits not covering the interest charged). They are written as alternatives, because the book text I have joins them with “or”.
+- Both are updated in English, Hindi and Punjabi with the same correct letter. The count stays 566 imported (1,668 in all); IDs, chapters and everything else are unchanged. Service worker v2.7.5, because `index.html` changed.
+- **Not done:** the full question-by-question check of all 566 against “My Business, My Future – Final Edition (8)”. That file was not available in the session, so the other 564 questions are **not** verified. See `QUESTION_BANK_AUDIT.md`, section 24.
 
 ## What is new in version 2.7.4 (Trainer how-to button and credit line)
 - **Trainer Mode:** besides the “How a trainer uses this” box on the Trainer setup screen (added in 2.7.3), the question screen of a running Trainer session now has an **ℹ How to use** button that opens the same seven steps in a pop-up (English, Hindi, Punjabi; Listen and Close buttons).

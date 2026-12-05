@@ -1,4 +1,4 @@
-# Test Report – MY BUSINESS QUIZ v2.7.4 (05 Dec 2026)
+# Test Report – MY BUSINESS QUIZ v2.7.5 (05 Dec 2026)
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
 
@@ -47,10 +47,12 @@ Only tests actually run on the final package are listed. Browser tests were run 
 | test-scorecard.py | ALL PASSED |
 | test-voice.py (new in v2.5.0) | ALL PASSED (speech requests recorded with a stand-in speech engine; no audio was produced or heard) |
 | test-mobile.py (new) | ALL PASSED (narrow-screen overflow; Final retake in English and Hindi) |
-| test-sw.py | ALL PASSED (also checks saved data survives an update; re-run on v2.7.4) |
+| test-sw.py | ALL PASSED (also checks saved data survives an update; re-run on v2.7.5) |
 | test-offline.py | Passed |
 
-## Release-readiness summary for v2.7.4 (final package)
+## Release-readiness summary for v2.7.5 (final package)
+
+**What changed in v2.7.5:** two imported questions (QB02-10, QB33-05) corrected in English, Hindi and Punjabi inside `index.html`; `sw.js` `VERSION` 2.7.5. Everything else is as in v2.7.4. Every suite was re-run on this package (results below). A check inside the running app confirmed both questions have 4 options in all three languages, the right letters (C and D), 566 imported / 1,668 total and 0 duplicate IDs. **Automated tests show structure, not factual correctness; the 564 other imported questions were not verified against the Final Edition (8), which was unavailable.**
 
 **What changed since v2.7.2:** `index.html` (wrong-answer pop-up in 2.7.3; Trainer how-to box in 2.7.3 and “How to use” button on the running Trainer screen in 2.7.4; new UI text in three languages; credit line now names Anil Sharma as Former General Manager, Central Bank of India) and `sw.js` (`VERSION` 2.7.4). `manifest.json` and the icons are unchanged. Because `index.html` changed, **every suite below was re-run on this final package.**
 
@@ -59,7 +61,7 @@ Only tests actually run on the final package are listed. Browser tests were run 
 - test-engine (1,668 validated, 0 removed; Hindi key parity covers the new keys), test-final (783), test-diag (380), test-sim (60,337).
 - test-pa (1,668 of 1,668 Punjabi; static text; `pa-IN` requested).
 - **test-popup (new):** in English, Hindi and Punjabi a wrong answer opens the pop-up showing the correct letter and text, what was selected and the explanation; Close and tapping outside close it; a right answer opens no pop-up; a wrong answer still scores 0; matching questions list the correct pairs; no sideways overflow at 390 px with the pop-up open; the Trainer how-to box shows its heading and 7 steps in all three languages without overflow; the running Trainer screen has an “ℹ How to use” button that opens the 7 steps in all three languages. The footer credit line was read in all three languages with no sideways overflow at 390 px.
-- test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw (cache v2.7.4, update to v2.7.5 simulated), offline; nverify (130, 0 mismatches); bookcheck (669/669).
+- test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw (cache v2.7.5, update to v2.7.6 simulated), offline; nverify (130, 0 mismatches); bookcheck (669/669).
 - Two assertions in test-ui were edited because they looked at the whole page: they now look only at the answer area (`#fb`), since the explanation is now deliberately in the pop-up. The other UI tests use a small helper (`popfix.py`) that closes the pop-up before the next click. No check was loosened beyond that.
 - One screenshot of the Punjabi pop-up at 390 px was viewed: Gurmukhi and layout looked correct.
 
@@ -71,7 +73,7 @@ Only tests actually run on the final package are listed. Browser tests were run 
 
 **E. Needs human verification (pending):** answer keys, explanations and page references against the book; the 166 worked calculations and the three simulation outcomes; the 566 PDF-import questions; the Hindi read-through; **the Punjabi translation and the new Trainer instructions in Hindi and Punjabi, which no native reader has reviewed.**
 
-**Changes by version:** v2.7.1 page meta description; v2.7.2 manifest description; v2.7.3 pop-up and Trainer how-to box; v2.7.4 Trainer “How to use” button and credit line.
+**Changes by version:** v2.7.1 page meta description; v2.7.2 manifest description; v2.7.3 pop-up and Trainer how-to box; v2.7.4 Trainer “How to use” button and credit line; v2.7.5 two question corrections.
 
 ## Changes made in v2.7.0 (Punjabi)
 - Added Punjabi for all 1,668 questions and all fixed text. Not reviewed by a native Punjabi reader; not checked by anyone other than the automated structural tests below.

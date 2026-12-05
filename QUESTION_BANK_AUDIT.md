@@ -1,4 +1,4 @@
-# Question Bank Audit – MY BUSINESS QUIZ v2.7.4 (05 Dec 2026)
+# Question Bank Audit – MY BUSINESS QUIZ v2.7.5 (05 Dec 2026)
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
 
@@ -263,7 +263,7 @@ No genuine error was found in any calculation, answer option, answer index or ex
 | S20 Case Studies | 20 |
 | **Total** | **1,668** |
 
-## 16. PWA package check (v2.7.4)
+## 16. PWA package check (v2.7.5)
 - `manifest.json` parses; it has name, short name, start URL `./index.html`, scope `./`, display `standalone`, theme `#0f766e`, background `#f1f5f7`, and three icons that all exist (192 and 512 PNG, SVG). Icon purpose is `any`.
 - `index.html` links `manifest.json`, `icon.svg` and `icon-192.png` (apple-touch icon); the theme colour matches the manifest. `sw.js` caches `./`, `index.html` as required, and the manifest and four icons as optional. All names exist in the folder. No external URL is loaded by the app.
 - Not checked against the book or a real device: see section 13 and `TEST_REPORT.md`.
@@ -274,7 +274,7 @@ No genuine error was found in any calculation, answer option, answer index or ex
 - Same design in all three (teal background, white two-panel card with a divider, ₹ on the left, amber tick badge on the right), confirmed by viewing the SVG rendered beside both PNGs. Two minor differences, left unchanged: the SVG has rounded corners while the PNGs are full-square (launchers apply their own mask), and the ₹ in the SVG is a text glyph, so its shape depends on the device font. No icon was created or changed.
 
 ## 17. Cross-document consistency (README, this audit, TEST_REPORT)
-Checked: name and version 2.7.4 (service worker `2.7.4`); 1,668 questions; 1,235 chapter-mapped across 41 chapters (669 page-checked + 566 PDF-imported); 433 additional; 23 subjects; Final Assessment 50 separate; Diagnosis 15 separate; the ₹6,000 emergency treatment (README, this audit and the in-app text now describe the same logic); icon filenames; browser, offline and mobile testing status (desktop Chrome only, real devices not tested); pending human verification. The only discrepancy found was the README's emergency-payment line, now corrected. The in-app option label, which used to say “as in the book”, was reworded in v2.4.3 to “default assumption”; the book (p. 311) says only “a family illness or a repair”, and its sample outcomes and score sheet treat the amount as cash only, which is why it is the default. Older "What was new" notes keep their own version numbers on purpose.
+Checked: name and version 2.7.5 (service worker `2.7.5`); 1,668 questions; 1,235 chapter-mapped across 41 chapters (669 page-checked + 566 PDF-imported); 433 additional; 23 subjects; Final Assessment 50 separate; Diagnosis 15 separate; the ₹6,000 emergency treatment (README, this audit and the in-app text now describe the same logic); icon filenames; browser, offline and mobile testing status (desktop Chrome only, real devices not tested); pending human verification. The only discrepancy found was the README's emergency-payment line, now corrected. The in-app option label, which used to say “as in the book”, was reworded in v2.4.3 to “default assumption”; the book (p. 311) says only “a family illness or a repair”, and its sample outcomes and score sheet treat the amount as cash only, which is why it is the default. Older "What was new" notes keep their own version numbers on purpose.
 
 ## 18. Question Bank PDF import (v2.6.0)
 Source: `My_Business_My_Future_Complete_Question_Bank.pdf` (429 pages; 41 chapters × 15 = **615** questions, each with English and Hindi, four options, a key and an explanation).
@@ -323,3 +323,28 @@ Two interface additions only: a pop-up that shows the correct answer after a wro
 
 ## 23. Changes in v2.7.4
 Interface text only: an “ℹ How to use” button on the running Trainer screen, and the credit line now naming Anil Sharma as Former General Manager, Central Bank of India (English, Hindi, Punjabi). The question bank, answers, explanations, calculations and existing translations are unchanged.
+
+## 24. Verification of the 566 imported questions against the Final Edition (v2.7.5)
+
+**What was and was not possible.** You asked for every one of the 566 questions to be checked against “My Business, My Future – Final Edition (8)”. **That file was not in the session** (only the earlier “Soft Copy” PDF and the Question Bank PDF were). Its page numbers differ from the Soft Copy (for example the nine-box passage is printed page 8 in the Soft Copy, not page 19). So **the question-wise verification against the Final Edition was NOT performed**, and no question is reported as “verified against the latest book”.
+
+**Done**
+| Item | Result |
+|---|---|
+| Correction 1, QB02-10 (Chapter 2) | Replaced as instructed, English, Hindi, Punjabi; correct letter C in all three; level changed from Hard to Medium (it is now a direct recognition question) |
+| Correction 2, QB33-05 (Chapter 33) | Option D now lists all three conditions; the other options are unchanged; correct letter D in all three. **Interpretation to confirm:** the Soft Copy text joins the three conditions with “or”, so they are written as “if any one of these happens”. If the Final Edition requires all three together, the wording must change |
+| Count and IDs | 566 imported, 1,668 in all, 0 duplicate IDs, no ID or chapter changed |
+| Numerical recomputation (independent, by script, not from the answer keys) of 15 figure answers in imported questions: QB03-14, QB04-09, QB06-15, QB07-15, QB13-09 (three figures), QB13-13, QB14-15 (three figures), QB15-06, QB20-08, QB32-15, QB38-10 | All matched the stated answers (rounded as stated). This covers only those items; the other imported numeric questions were not recomputed in this round |
+| Rules cross-read against the **Soft Copy** (an earlier edition): SMA-0 1–30, SMA-1 31–60, SMA-2 61–90 days; term-loan NPA after 90 days; agricultural loans by crop season (two seasons short-duration, one long-duration); CC/OD out-of-order conditions | The Soft Copy text agrees with QB33-02, QB33-03, QB33-08, QB33-15 and QB33-05. This is **not** verification against the Final Edition |
+
+**Your categories 1–8**
+1. Verified correct against the Final Edition: **none could be reported** (file unavailable).
+2. Incorrect answer keys found: QB02-10 (defective question, replaced). No other found, but not checked against the Final Edition.
+3. Incorrect explanations: QB33-05 (incomplete, revised).
+4. More than one possible correct answer: none found beyond the two above, not checked against the Final Edition.
+5. Numerical errors: none found in the 15 recomputed items above.
+6. Wording improvement: QB02-10 and QB33-05 only.
+7. Needs external regulatory verification (flagged, not changed): QB17-11 (MSME size limits), QB17-13 (FSSAI threshold from 1 April 2026), QB17-14 (PM SVANidhi loan steps), QB19-14 (RBI Ombudsman scope), QB33-03 and QB33-15 (NPA norms and crop-season declaration), QB17-05 (PMEGP finance). The questions themselves say to confirm current terms.
+8. Hindi or Punjabi correction: QB02-10 and QB33-05 only (written new in both). The rest of the Hindi and Punjabi is unreviewed by a native reader.
+
+**To complete the job** please upload “My_Business_My_Future_Final_Edition(8).pdf”. I will then check all 566 against it page by page and report each finding in the categories above.
