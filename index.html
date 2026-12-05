@@ -1047,6 +1047,28 @@ Object.assign(UI.hi, {
   simL: { profitCash: 'कुल लाभ {p} रहा, पर नकद {c} बदला। लाभ और नकद एक नहीं हैं: स्टॉक, देनदार, आहरण, ऋण की अदायगी और उपकरण पर खर्च से नकद लाभ से अलग तरह बदलता है।', stock: 'खराबी से आपके {n} पैकेट ({v}) बर्बाद हुए और {s} पैकेट बिना बिके बचे हैं। उतना ही बनाएँ और खरीदें जितना बिक सके।', credit: 'दुकानों पर आपके {d} बाकी हैं। उधार बिक्री से बिक्री और लाभ बढ़ते हैं, पर नकद 60 दिन बाद आता है।', borrow: 'आपको साहूकार से उधार लेना पड़ा और ₹1,000 फ़ीस देनी पड़ी। उधार की योजना पहले बनाएँ और आपातकालीन निधि रखें।', reserve: 'महीना {m} में आपका नकद चुनी हुई सुरक्षित राशि {r} से नीचे चला गया। अचानक खर्च के लिए आपातकालीन निधि ज़रूरी है।', reserveOk: 'आपने हर महीने नकद अपनी सुरक्षित राशि से ऊपर रखा। आपातकालीन निधि इसी के लिए होती है।', records: 'अनुमान से नहीं, रिकॉर्ड से फ़ैसला करें: हर महीने तय करने से पहले देखें कि क्या बिका, क्या खर्च हुआ और क्या वसूलना बाकी है।', loss: 'व्यवसाय को हानि हुई। बिके पैकेटों की संख्या के अनुसार कीमत, सामग्री लागत, किराया और प्रचार खर्च जाँचें।' }
 });
 
+/* Ask the Book – screen text (English, Hindi) */
+Object.assign(UI.en, {
+  askTile: 'Ask the Book', askD: 'Type a question, read or listen to the answer',
+  askTitle: 'Ask the Book', askPlaceholder: 'Type your question, for example: What is working capital?', askBtn: 'Ask',
+  askNote: 'This works offline. It finds the closest answers in the questions, explanations, formulas and guide already inside this app, and can read them aloud. It does not write new answers. If your question is not covered, it will say so. Answers from the extra practice questions are not page-checked against the book.',
+  askTry: 'Try asking:', askExamples: ['What is working capital?', 'When is a cash credit account out of order?', 'What is DSCR?', 'What is flat interest?'],
+  askNone: 'I could not find this in the material inside the app. Try different or fewer words, or use the chapter quizzes and the Formulas box.',
+  askAnswer: 'Answer', askQuestion: 'From the question', askExplain: 'Explanation', askFrom: 'From', askChapter: 'Chapter',
+  askListen: '🔊 Listen', askListenAll: '🔊 Listen to all answers', askFormula: 'Formula', askRule: 'Rule', askGuide: 'App guide',
+  askUnchecked: 'extra practice question – not page-checked against the book', askResults: 'Closest matches', askEmpty: 'Please type a question first.'
+});
+Object.assign(UI.hi, {
+  askTile: 'पुस्तक से पूछें', askD: 'प्रश्न लिखें, उत्तर पढ़ें या सुनें',
+  askTitle: 'पुस्तक से पूछें', askPlaceholder: 'अपना प्रश्न लिखें, जैसे: कार्यशील पूँजी क्या है?', askBtn: 'पूछें',
+  askNote: 'यह बिना इंटरनेट के चलता है। यह ऐप के भीतर मौजूद प्रश्नों, स्पष्टीकरणों, सूत्रों और गाइड में से सबसे नज़दीकी उत्तर ढूँढता है और उन्हें बोलकर सुना सकता है। यह नए उत्तर नहीं लिखता। यदि आपका प्रश्न इसमें नहीं है तो यह बता देगा। अतिरिक्त अभ्यास प्रश्नों के उत्तर पुस्तक के पृष्ठों से जाँचे नहीं गए हैं।',
+  askTry: 'ऐसे पूछकर देखें:', askExamples: ['कार्यशील पूँजी क्या है?', 'DSCR क्या है?', 'फ्लैट ब्याज क्या है?', 'सकल लाभ कैसे निकालते हैं?'],
+  askNone: 'ऐप के भीतर की सामग्री में यह नहीं मिला। अलग या कम शब्द आज़माएँ, या अध्याय क्विज़ और सूत्र बॉक्स देखें।',
+  askAnswer: 'उत्तर', askQuestion: 'प्रश्न से', askExplain: 'स्पष्टीकरण', askFrom: 'स्रोत', askChapter: 'अध्याय',
+  askListen: '🔊 सुनें', askListenAll: '🔊 सभी उत्तर सुनें', askFormula: 'सूत्र', askRule: 'नियम', askGuide: 'ऐप गाइड',
+  askUnchecked: 'अतिरिक्त अभ्यास प्रश्न – पुस्तक के पृष्ठ से जाँचा नहीं गया', askResults: 'सबसे नज़दीकी उत्तर', askEmpty: 'कृपया पहले प्रश्न लिखें।'
+});
+
 /* ===================== PART 3D – BOOK CHAPTER QUESTIONS (chapters 1–3; chapters 4–41 are in the other 02c-ch files) =====================
    Every question carries: chNo/partNo, pg = printed page number in "My Business, My Future" (first edition, Dec 2026),
    kw = a short phrase that appears on that page (used by the offline audit to check the page reference). */
@@ -6419,6 +6441,7 @@ SCREENS.home = function () {
     <button class="tile" data-act="progress"><span class="ic">📊</span><span><b>${T('myProgress')}</b></span></button>
     <button class="tile" data-act="formulas"><span class="ic">📐</span><span><b>${T('formulas')}</b></span></button>
     <button class="tile" data-act="guide"><span class="ic">📖</span><span><b>${T('guideTile')}</b><small>${T('guideD')}</small></span></button>
+    <button class="tile" data-act="ask"><span class="ic">🔎</span><span><b>${T('askTile')}</b><small>${T('askD')}</small></span></button>
     <button class="tile" data-act="help"><span class="ic">❓</span><span><b>${T('instructions')}</b></span></button>
     <button class="tile" data-act="trainer"><span class="ic">🎓</span><span><b>${T('trainerMode')}</b></span></button>
     <button class="tile" data-act="diag"><span class="ic">🩺</span><span><b>${T('diagShort')}</b><small>${T('diagD')}</small></span></button>
@@ -7606,6 +7629,18 @@ UI.pa = {
   guideIntro: 'ਪੂਰੀ ਗਾਈਡ ਸੁਣਨ ਲਈ “ਇਹ ਪੰਨਾ ਸੁਣੋ” ਛੂਹੋ, ਜਾਂ ਕਿਸੇ ਵੀ ਸਿਰਲੇਖ ਹੇਠਾਂ “ਇਹ ਭਾਗ ਸੁਣੋ” ਛੂਹੋ। ਤੁਸੀਂ ਕਦੇ ਵੀ ਰੋਕ, ਦੁਹਰਾ ਜਾਂ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।',
   guideSec: '🔊 ਇਹ ਭਾਗ ਸੁਣੋ', guideMenuTip: 'ਆਵਾਜ਼ ਕੰਮ ਨਹੀਂ ਕਰ ਰਹੀ? ਇਸ ਗਾਈਡ ਦਾ ਆਖ਼ਰੀ ਭਾਗ ਵੇਖੋ।', guideSpeak: 'ਐਪ ਗਾਈਡ', modalListen: '🔊 ਸੁਣੋ'
 };
+
+/* Ask the Book – screen text (Punjabi) */
+Object.assign(UI.pa, {
+  askTile: 'ਕਿਤਾਬ ਤੋਂ ਪੁੱਛੋ', askD: 'ਸਵਾਲ ਲਿਖੋ, ਜਵਾਬ ਪੜ੍ਹੋ ਜਾਂ ਸੁਣੋ',
+  askTitle: 'ਕਿਤਾਬ ਤੋਂ ਪੁੱਛੋ', askPlaceholder: 'ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ, ਜਿਵੇਂ: ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਕੀ ਹੈ?', askBtn: 'ਪੁੱਛੋ',
+  askNote: 'ਇਹ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਦੇ ਚੱਲਦਾ ਹੈ। ਇਹ ਐਪ ਵਿੱਚ ਮੌਜੂਦ ਸਵਾਲਾਂ, ਵਿਆਖਿਆਵਾਂ, ਫਾਰਮੂਲਿਆਂ ਅਤੇ ਗਾਈਡ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਨੇੜਲੇ ਜਵਾਬ ਲੱਭਦਾ ਹੈ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਬੋਲ ਕੇ ਸੁਣਾ ਸਕਦਾ ਹੈ। ਇਹ ਨਵੇਂ ਜਵਾਬ ਨਹੀਂ ਲਿਖਦਾ। ਜੇ ਤੁਹਾਡਾ ਸਵਾਲ ਇਸ ਵਿੱਚ ਨਹੀਂ ਹੈ ਤਾਂ ਇਹ ਦੱਸ ਦੇਵੇਗਾ। ਵਾਧੂ ਅਭਿਆਸ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਕਿਤਾਬ ਦੇ ਪੰਨਿਆਂ ਨਾਲ ਜਾਂਚੇ ਨਹੀਂ ਗਏ।',
+  askTry: 'ਇਸ ਤਰ੍ਹਾਂ ਪੁੱਛ ਕੇ ਵੇਖੋ:', askExamples: ['ਕਾਰਜਸ਼ੀਲ ਪੂੰਜੀ ਕੀ ਹੈ?', 'DSCR ਕੀ ਹੈ?', 'ਫਲੈਟ ਵਿਆਜ ਕੀ ਹੈ?', 'ਕੁੱਲ ਮੁਨਾਫ਼ਾ ਕਿਵੇਂ ਕੱਢਦੇ ਹਨ?'],
+  askNone: 'ਐਪ ਦੇ ਅੰਦਰਲੀ ਸਮੱਗਰੀ ਵਿੱਚ ਇਹ ਨਹੀਂ ਮਿਲਿਆ। ਵੱਖਰੇ ਜਾਂ ਘੱਟ ਸ਼ਬਦ ਅਜ਼ਮਾਓ, ਜਾਂ ਅਧਿਆਏ ਕੁਇਜ਼ ਅਤੇ ਫਾਰਮੂਲਾ ਬਾਕਸ ਵੇਖੋ।',
+  askAnswer: 'ਜਵਾਬ', askQuestion: 'ਸਵਾਲ ਤੋਂ', askExplain: 'ਵਿਆਖਿਆ', askFrom: 'ਸਰੋਤ', askChapter: 'ਅਧਿਆਏ',
+  askListen: '🔊 ਸੁਣੋ', askListenAll: '🔊 ਸਾਰੇ ਜਵਾਬ ਸੁਣੋ', askFormula: 'ਫਾਰਮੂਲਾ', askRule: 'ਨਿਯਮ', askGuide: 'ਐਪ ਗਾਈਡ',
+  askUnchecked: 'ਵਾਧੂ ਅਭਿਆਸ ਸਵਾਲ – ਕਿਤਾਬ ਦੇ ਪੰਨੇ ਨਾਲ ਜਾਂਚਿਆ ਨਹੀਂ ਗਿਆ', askResults: 'ਸਭ ਤੋਂ ਨੇੜਲੇ ਜਵਾਬ', askEmpty: 'ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਸਵਾਲ ਲਿਖੋ।'
+});
 /* ===================== PUNJABI (ਪੰਜਾਬੀ) – fixed texts (subjects, sections, formulas, rules, badges, challenges, chapters, guide, Final Assessment) =====================
    PA_LIST[root] = Punjabi strings in the SAME order as the unique English strings found by walking that root (see paWalk). The length is checked; a mismatch leaves that root in English. */
 const PA_LIST = {};
@@ -8169,6 +8204,122 @@ const PA_DIAG = {
 
 /* Gamification level names (LEVELS) in Punjabi */
 ['ਸ਼ੁਰੂਆਤੀ', 'ਸਿੱਖਣ ਵਾਲਾ', 'ਬਿਜ਼ਨਸ ਐਕਸਪਲੋਰਰ', 'ਬਿਜ਼ਨਸ ਚੈਂਪੀਅਨ', 'ਬਿਜ਼ਨਸ ਐਕਸਪਰਟ'].forEach((n, i) => { if (LEVELS[i]) LEVELS[i].name.pa = n; });
+
+/* ===================== ASK THE BOOK (offline) =====================
+   Not a generative AI. It searches the app's own material (practice questions with their correct answers and explanations,
+   formulas, rules and the App Guide) in the language the learner types, shows the closest matches and can read them aloud with the
+   device voice. If nothing matches well it says so; it never invents an answer. Works offline. */
+
+const ASK_STOP = {
+  en: new Set('what is the a an of to in and or for on how why when does do can i my it by with are be as at from that this which should shall will you your we our me about tell explain meaning define mean'.split(' ')),
+  hi: new Set('क्या है हैं का की के में से को और या कब कैसे क्यों कि यह वह एक पर था थी हो होता होती करें करना कर बताइए बताएं'.split(' ')),
+  pa: new Set('ਕੀ ਹੈ ਹਨ ਦਾ ਦੀ ਦੇ ਵਿੱਚ ਤੋਂ ਨੂੰ ਅਤੇ ਜਾਂ ਕਦੋਂ ਕਿਵੇਂ ਕਿਉਂ ਇਹ ਉਹ ਇੱਕ ਤੇ ਸੀ ਹੋ ਕਰੋ ਕਰਨਾ ਦੱਸੋ'.split(' '))
+};
+function askLang(s) { return /[਀-੿]/.test(s) ? 'pa' : /[ऀ-ॿ]/.test(s) ? 'hi' : 'en'; }
+function askStem(w, lang) { return lang === 'en' && w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w; }
+function askTok(s, lang) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0A3C\u093C]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').split(' ')
+    .filter(w => w && (w.length > 1 || /\d/.test(w)) && !ASK_STOP[lang].has(w)).map(w => askStem(w, lang));
+}
+const ASK = { idx: {} };
+function askDocs(lang) {
+  if (ASK.idx[lang]) return ASK.idx[lang];
+  const docs = [];
+  const add = (d, text) => { const toks = askTok(text, lang); if (!toks.length) return; d.toks = toks; d.tf = {}; toks.forEach(t => { d.tf[t] = (d.tf[t] || 0) + 1; }); docs.push(d); };
+  BANK.forEach(q => {
+    const qs = q.q && q.q[lang], es = q.e && q.e[lang];
+    if (typeof qs !== 'string' || typeof es !== 'string' || !es || !q.o) return;
+    const os = q.o[lang]; if (!os || typeof os[q.a] !== 'string') return;
+    add({ kind: 'q', id: q.id, q }, qs + ' ' + qs + ' ' + os[q.a] + ' ' + es);
+  });
+  FORMULAS.forEach((f, i) => { const n = f[0][lang], x = f[1][lang]; if (n && x) add({ kind: 'f', i }, n + ' ' + n + ' ' + n + ' ' + x); });
+  RULES.forEach((r, i) => { const x = r[lang]; if (x) add({ kind: 'r', i }, x); });
+  GUIDE.forEach((g, i) => { const t = g.t[lang], s = g.s[lang]; if (t && s) add({ kind: 'g', i }, t + ' ' + t + ' ' + s.join(' ')); });
+  const N = docs.length, df = {}; docs.forEach(d => Object.keys(d.tf).forEach(t => { df[t] = (df[t] || 0) + 1; }));
+  docs.forEach(d => { d.len = d.toks.length; });
+  ASK.idx[lang] = { docs, df, N, avg: docs.reduce((a, d) => a + d.len, 0) / (N || 1) };
+  return ASK.idx[lang];
+}
+function askSearch(query, max) {
+  const lang = askLang(query), I = askDocs(lang), qt = Array.from(new Set(askTok(query, lang)));
+  if (!qt.length) return { lang, hits: [] };
+  const hits = [];
+  I.docs.forEach(d => {
+    let sc = 0, matched = 0;
+    qt.forEach(t => {
+      let tf = d.tf[t], w = 1;
+      if (!tf && t.length >= 4) { const k = Object.keys(d.tf).find(x => x.length >= 4 && (x.indexOf(t) === 0 || t.indexOf(x) === 0)); if (k) { tf = d.tf[k]; w = 0.7; } }
+      if (!tf) return; matched++;
+      const idf = Math.log(1 + (I.N - (I.df[t] || 1) + 0.5) / ((I.df[t] || 1) + 0.5));
+      sc += w * idf * (tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * d.len / I.avg));
+    });
+    if (matched && matched >= Math.ceil(qt.length * 0.6)) hits.push({ d, sc: sc * (0.5 + 0.5 * matched / qt.length) });
+  });
+  hits.sort((a, b) => b.sc - a.sc);
+  const out = [], seen = new Set();
+  for (const h of hits) {
+    const key = h.d.kind === 'q' ? (h.d.q.e.en || '').slice(0, 60) : h.d.kind + h.d.i;
+    if (seen.has(key)) continue; seen.add(key); out.push(h);
+    if (out.length >= (max || 3)) break;
+  }
+  if (out.length && out[0].sc < 1.2) return { lang, hits: [] };
+  return { lang, hits: out };
+}
+/* what to show and speak for one hit, in the learner's current language (English if a translation is missing) */
+function askCard(h) {
+  const L = store.lang, d = h.d, pick = o => (o && o[L]) || (o && o.en) || '';
+  if (d.kind === 'q') {
+    const q = d.q, os = q.o[L] || q.o.en, ch = CHAPTERS.find(c => c.no === q.chNo);
+    const ans = q.type === 'match' ? '' : os[q.a];
+    const from = (ch ? T('askChapter') + ' ' + ch.no + ': ' + X(ch.name) : X(SUBJECTS.find(s => s.id === q.subject).name)) + ' · ' + q.id;
+    return { from, unchecked: q.imp === 'QB', q: pick(q.q), a: ans, e: pick(q.e), kind: 'q' };
+  }
+  if (d.kind === 'f') { const f = FORMULAS[d.i]; return { from: T('askFormula'), title: pick(f[0]), a: pick(f[1]), kind: 'f' }; }
+  if (d.kind === 'r') return { from: T('askRule'), a: pick(RULES[d.i]), kind: 'r' };
+  const g = GUIDE[d.i]; return { from: T('askGuide'), title: pick(g.t), a: (g.s[L] || g.s.en).join(' '), kind: 'g' };
+}
+function askSpeech(c) {
+  const parts = [];
+  if (c.title) parts.push(c.title);
+  if (c.kind === 'q') { parts.push(c.q); if (c.a) parts.push(T('askAnswer') + ': ' + c.a); if (c.e) parts.push(c.e); }
+  else parts.push(c.a);
+  return parts;
+}
+SCREENS.ask = function () {
+  const A = S.ask || { q: '', cards: null }, ex = T('askExamples').map(x => `<button class="chip" data-act="askEx" data-q="${esc(x)}" type="button">${esc(x)}</button>`).join(' ');
+  let body = '';
+  if (A.cards && A.cards.length) {
+    body = `<div class="row noprint" style="justify-content:space-between;margin:10px 0"><h3 style="margin:0">${T('askResults')}</h3><button class="btn sm pri" data-act="askListenAll">${T('askListenAll')}</button></div>` +
+      A.cards.map((c, i) => `<div class="card askcard"><div class="hint">${esc(T('askFrom'))}: ${esc(c.from)}${c.unchecked ? ' · <i>' + esc(T('askUnchecked')) + '</i>' : ''}</div>
+        ${c.title ? `<h3 style="margin:6px 0">${esc(c.title)}</h3>` : ''}
+        ${c.kind === 'q' ? `<p style="margin:6px 0"><b>${esc(T('askQuestion'))}:</b> ${esc(c.q)}</p>` : ''}
+        <div class="expl" style="border-left-color:var(--okln);background:var(--okbg)">${c.kind === 'q' ? `<b>${esc(T('askAnswer'))}:</b> ` : ''}${esc(c.a)}</div>
+        ${c.e ? `<div class="expl"><b>${esc(T('askExplain'))}:</b> ${esc(c.e)}</div>` : ''}
+        <div class="row noprint" style="margin-top:8px"><button class="btn sm pri" data-act="askListen" data-i="${i}">${T('askListen')}</button><button class="btn sm ghost" data-act="ttsStop">${T('pvStop')}</button></div></div>`).join('');
+  } else if (A.cards) body = `<div class="note" role="status">${esc(T('askNone'))}</div>`;
+  return `<button class="btn ghost sm noprint" data-act="home">${T('back')}</button><h2 style="margin-top:12px">🔎 ${T('askTitle')}</h2>
+  <div class="note">${T('askNote')}</div>
+  <div class="card noprint"><label for="askQ" class="hint">${T('askTitle')}</label>
+    <div class="row" style="margin-top:6px;flex-wrap:nowrap"><input id="askQ" type="text" value="${esc(A.q)}" placeholder="${esc(T('askPlaceholder'))}" autocomplete="off" enterkeyhint="search" style="flex:1;min-width:0;padding:10px;font-size:1rem;border:1px solid var(--line);border-radius:10px"><button class="btn pri" data-act="askGo">${T('askBtn')}</button></div>
+    <p class="hint" style="margin:10px 0 4px">${T('askTry')}</p><div class="row">${ex}</div></div>
+  <div id="askOut" aria-live="polite">${body}</div>`;
+};
+function askRun(q) {
+  q = (q || '').trim();
+  if (!q) { toast(T('askEmpty')); return; }
+  stopSpeak();
+  const r = askSearch(q, 3);
+  S.ask = { q, lang: r.lang, cards: r.hits.map(askCard) };
+  render();
+}
+Object.assign(ACT, {
+  ask() { S.ask = S.ask || { q: '', cards: null }; go('ask'); },
+  askGo() { const i = $('askQ'); askRun(i ? i.value : ''); },
+  askEx(b) { askRun(b.dataset.q); },
+  askListen(b) { const c = S.ask && S.ask.cards[+b.dataset.i]; if (c) speakList(askSpeech(c), store.lang); },
+  askListenAll() { const parts = []; (S.ask && S.ask.cards || []).forEach(c => askSpeech(c).forEach(p => parts.push(p))); if (parts.length) speakList(parts, store.lang); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'askQ') { e.preventDefault(); ACT.askGo(); } });
 
 /* ---- start-up and PWA update notice ---- */
 loadStore(); if (!LANGS[store.lang]) store.lang = 'en';

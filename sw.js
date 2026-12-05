@@ -1,7 +1,7 @@
 /* Service worker for MY BUSINESS QUIZ – keep this file in the same folder as index.html.
    IMPORTANT: whenever index.html or any other file changes, change the VERSION below.
    A new version makes phones download the new files and show "A new version is available". */
-const VERSION = '2.7.5';
+const VERSION = '2.7.6';
 const PREFIX = 'mybusinessquiz-';
 const CACHE = PREFIX + 'v' + VERSION;
 const CORE = ['./', './index.html'];                                                  /* must be cached, or installation fails and is retried */

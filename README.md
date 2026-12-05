@@ -10,6 +10,7 @@ Developed by Anil Sharma, Former General Manager, Central Bank of India · anilr
 - **Business Diagnosis:** 15 original warning-sign situations (assumed figures, not from the book).
 - **Business Simulation:** three months of running a snack-packet unit, with an optional protected cash reserve.
 - Formula reference, explanations after every answer, scorecards, badges, Trainer Mode, printable and text reports.
+- **Ask the Book (new in 2.7.6):** a home-screen tile where a learner types a question in English, Hindi or Punjabi and gets the closest answers from the material already inside the app, which they can listen to. See “What is new in version 2.7.6” for what it is and is not.
 - **Voice on every screen:** a “Listen to this page” button (with Pause and Stop) at the top of every screen reads the menu and its contents aloud in the chosen language; the Formulas box has its own Listen button; quizzes read the question and options, and read the explanation after you answer; you can also speak your answer.
 - **App Guide – Listen & Learn:** a separate menu on the home screen with a 13-section, step-by-step guide in English, Hindi and Punjabi. Each section has its own Listen button, and “Listen to this page” reads the whole guide.
 
@@ -40,7 +41,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.7.5`) to a new number, for example `2.7.6`.
+2. In `sw.js` change `const VERSION` (now `2.7.6`) to a new number, for example `2.7.7`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -48,6 +49,12 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
+
+## What is new in version 2.7.6 (Ask the Book)
+- **Ask the Book:** a new tile on the home screen. The learner types a question (English, Hindi or Punjabi; the answer is shown in the language chosen in the app). The app shows up to three closest matches, each with the answer, the explanation and where it came from (chapter and question ID, a formula, a rule or the App Guide). Each answer has a **Listen** button, and there is a **Listen to all answers** button and the usual Pause/Stop. Speech uses the device voice (Punjabi: `pa-IN`).
+- **What it is:** an offline search over the app's own content: the 1,668 questions with their correct answers and explanations, the formulas, the rules and the App Guide. It works with no internet and costs nothing. **It is not a generative AI and does not write new answers.** If nothing matches well it says so instead of guessing. The book's full text is not inside the app, so it can only answer from what the questions and notes already say; a definition may come back as the explanation of a related question. Answers from the extra practice questions are labelled as not page-checked against the book.
+- A real chatbot would need internet and a paid key, which does not fit this app's offline, no-server design; that was your choice when we discussed it.
+- The Hindi and Punjabi screen text for this feature is my own and is not reviewed by a native reader. Service worker v2.7.6, because `index.html` changed. No question, answer, calculation, design or icon changed.
 
 ## What is new in version 2.7.5 (two question corrections)
 - **QB02-10 (Chapter 2)** replaced: “Which of the following is one of the nine boxes on the one-page business sheet?” Correct answer C, Main risks (the old question had no valid answer).
