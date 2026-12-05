@@ -2,7 +2,7 @@
 
 An interactive, three-language (English / हिन्दी / ਪੰਜਾਬੀ) learning companion to the book *My Business, My Future*. It is a single-file web app (`index.html`) that works in the browser, can be installed on a phone, and works offline after the first online visit. No login, no server, no external libraries.
 
-Developed by Anil Sharma · anilrajhor@gmail.com
+Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
 
 ## Main features
 - 1,668 practice questions in 23 subjects: 1,235 chapter-mapped questions across all 41 book chapters (669 checked against book pages, plus 566 from the Question Bank PDF that are **not** page-checked) and 433 additional practice questions (business mathematics, accounting, practical situations, digital safety, SHG enterprises and case studies). Quick, subject-wise, chapter-wise, daily, mistake-review and special-challenge quizzes; bookmarks and a revision list.
@@ -40,7 +40,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.7.3`) to a new number, for example `2.7.4`.
+2. In `sw.js` change `const VERSION` (now `2.7.4`) to a new number, for example `2.7.5`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -48,6 +48,11 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
+
+## What is new in version 2.7.4 (Trainer how-to button and credit line)
+- **Trainer Mode:** besides the “How a trainer uses this” box on the Trainer setup screen (added in 2.7.3), the question screen of a running Trainer session now has an **ℹ How to use** button that opens the same seven steps in a pop-up (English, Hindi, Punjabi; Listen and Close buttons).
+- **Credit line:** the footer, the text report and the documents now read “Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com” (Hindi and Punjabi versions in the app). The Hindi and Punjabi wording of the new title and button is my own and is not reviewed by a native reader.
+- Service worker v2.7.4, because `index.html` changed. No question, answer, calculation, design or icon changed.
 
 ## What is new in version 2.7.3 (wrong-answer pop-up and Trainer how-to)
 - **Wrong-answer pop-up:** when a learner picks a wrong answer, a pop-up now opens at once showing what they chose, the **correct answer** (with its letter, or the correct pairs for matching questions) and the explanation. It has a Listen button and a Close button, and also closes when you tap outside it. It works in English, Hindi and Punjabi, and in the Final Assessment. Marks, points, the revision list and scorecards are unchanged: a wrong answer still scores 0. After closing, the red result box and the “View Correct Answer” button are still on the screen as before.
