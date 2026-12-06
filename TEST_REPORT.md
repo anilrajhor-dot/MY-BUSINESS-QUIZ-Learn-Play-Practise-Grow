@@ -1,4 +1,4 @@
-# Test Report – MY BUSINESS QUIZ v2.7.8 (05 Dec 2026)
+# Test Report – MY BUSINESS QUIZ v2.7.10 (05 Dec 2026)
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
 
@@ -47,12 +47,12 @@ Only tests actually run on the final package are listed. Browser tests were run 
 | test-scorecard.py | ALL PASSED |
 | test-voice.py (new in v2.5.0) | ALL PASSED (speech requests recorded with a stand-in speech engine; no audio was produced or heard) |
 | test-mobile.py (new) | ALL PASSED (narrow-screen overflow; Final retake in English and Hindi) |
-| test-sw.py | ALL PASSED (also checks saved data survives an update; re-run on v2.7.8) |
+| test-sw.py | ALL PASSED (also checks saved data survives an update; re-run on v2.7.10) |
 | test-offline.py | Passed |
 
-## Release-readiness summary for v2.7.8 (final package)
+## Release-readiness summary for v2.7.10 (final package)
 
-**What changed in v2.7.8:** “Ask the Book” search made stricter again (`index.html`) and `sw.js` `VERSION` 2.7.8 (v2.7.7 was the first fix). A learner asked “what is fixed expenses” and was shown an unrelated drawings answer; that is fixed (see below). Every suite was re-run on this package and passed (test-engine 1,668 validated; final 783; diag 380; sim 60,337; pa; popup; UI 1–3; scorecard; mobile; voice; sw; offline; nverify; bookcheck).
+**What changed in v2.7.10:** “Ask the Book” switched off (tile removed, action disabled) in `index.html`, and `sw.js` `VERSION` 2.7.10. Three earlier search fixes (v2.7.7–v2.7.9) did not make its answers reliable. A learner asked “what is fixed expenses” and was shown an unrelated drawings answer; that is fixed (see below). Every suite was re-run on this package and passed (test-engine 1,668 validated; final 783; diag 380; sim 60,337; pa; popup; UI 1–3; scorecard; mobile; voice; sw; offline; nverify; bookcheck).
 **New test-ask.py (passed):** with the network switched off, 12 example questions (4 each in English, Hindi, Punjabi) each return at least one answer; the cash-credit answer mentions 90 days and names its source ID; Listen speaks in the chosen language (Punjabi `pa-IN`, Gurmukhi text); an English question on the Hindi screen is answered in Hindi; two out-of-scope questions return “could not find” with no invented answer; an empty question does nothing; imported questions are labelled not page-checked; the page voice bar is present; no sideways overflow at 390 px in all three languages; no page errors. One screenshot of the Punjabi screen was viewed.
 **Limits of Ask the Book (not tested or not claimed):** answer relevance was spot-checked on about 20 sample questions only. Short definitional questions can return a related question's explanation instead of a clean definition, and some wording variants return nothing. There is no measure of overall accuracy. It is a search, not a generative AI. Real-phone use, real voices and the quality of the new Hindi and Punjabi screen text are NOT TESTED / unreviewed.
 
@@ -65,7 +65,7 @@ Only tests actually run on the final package are listed. Browser tests were run 
 - test-engine (1,668 validated, 0 removed; Hindi key parity covers the new keys), test-final (783), test-diag (380), test-sim (60,337).
 - test-pa (1,668 of 1,668 Punjabi; static text; `pa-IN` requested).
 - **test-popup (new):** in English, Hindi and Punjabi a wrong answer opens the pop-up showing the correct letter and text, what was selected and the explanation; Close and tapping outside close it; a right answer opens no pop-up; a wrong answer still scores 0; matching questions list the correct pairs; no sideways overflow at 390 px with the pop-up open; the Trainer how-to box shows its heading and 7 steps in all three languages without overflow; the running Trainer screen has an “ℹ How to use” button that opens the 7 steps in all three languages. The footer credit line was read in all three languages with no sideways overflow at 390 px.
-- test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw (cache v2.7.8, update to v2.7.9 simulated), offline; nverify (130, 0 mismatches); bookcheck (669/669).
+- test-ui, ui2, ui3, scorecard, mobile (390 px), voice, sw (cache v2.7.10, update to v2.7.11 simulated), offline; nverify (130, 0 mismatches); bookcheck (669/669).
 - Two assertions in test-ui were edited because they looked at the whole page: they now look only at the answer area (`#fb`), since the explanation is now deliberately in the pop-up. The other UI tests use a small helper (`popfix.py`) that closes the pop-up before the next click. No check was loosened beyond that.
 - One screenshot of the Punjabi pop-up at 390 px was viewed: Gurmukhi and layout looked correct.
 
@@ -77,7 +77,17 @@ Only tests actually run on the final package are listed. Browser tests were run 
 
 **E. Needs human verification (pending):** answer keys, explanations and page references against the book; the 166 worked calculations and the three simulation outcomes; the 566 PDF-import questions; the Hindi read-through; **the Punjabi translation and the new Trainer instructions in Hindi and Punjabi, which no native reader has reviewed.**
 
-**Changes by version:** v2.7.1 page meta description; v2.7.2 manifest description; v2.7.3 pop-up and Trainer how-to box; v2.7.4 Trainer “How to use” button and credit line; v2.7.5 two question corrections; v2.7.6 Ask the Book; v2.7.7 Ask the Book relevance fix; v2.7.8 second relevance fix.
+**Changes by version:** v2.7.1 page meta description; v2.7.2 manifest description; v2.7.3 pop-up and Trainer how-to box; v2.7.4 Trainer “How to use” button and credit line; v2.7.5 two question corrections; v2.7.6 Ask the Book; v2.7.7 Ask the Book relevance fix; v2.7.8 second relevance fix; v2.7.9 third relevance fix; v2.7.10 Ask the Book switched off.
+
+## Changes made in v2.7.10 (Ask the Book switched off)
+- Reported fault: “What is fixed expense” returned “Fixed costs are shared among more units”, which is not a definition. Decision (with the app’s owner): disable the feature rather than keep patching it.
+- Home tile removed; `ACT.ask` does nothing; the code remains in the file, unused. `test-ask.py` now checks that the tile is gone in all three languages and that the old action does not open the screen (passed). The test-ask results quoted for v2.7.6–v2.7.9 no longer apply.
+- Re-run and passed: test-engine, final 783, diag 380, sim 60,337, nverify (130), bookcheck, pa, popup, UI 1–3, scorecard, mobile, voice, sw, offline. Real-device and live-site tests: NOT done. No question, answer or design changed.
+
+## Changes made in v2.7.9 (Ask the Book, third fix)
+- Reported fault: “What is fixed asset” returned a yes/no question about a personally owned house (BK-004). Fix: for “what is…” questions yes/no and true/false questions are no longer used as answers, and a match found only in explanation text must be strong or the app says it could not find an answer.
+- Result, stated plainly: “What is fixed asset” and “what is fixed expenses” now say “could not find”, because the app has no written definition of either. Terms with a formula or a clear question (working capital, DSCR, NPA, contribution, gross profit, break-even, current asset, variable cost) still answer.
+- Executed: test-ask.py (new cases for fixed asset) and all other suites re-run and passed. Checked on about 40 sample questions in three languages, not every possible question. Real-device and live-site tests: NOT done; Hindi/Punjabi results not native-reviewed.
 
 ## Changes made in v2.7.8 (Ask the Book, second fix)
 - Reported fault: “What is variable expenses” returned a worked problem (“Answer: ₹25”). Fix: for “what is…” questions, problems containing figures are now almost never shown, and weak extra results are dropped. The question now returns the Contribution formula (Selling price − Variable cost) and related items.

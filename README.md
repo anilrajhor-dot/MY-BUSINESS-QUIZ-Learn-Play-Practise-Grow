@@ -10,7 +10,7 @@ Developed by Anil Sharma, Former General Manager, Central Bank of India · anilr
 - **Business Diagnosis:** 15 original warning-sign situations (assumed figures, not from the book).
 - **Business Simulation:** three months of running a snack-packet unit, with an optional protected cash reserve.
 - Formula reference, explanations after every answer, scorecards, badges, Trainer Mode, printable and text reports.
-- **Ask the Book (new in 2.7.6):** a home-screen tile where a learner types a question in English, Hindi or Punjabi and gets the closest answers from the material already inside the app, which they can listen to. See “What is new in version 2.7.6” for what it is and is not.
+- **Ask the Book (new in 2.7.6, SWITCHED OFF in 2.7.10 – no longer in the app):** a home-screen tile where a learner types a question in English, Hindi or Punjabi and gets the closest answers from the material already inside the app, which they can listen to. See “What is new in version 2.7.6” for what it is and is not.
 - **Voice on every screen:** a “Listen to this page” button (with Pause and Stop) at the top of every screen reads the menu and its contents aloud in the chosen language; the Formulas box has its own Listen button; quizzes read the question and options, and read the explanation after you answer; you can also speak your answer.
 - **App Guide – Listen & Learn:** a separate menu on the home screen with a 13-section, step-by-step guide in English, Hindi and Punjabi. Each section has its own Listen button, and “Listen to this page” reads the whole guide.
 
@@ -41,7 +41,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.7.8`) to a new number, for example `2.7.9`.
+2. In `sw.js` change `const VERSION` (now `2.7.10`) to a new number, for example `2.7.11`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
@@ -49,6 +49,12 @@ Open `index.html`, find `PART 3 – QUESTION BANK`, copy a `B({ ... })` block an
 
 ## Verification status
 See `QUESTION_BANK_AUDIT.md` (counts, checks, and what is still pending) and `TEST_REPORT.md` (tests actually run). Answer keys and page references have **not** been independently verified against the book by a person.
+
+## What is new in version 2.7.10 (Ask the Book switched off)
+- Ask the Book has been removed from the home screen and cannot be opened. Its answers were not reliable enough (the app holds quiz questions, formulas and rules, not the book’s text, so “what is…” questions could return loosely related items). The code stays inside the file, unused, so it can be rebuilt properly later from verified definitions. Nothing else changed: all 1,668 questions, the Final Assessment, Diagnosis and simulation are as before. Service worker v2.7.10.
+
+## What is new in version 2.7.9
+- Ask the Book: yes/no questions are no longer shown as answers to “what is…” questions, and weak matches now give “could not find” (for example “what is fixed asset” used to show a question about a personal house). Service worker v2.7.9.
 
 ## What is new in version 2.7.8
 - Ask the Book: “what is…” questions no longer show worked-figure problems as answers (for example “what is variable expenses” used to show “₹25”). Where the app has only worked examples and no definition, it says it could not find an answer. The example question “What is flat interest?” was replaced by “What is NPA?”. Service worker v2.7.8.
