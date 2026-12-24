@@ -6268,7 +6268,7 @@ function bankReport() {
 /* ===================== PART 6 – USER INTERFACE ===================== */
 /* ---- storage (localStorage; falls back to memory if the browser blocks it) ---- */
 const SCHEMA = 2;
-function defaultStore() { return { v: SCHEMA, lang: 'en', name: '', rate: 0.9, voice: '', level: 0, history: [], qs: {}, wrong: {}, earned: {}, bookmarks: {}, daily: {}, best: null, finalBest: null, diag: {}, bestStreak: 0, points: 0, badges: {} }; }
+function defaultStore() { return { v: SCHEMA, lang: 'en', name: '', rate: 0.9, voice: '', level: 1, lvlChosen: false, history: [], qs: {}, wrong: {}, earned: {}, bookmarks: {}, daily: {}, best: null, finalBest: null, diag: {}, bestStreak: 0, points: 0, badges: {} }; }
 let store = defaultStore(), memOnly = false, corruptNote = false;
 /* Validates and rebuilds a store from untrusted data (saved progress or an imported file). Returns null if unusable. */
 function cleanStore(o) {
@@ -6335,7 +6335,7 @@ function activeSubjects() { return SUBJECTS.filter(s => subjectHasQuestions(s.id
 function chalCount(c) { return countFor({ tag: c.tag, type: c.type, subjects: c.subjects }); }
 function bar(p, cls) { return `<div class="bar ${cls || ''}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`; }
 function levelChips() {
-  return `<div class="choice" role="group" aria-label="${T('difficulty')}">` + [0, 1, 2, 3].map(v => `<button data-act="level" data-v="${v}" aria-pressed="${store.level === v}">${v ? T('lv' + v) : T('allLevels')}</button>`).join('') + '</div>';
+  return `<div class="choice" role="group" aria-label="${T('difficulty')}">` + [0, 1, 2, 3].map(v => `<button data-act="level" data-v="${v}" aria-pressed="${store.level === v}">${v ? T('lv' + v) : T('allLevels')}</button>`).join('') + '</div><p class="hint">' + T('lvHint') + '</p>';
 }
 
 /* ---- speech: text to speech ---- */
@@ -6426,7 +6426,7 @@ SCREENS.home = function () {
   const lv = levelInfo(store.points), dk = dateKey(), d = store.daily[dk];
   const langBtns = Object.keys(LANGS).map(l => `<button class="btn ${store.lang === l ? 'pri' : 'ghost'}" data-act="lang" data-l="${l}" aria-pressed="${store.lang === l}" lang="${l}">${LANGS[l].native}</button>`).join('');
   const active = activeSubjects(), more = SUBJECTS.filter(s => !subjectHasQuestions(s.id));
-  const subj = active.map(s => `<button class="tile" data-act="subj" data-id="${s.id}"><span class="ic">${s.icon}</span><span><b>${X(s.name)}</b><small>${X(s.desc)}</small><small>${BANK.filter(q => q.subject === s.id).length}${s.id === 'BM' ? '+' : ''} ${T('questions')}</small></span></button>`).join('');
+  const subj = active.map(s => `<button class="tile" data-act="subj" data-id="${s.id}"><span class="ic">${s.icon}</span><span><b>${X(s.name)}</b><small>${X(s.desc)}</small><small>${BANK.filter(q => q.subject === s.id).length} ${T('questions')}${s.id === 'BM' ? ' ' + T('freshPractice') : ''}</small></span></button>`).join('');
   const moreH = more.map(s => `<div class="tile" aria-disabled="true" style="opacity:.6;cursor:default"><span class="ic">${s.icon}</span><span><b>${X(s.name)}</b><small>${T('comingSoon')}</small></span></div>`).join('');
   const ch = CHALLENGES.map(c => { const n = chalCount(c); return `<button class="tile" data-act="chal" data-id="${c.id}" ${n < 3 ? 'disabled' : ''}><span class="ic">${c.icon}</span><span><b>${X(c.name)}</b><small>${n < 3 ? T('comingSoon') : X(c.desc)}</small></span></button>`; }).join('');
   return `<section class="hero">
@@ -6449,7 +6449,7 @@ SCREENS.home = function () {
   <div class="sec-t"><h2>🎯 ${T('specialChallenges')}</h2></div><div class="grid">${ch}</div>
   <div class="sec-t"><h2>📚 ${T('subjects')}</h2></div><div class="grid">${subj}</div>
   ${more.length ? `<details style="margin-top:12px"><summary>${T('moreSubjects')}</summary><div class="grid" style="margin-top:8px">${moreH}</div></details>` : ''}
-  <div class="note" style="margin-top:16px">${T('bankNote')}</div>${store.lang === 'pa' ? `<div class="note" style="margin-top:10px">${T('paNote')}</div>` : ''}
+  <div class="note" style="margin-top:16px">${T('bankNote')}</div><div class="note">${countNote()}</div><div class="note">📌 ${T('schemeUpd')} <b>${T('schemeDate')}</b>. ${T('schemeNote')}</div>${store.lang === 'pa' ? `<div class="note" style="margin-top:10px">${T('paNote')}</div>` : ''}
   <div class="note noprint">${T('installNote')}</div>`;
 };
 
@@ -6472,8 +6472,8 @@ SCREENS.modes = function () {
 /* ---- SETUP (subject-wise / chapter-wise) ---- */
 function setupFilter() {
   const st = S.setup;
-  if (S.setupMode === 'subject') return { subjects: st.subjects.slice(), level: store.level };
-  const f = { level: store.level }; if (/^ch\d+$/.test(st.part)) f.chNo = +st.part.slice(2); else if (st.part) f.part = st.part; return f;
+  if (S.setupMode === 'subject') return { subjects: st.subjects.slice(), level: lvlAll() };
+  const f = { level: lvlAll() }; if (/^ch\d+$/.test(st.part)) f.chNo = +st.part.slice(2); else if (st.part) f.part = st.part; return f;
 }
 SCREENS.setup = function () {
   const m = S.setupMode, st = S.setup;
@@ -6484,12 +6484,12 @@ SCREENS.setup = function () {
   } else {
     const parts = sectionsFor([]);
     body += `<h3>${T('topicSections')}</h3>` + parts.map(p => {
-      const n = countFor({ part: p, level: store.level || 0 });
+      const n = countFor({ part: p, level: lvlAll() });
       return `<label class="chk ${st.part === p ? 'on' : ''}"><input type="radio" name="part" data-chg="setupPart" value="${p}" ${st.part === p ? 'checked' : ''} ${n ? '' : 'disabled'}><span><b>${X(SECTIONS[p])}</b><br><small class="hint">${n}${GEN_IDS.some(id => GEN[id].sec === p) ? '+' : ''} ${T('available')}</small></span></label>`;
     }).join('');
-    const chs = CHAPTERS.map(c => ({ c, n: poolFor({ chNo: c.no, level: store.level || 0 }).length }));
-    body += `<details style="margin-top:12px"${st.part && /^ch/.test(st.part) ? ' open' : ''}><summary><b>📖 ${T('chBook')}</b> (${chs.filter(x => x.n).length}/${CHAPTERS.length})</summary><p class="hint">${T('chBookNote')}</p>` +
-      chs.map(x => `<label class="chk ${st.part === 'ch' + x.c.no ? 'on' : ''}" ${x.n ? '' : 'style="opacity:.55"'}><input type="radio" name="part" data-chg="setupPart" value="ch${x.c.no}" ${st.part === 'ch' + x.c.no ? 'checked' : ''} ${x.n ? '' : 'disabled'}><span><b>${x.c.no}. ${esc(X(x.c.title))}</b><br><small class="hint">${x.n ? x.n + ' ' + T('available') : T('chNoQ')}</small></span></label>`).join('') + '</details>';
+    const chs = CHAPTERS.map(c => ({ c, n: poolFor({ chNo: c.no, level: lvlAll() }).length, t: BANK.filter(q => q.chNo === c.no).length }));
+    body += `<details style="margin-top:12px"${st.part && /^ch/.test(st.part) ? ' open' : ''}><summary><b>📖 ${T('chBook')}</b> (${chs.filter(x => x.n).length}/${CHAPTERS.length})</summary><p class="hint">${chs.every(x => x.t) ? T('chReady') : T('chBookNote')}</p>` +
+      chs.map(x => `<label class="chk ${st.part === 'ch' + x.c.no ? 'on' : ''}" ${x.n ? '' : 'style="opacity:.55"'}><input type="radio" name="part" data-chg="setupPart" value="ch${x.c.no}" ${st.part === 'ch' + x.c.no ? 'checked' : ''} ${x.n ? '' : 'disabled'}><span><b>${x.c.no}. ${esc(X(x.c.title))}</b><br><small class="hint">${x.t ? x.t + ' ' + T('questions') + (x.n !== x.t ? ' · ' + (x.n ? x.n + ' ' + T('chAtLevel') : T('chNoLevel')) : '') : T('chNoQ')}</small></span></label>`).join('') + '</details>';
   }
   const avail = (m === 'subject' && !st.subjects.length) || (m === 'chapter' && !st.part) ? 0 : countFor(setupFilter());
   return `<button class="btn ghost sm noprint" data-act="start">${T('back')}</button><h2 style="margin-top:12px">${T(m === 'subject' ? 'mSubject' : 'mChapter')}</h2>
@@ -6502,7 +6502,7 @@ SCREENS.setup = function () {
 
 /* ---- starting quizzes ---- */
 function startMode(id) {
-  const m = MODES.find(x => x.id === id), lvl = store.level || 0;
+  const m = MODES.find(x => x.id === id), lvl = (id === 'quick' || id === 'random') ? (store.level || 0) : lvlAll();
   if (m.setup) {
     S.setupMode = id; if (id === 'subject' && !S.setup.subjects.length) S.setup.subjects = ['BM'];
     return go('setup');
@@ -6525,7 +6525,7 @@ function startQuiz(cfg) {
   let qs, list;
   if (cfg.final) { qs = FINAL_Q.slice(); list = qs.map(q => prep(q, Math.random)); }
   else if (cfg.ids) { qs = cfg.ids.map(resolveQ).filter(Boolean); list = qs.map(q => prep(q, Math.random)); }
-  else if (cfg.daily) { const r = mulberry32(hashStr('daily-' + dateKey())); qs = assemble({}, cfg.count, r); list = qs.map(q => prep(q, r)); }
+  else if (cfg.daily) { const r = mulberry32(hashStr('daily-' + dateKey())); qs = assemble({ level: 1 }, cfg.count, r); list = qs.map(q => prep(q, r)); }
   else { const rc = resolveCount(cfg.count, cfg.filter || {}); qs = assemble(rc.f, rc.count); list = qs.map(q => prep(q, Math.random)); }
   if (!list.length) { toast(T('noQuestions')); return; }
   S.quiz = { cfg, mode: cfg.mode, list, ans: [], idx: 0, t0: Date.now(), streak: 0, bestStreak: 0 };
@@ -6556,7 +6556,7 @@ function optionsHTML(inst, a) {
       else if (a.revealed && k === inst.ansPos) { cls = 'ok'; st = '✅ ' + T('correctTag'); }
     }
     const lead = isTF ? '' : `<span class="ltr" aria-hidden="true">${letter(k)}</span>`;
-    const txt = isTF ? (k === 0 ? '✔ ' : '✘ ') + esc(t) : esc(t);
+    const txt = esc(t);   /* v2.8.0: no tick/cross before answering – only the result marks (✅/❌) appear, after the answer */
     return `<button class="opt ${cls}" data-act="pick" data-k="${k}" ${a ? 'disabled' : ''} aria-label="${letter(k)}: ${esc(t)}${st ? ' – ' + st : ''}">${lead}<span class="otx">${txt}</span><span class="st">${st}</span></button>`;
   }).join('');
   return `<div class="opts ${isTF ? 'tfrow' : ''}" role="group" aria-label="${T('question')}">${html}</div>`;
@@ -6565,7 +6565,8 @@ function explBlocks(inst, a, ok) {
   const q = inst.q, L = store.lang; let h = '';
   if (a.revealed) h += `<div class="expl" style="border-left-color:var(--okln);background:var(--okbg)"><h4>✅ ${T('correctIs')}</h4><div class="ans-ok">${q.type === 'match' ? '' : letter(inst.ansPos) + '. '}${q.type === 'match' ? pairsOf(q, L).map(p => esc(p[0]) + ' → ' + esc(p[1])).join('<br>') : esc(correctText(inst, L))}</div></div>`;
   if (ok || a.revealed) {
-    h += `<div class="expl"><h4>💡 ${T('explanation')}</h4>${esc(X(q.e))}</div>`;
+    const marked = (!a.revealed && q.type !== 'match') ? `<p class="ans-ok" style="margin:0 0 6px">✅ ${T('correctIs')}: ${letter(inst.ansPos)}. ${esc(correctText(inst, L))}</p>` : '';
+    h += `<div class="expl"><h4>💡 ${T('explanation')}</h4>${marked}${esc(X(q.e))}</div>`;
     if (q.c) h += `<div class="expl calc"><h4>🧮 ${T('calc')}</h4>${esc(X(q.c))}</div>`;
     if (!ok && a.revealed) { const w = whyWrong(inst, a.chosen, L); if (w) h += `<div class="expl why"><h4>${T('whyWrong')}</h4>${esc(w)}</div>`; }
   }
@@ -6587,10 +6588,11 @@ SCREENS.quiz = function () {
   const speeds = [0.6, 0.75, 0.9, 1, 1.2, 1.4].map(v => `<option value="${v}" ${Math.abs(store.rate - v) < 0.01 ? 'selected' : ''}>${v}×</option>`).join('');
   const vs = voicesFor(store.lang).map(v => `<option value="${esc(v.voiceURI || v.name)}" ${(store.voice && (v.voiceURI === store.voice || v.name === store.voice)) ? 'selected' : ''}>${esc(v.name)}</option>`).join('');
   return `<div class="card">
-   <div class="qhead"><span>${T('question')} ${i + 1} ${T('of')} ${total}</span><span>⭐ ${marks} ${T('marks')}${qz.streak >= 2 ? ' · 🔥 ' + qz.streak : ''}</span></div>
+   <div class="qhead"><span>${T('question')} ${i + 1} ${T('of')} ${total}</span><span>⭐ ${marks} ${marks === 1 ? T('mark') : T('marks')}${qz.streak >= 2 ? ' · 🔥 ' + qz.streak : ''}</span></div>
    ${bar(done / total * 100)}
+   <p class="hint" style="margin:6px 0 0">${inst.q.fa ? T('faLine') : T('mpLine')} ${T('noChange')}</p>
    <div class="row" style="margin-top:10px"><span class="chip d">${T(TYPE_KEY[q.type] || 'typeMcq')}</span><span class="chip lv${q.level}">${T('lv' + q.level)}</span>${q.gen ? `<span class="chip d">✨ ${T('fresh')}</span>` : ''}</div>
-   <div class="qtxt" id="qtxt">${esc(X(q.q))}</div>
+   <div class="qtxt" id="qtxt">${esc(X(q.q))}</div>${isSchemeQ(q) ? `<div class="hint scheme-note" role="note">📌 ${T('schemeNote')} ${T('schemeUpd')} ${T('schemeDate')}.</div>` : ''}
    <div class="tools noprint">
      <button class="btn sm pri" data-act="listen" aria-label="${T('hearQ')}">${T('hearQ')}</button>
      <button class="btn sm ghost" id="ttsPause" data-act="ttsPause" disabled>${T('pause')}</button>
@@ -6609,7 +6611,7 @@ SCREENS.quiz = function () {
    <div id="fb" aria-live="assertive">${feedbackHTML(inst, a)}</div>
   </div>
   ${a ? `<div class="sticky-next noprint"><button class="btn acc big" data-act="next">${last ? T('finish') : T('next')}</button></div>` : ''}
-  <div class="row noprint" style="justify-content:center"><button class="btn ghost sm" data-act="end">${T('endQuiz')}</button><button class="btn ghost sm" data-act="exitQuiz">${T('exitMenu')}</button></div>`;
+  <div class="row noprint" style="justify-content:center">${i > 0 ? `<button class="btn ghost sm" data-act="prev">◀ ${T('prev')}</button>` : ''}<button class="btn ghost sm" data-act="end">${T('endQuiz')}</button><button class="btn ghost sm" data-act="exitQuiz">${T('exitMenu')}</button></div>`;
 };
 function recordAnswer(chosen) {
   const qz = S.quiz, i = qz.idx; if (!qz || qz.ans[i]) return;
@@ -6642,13 +6644,14 @@ function finishQuiz() {
   if (qz.mode === 'full' && qz.cfg.final) { if (!store.finalBest || sum.pct > store.finalBest.pct) store.finalBest = { pct: sum.pct, marks: sum.marks, max: sum.max, d: Date.now() }; saveStore(); S.result = { sum, newB: [], label, dailySaved: false, isDaily: false, isFinal: true }; go('result'); if (sum.pct >= 90) confetti(); return; }
   if (sum.total >= 5 && (!store.best || sum.pct > store.best.pct)) store.best = { pct: sum.pct, marks: sum.marks, max: sum.max, d: Date.now(), label };
   const dk = dateKey(); let dailySaved = false;
-  if (qz.mode === 'daily' && !store.daily[dk]) { store.daily[dk] = { pct: sum.pct, marks: sum.marks, max: sum.max, cor: sum.correct, total: sum.total }; dailySaved = true; }
+  const dailyPartial = qz.mode === 'daily' && sum.attempted < sum.total;
+  if (qz.mode === 'daily' && !store.daily[dk] && !dailyPartial) { store.daily[dk] = { pct: sum.pct, marks: sum.marks, max: sum.max, cor: sum.correct, total: sum.total }; dailySaved = true; }
   const ctx = { sum, store, stat: sid => { let a = 0, c = 0; Object.values(store.qs).forEach(x => { if (x.s === sid) { a += x.a; c += x.c; } }); return { att: a, cor: c }; },
     solved: t => { let c = 0; Object.values(store.qs).forEach(x => { if (x.t === t) c += x.c; }); return c; } };
   const newB = [];
   BADGES.forEach(b => { if (!store.badges[b.id] && b.rule(ctx)) { store.badges[b.id] = Date.now(); newB.push(b); } });
   saveStore();
-  S.result = { sum, newB, label, dailySaved, isDaily: qz.mode === 'daily' };
+  S.result = { sum, newB, label, dailySaved, isDaily: qz.mode === 'daily', dailyPartial };
   go('result'); if (sum.pct >= 90 && sum.total >= 5) confetti();
 }
 
@@ -6686,8 +6689,8 @@ SCREENS.result = function () {
   const bd = R.newB.length ? `<div class="card"><h3>🎖️ ${T('newBadges')}</h3>${R.newB.map(b => `<span class="badge">${b.icon} ${X(b.name)}</span>`).join('')}</div>` : '';
   return `<div class="card" id="scorecard"><div class="pr-only"><h2>${T('appName')} – ${T('result')}</h2></div>
    <div style="text-align:center"><div class="stars" aria-label="${st}/3">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div><div class="score">${s.pct}%</div><h2>${perf}</h2>
-   ${R.isDaily && !R.dailySaved ? `<p class="hint">${T('dailyRetake')}</p>` : ''}${R.isFinal ? `<p class="hint">${T('finalIntro')}</p>${store.finalBest ? `<p class="hint"><b>${T('bestScore')} ${store.finalBest.pct}%</b></p>` : ''}` : ''}</div>
-   <div class="noprint" style="margin:10px 0"><label class="hint">${T('yourName')}<br><input type="text" data-chg="name" value="${esc(store.name)}" maxlength="40" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label></div>
+   ${R.dailyPartial ? `<p class="hint" role="alert"><b>${T('dailyPartial').replace('{a}', s.attempted).replace(/\{t\}/g, s.total)}</b></p>` : (R.isDaily && !R.dailySaved ? `<p class="hint">${T('dailyRetake')}</p>` : '')}${R.isFinal ? `<p class="hint">${T('finalIntro')}</p>${store.finalBest ? `<p class="hint"><b>${T('bestScore')} ${store.finalBest.pct}%</b></p>` : ''}` : ''}</div>
+   <div class="noprint" style="margin:10px 0"><label class="hint">${T('yourName')}<br><input type="text" data-chg="name" value="${esc(store.name)}" maxlength="40" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label><p class="hint" style="margin:4px 0 0">${T('nameNote')}</p></div>
    <table><tbody>
     ${store.name ? `<tr><th>${T('yourName')}</th><td>${esc(store.name)}</td></tr>` : ''}
     <tr><th>${T('category')}</th><td>${esc(X(R.label))}</td></tr><tr><th>${T('date')}</th><td>${fmtDate(Date.now())}</td></tr>
@@ -6791,8 +6794,9 @@ SCREENS.progress = function () {
   const lv = levelInfo(store.points), nrev = Object.keys(store.wrong).length;
   const bd = BADGES.map(b => store.badges[b.id] ? `<span class="badge">${b.icon} ${X(b.name)}</span>` : `<span class="badge lock">🔒 ${X(b.name)}</span>`).join('');
   return `<button class="btn ghost sm noprint" data-act="home">${T('back')}</button><h2 style="margin-top:12px">📊 ${T('myProgress')}</h2>
-  <div class="stats"><div class="stat"><b>${hs.length}</b><span>${T('totalQuizzes')}</span></div><div class="stat"><b>${tq}</b><span>${T('totalAnswered')}</span></div><div class="stat ${acc >= 60 ? 'ok' : ''}"><b>${acc}%</b><span>${T('accuracy')}</span></div>
+  <div class="stats"><div class="stat"><b>${hs.length}</b><span>${T('totalQuizzes')}</span></div><div class="stat"><b>${tq}</b><span>${T('totalAnswered')}</span></div><div class="stat"><b>${Object.keys(store.qs).filter(k => k.indexOf('GEN-') !== 0).length}/${BANK.length}</b><span>${T('uniqueTried')}</span></div><div class="stat ${acc >= 60 ? 'ok' : ''}"><b>${acc}%</b><span>${T('accuracy')}</span></div>
    <div class="stat"><b>${store.best ? store.best.pct + '%' : '–'}</b><span>${T('bestScore')}</span></div><div class="stat"><b>${store.bestStreak}</b><span>${T('bestStreak')}</span></div><div class="stat"><b>${store.points}</b><span>${T('totalPoints')}</span></div></div>
+  <p class="hint">${countNote(true)}</p>
   <div class="card" style="margin-top:14px"><span class="chip d">🏅 ${X(lv.cur.name)}</span> ${lv.next ? `<span class="hint">→ ${X(lv.next.name)} (${lv.next.min} ${T('points')})</span>${bar(lv.pct)}` : ''}</div>
   <div class="card"><h3>🎖️ ${T('badges')}</h3>${bd}</div>
   <div class="card"><h3>${T('subjectWise')}</h3>${subRows ? `<table><tbody>${subRows}</tbody></table>` : `<p class="hint">${T('none')}</p>`}</div>
@@ -6810,7 +6814,7 @@ SCREENS.help = function () {
 SCREENS.settings = function () {
   const langs = Object.keys(LANGS).map(l => `<button class="btn ${store.lang === l ? 'pri' : 'ghost'}" data-act="lang" data-l="${l}" lang="${l}">${LANGS[l].native}</button>`).join('');
   return `<button class="btn ghost sm" data-act="home">${T('back')}</button><h2 style="margin-top:12px">⚙ ${T('settingsTitle')}</h2>
-  <div class="card"><label>${T('yourName')}<br><input type="text" data-chg="name" value="${esc(store.name)}" maxlength="40" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label></div>
+  <div class="card"><label>${T('yourName')}<br><input type="text" data-chg="name" value="${esc(store.name)}" maxlength="40" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label><p class="hint" style="margin:4px 0 0">${T('nameNote')}</p></div>
   <div class="card"><b>${T('language')}</b><div class="row" style="margin-top:8px">${langs}</div></div>
   ${manageHTML()}`;
 };
@@ -6899,7 +6903,7 @@ function confetti() {
 
 /* ---- actions ---- */
 function shareResult() {
-  const R = S.result, s = R.sum, txt = `${T('appName')}: ${X(R.label)}\n${store.name ? store.name + ' – ' : ''}${s.marks}/${s.max} (${s.pct}%) ✅ ${s.correct} ❌ ${s.wrong}\n${T('tagline')}` + (/^https?:/.test(location.href) ? '\n' + location.href.split('#')[0] : '');
+  const R = S.result, s = R.sum, txt = `${T('appName')}: ${X(R.label)}\n${s.marks}/${s.max} (${s.pct}%) ✅ ${s.correct} ❌ ${s.wrong}\n${T('tagline')}` + (/^https?:/.test(location.href) ? '\n' + location.href.split('#')[0] : '');
   if (navigator.share) navigator.share({ title: T('appName'), text: txt }).catch(() => { });
   else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast(T('shared')), () => toast(txt));
   else toast(txt, 6000);
@@ -6912,14 +6916,15 @@ function startTrainer() {
 }
 const cnt = v => v === 'all' ? 'all' : +v;
 const ACT = {
-  home() { go('home'); }, start() { go('modes'); }, progress() { go('progress'); }, help() { go('help'); }, settings() { go('settings'); },
+  home() { if (S.screen === 'quiz' && S.quiz) { askConfirm(T('exitConfirm'), () => { S.quiz = null; S.result = null; go('home'); }, T('exitYes')); return; } go('home'); },
+  prev() { const qz = S.quiz; if (!qz || qz.idx < 1) return; stopSpeak(); qz.idx--; S.matchSel = []; S.micMsg = ''; go('quiz'); }, start() { go('modes'); }, progress() { go('progress'); }, help() { go('help'); }, settings() { go('settings'); },
   trainer() { go('trainerSetup'); }, tHow() { openModal('tHow'); }, formulas() { openModal('formulas'); }, closeModal() { closeModal(); },
   closeModalBg(b, e) { if (e.target === b) closeModal(); },
   confirmYes() { const cb = confirmCb; closeModal(); if (cb) cb(); },
   mode(b) { startMode(b.dataset.id); },
   subj(b) { S.setupMode = 'subject'; S.setup.subjects = [b.dataset.id]; go('setup'); },
-  chal(b) { const c = CHALLENGES.find(x => x.id === b.dataset.id); const f = { level: store.level }; if (c.tag) f.tag = c.tag; if (c.type) f.type = c.type; if (c.subjects) f.subjects = c.subjects; startQuiz({ mode: 'chal-' + c.id, labelObjs: [c.name], filter: f, count: 10 }); },
-  level(b) { store.level = +b.dataset.v; saveStore(); keepScroll(render); },
+  chal(b) { const c = CHALLENGES.find(x => x.id === b.dataset.id); const f = { level: lvlAll() }; if (c.tag) f.tag = c.tag; if (c.type) f.type = c.type; if (c.subjects) f.subjects = c.subjects; startQuiz({ mode: 'chal-' + c.id, labelObjs: [c.name], filter: f, count: 10 }); },
+  level(b) { store.level = +b.dataset.v; store.lvlChosen = true; saveStore(); keepScroll(render); },
   lang(b) { store.lang = b.dataset.l; saveStore(); stopSpeak(); keepScroll(render); },
   setupAll() { S.setup.subjects = activeSubjects().map(s => s.id); keepScroll(render); },
   setupCount(b) { S.setup.count = cnt(b.dataset.v); keepScroll(render); },
@@ -7078,7 +7083,7 @@ SCREENS.sim = function () {
      <b>${T('simEq')}</b><div style="margin:8px 0 10px">${ch('eq', c.eq, [['tools', '🔧 ' + T('simTools') + ' ₹8,000'], ['machine', '⚙ ' + T('simMachine') + ' ₹20,000']])}</div>
      ${c.eq === 'machine' ? `<label class="chk ${c.fin ? 'on' : ''}"><input type="checkbox" data-chg="simFin" ${c.fin ? 'checked' : ''}><span>${T('simFin')}</span></label>` : ''}
      <label style="display:block;margin-top:12px"><b>${T('simInitStock')}</b><br><input type="number" id="simInit" min="0" max="${mx}" step="10" value="${Math.min(mx, Math.max(0, +c.init || 0))}" style="min-height:48px;width:160px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"> <small class="hint">${T('simMaxInit')} ${mx} ${T('simPackets')} (${T('simUnit')} ₹${eq.unit})</small></label>
-     <p class="hint">${T('simStartCash')}: <b>${sm(startCash)}</b></p>
+     <p class="hint">${T('simStartCash')}: <b>${sm(startCash)}</b> = ${sm(SIM.cash0)} − ${sm(eq.cost)} − ${sm(Math.min(mx, Math.max(0, +c.init || 0)) * eq.unit)}${c.eq === 'machine' && c.fin ? ' + ' + sm(SIM.finAmt) : ''}</p><p class="hint">${T('simCashNote')}</p>
      <label style="display:block;margin-top:12px"><b>${T('simReserve')}</b><br><input type="number" id="simReserve" data-chg="simRes" min="0" max="100000" step="500" value="${c.reserve}" style="min-height:48px;width:160px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label>
      <p class="hint" id="simResNote">ℹ️ ${T('simReserveNote')}</p>
      <label class="chk ${c.keepReserve ? 'on' : ''}"><input type="checkbox" data-chg="simKeep" ${c.keepReserve ? 'checked' : ''}><span>${T('simKeepReserve')}</span></label>
@@ -8342,9 +8347,9 @@ function askRun(q) {
   S.ask = { q, lang: r.lang, cards: r.hits.map(askCard) };
   render();
 }
-/* v2.7.10: Ask the Book is switched off (its answers were not reliable). The home tile is removed and ask() does nothing; the code is kept dormant. */
+/* v2.8.0: Ask the Book is switched off (its answers were not reliable). The home tile is removed and ask() does nothing; the code is kept dormant. */
 Object.assign(ACT, {
-  ask() { /* switched off in v2.7.10 */ },
+  ask() { /* switched off in v2.8.0 */ },
   askGo() { const i = $('askQ'); askRun(i ? i.value : ''); },
   askEx(b) { askRun(b.dataset.q); },
   askListen(b) { const c = S.ask && S.ask.cards[+b.dataset.i]; if (c) speakList(askSpeech(c), store.lang); },
@@ -8354,6 +8359,92 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target &&
 
 /* ---- start-up and PWA update notice ---- */
 loadStore(); if (!LANGS[store.lang]) store.lang = 'en';
+
+/* ===================== PART 9 – VERSION 2.8.0 CORRECTIONS ===================== */
+/* Scheme figures follow the book as printed (edition date below). Change SCHEME_DATE here when the scheme questions are next checked. */
+const SCHEME_DATE = { en: '2 December 2026', hi: '2 दिसंबर 2026', pa: '2 ਦਸੰਬਰ 2026' };
+/* Difficulty: Beginner is the default for Quick Quiz, Random Challenge and Daily Challenge. Everything else uses all levels unless the learner picks a level. */
+function lvlAll() { return store.lvlChosen ? (store.level || 0) : 0; }
+const SCHEME_NAME = /DAY-?NRLM|\bNRLM\b|Revolving Fund|\bRF\b|\bCIF\b|SVANidhi|PMEGP|\bMudra\b|Shishu|Kishor|Tarun|PMJJBY|PMSBY|Jeevan Jyoti|Suraksha Bima|WEAF|CGTMSE|Stand-Up India|PMFME|TReDS|GeM|subvention|credit guarantee|Lakhpati|Vishwakarma|Atal Pension/i;
+const SCHEME_AMT = /₹|lakh|crore|\d+\s?%|percent|\d{2,}/i;
+function isSchemeQ(q) {
+  if (!q || q.fa) return false;
+  const o = q.o && q.o.en ? q.o.en.join(' ') : '', t = [q.q && q.q.en || '', o, q.e && q.e.en || '', q.c && q.c.en || ''].join(' ');
+  return (q.subject === 'S08' || SCHEME_NAME.test(t)) && SCHEME_AMT.test(t) && (q.subject === 'S08' ? SCHEME_NAME.test(t) || /scheme|subsid|Mudra|loan|insurance/i.test(t) : true);
+}
+const nfmt = n => Number(n).toLocaleString('en-IN');
+function countNote(short) {
+  const t = BANK.length, c = BANK.filter(q => q.chNo).length, f = (typeof FINAL_Q !== 'undefined') ? FINAL_Q.length : 0, L = store.lang;
+  if (short) return L === 'hi' ? `ऐप में कुल ${nfmt(t)} अलग-अलग प्रश्न हैं; ऊपर “प्रयास किए गए प्रश्न” इन्हीं में से गिने जाते हैं (नए अभ्यास-गणित नहीं)।` : L === 'pa' ? `ਐਪ ਵਿੱਚ ਕੁੱਲ ${nfmt(t)} ਵੱਖ-ਵੱਖ ਸਵਾਲ ਹਨ; ਉੱਪਰ “ਅਜ਼ਮਾਏ ਸਵਾਲ” ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਹੀ ਗਿਣੇ ਜਾਂਦੇ ਹਨ (ਨਵੇਂ ਅਭਿਆਸ-ਗਣਿਤ ਨਹੀਂ)।` : `The app holds ${nfmt(t)} unique questions. “Questions tried” above counts only these (not the fresh practice sums).`;
+  return L === 'hi' ? `प्रश्नों की गिनती: ऐप में कुल ${nfmt(t)} अलग-अलग प्रश्न हैं, हर एक केवल एक बार गिना गया है। विषय-कार्डों का योग ${nfmt(t)} है। अध्याय-सूचियाँ ${nfmt(c)} अध्याय-जुड़े प्रश्न दिखाती हैं, जो इन्हीं ${nfmt(t)} का हिस्सा हैं, अतिरिक्त नहीं। व्यावसायिक गणित में नए अभ्यास-गणित भी बनते हैं, जो इस गिनती में नहीं हैं। ${f} प्रश्नों का अंतिम मूल्यांकन एक अलग पर्चा है।`
+    : L === 'pa' ? `ਸਵਾਲਾਂ ਦੀ ਗਿਣਤੀ: ਐਪ ਵਿੱਚ ਕੁੱਲ ${nfmt(t)} ਵੱਖ-ਵੱਖ ਸਵਾਲ ਹਨ, ਹਰ ਇੱਕ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਗਿਣਿਆ ਗਿਆ ਹੈ। ਵਿਸ਼ਾ-ਕਾਰਡਾਂ ਦਾ ਜੋੜ ${nfmt(t)} ਹੈ। ਅਧਿਆਇ-ਸੂਚੀਆਂ ${nfmt(c)} ਅਧਿਆਇ ਨਾਲ ਜੁੜੇ ਸਵਾਲ ਦਿਖਾਉਂਦੀਆਂ ਹਨ, ਜੋ ਇਨ੍ਹਾਂ ਹੀ ${nfmt(t)} ਦਾ ਹਿੱਸਾ ਹਨ, ਵਾਧੂ ਨਹੀਂ। ਵਪਾਰਕ ਗਣਿਤ ਵਿੱਚ ਨਵੇਂ ਅਭਿਆਸ-ਗਣਿਤ ਵੀ ਬਣਦੇ ਹਨ, ਜੋ ਇਸ ਗਿਣਤੀ ਵਿੱਚ ਨਹੀਂ ਹਨ। ${f} ਸਵਾਲਾਂ ਦਾ ਅੰਤਿਮ ਮੁਲਾਂਕਣ ਇੱਕ ਵੱਖਰਾ ਪਰਚਾ ਹੈ।`
+    : `How questions are counted: the app holds ${nfmt(t)} unique questions, each counted once. The subject cards add up to ${nfmt(t)}. The chapter lists show the ${nfmt(c)} chapter-linked questions, which are part of the same ${nfmt(t)}, not extra. Business Mathematics also makes fresh practice sums, which are not in this count. The ${f}-question Final Assessment is a separate paper.`;
+}
+Object.assign(UI.en, {
+  prev: 'Previous', noChange: 'Answers cannot be changed once given; use Previous to re-read an earlier question.',
+  mpLine: 'Marks count in this quiz: 1 mark for each correct answer. Points are earned once per question and build your level.',
+  faLine: 'Final Assessment: separate from practice. It gives marks but no points, so repeating it earns nothing extra.',
+  schemeNote: 'As per current guidelines – please verify locally.', schemeUpd: 'Scheme figures last updated:',
+  freshPractice: '+ fresh practice sums', uniqueTried: 'Unique questions tried',
+  chReady: 'All 41 chapters have questions. Each total below is for the whole chapter; the second number is for the difficulty you have chosen.',
+  chAtLevel: 'at this level', chNoLevel: 'none at this level',
+  dailyTodo: 'Not completed today – answer all the questions to count it', dailyPartial: 'Daily Challenge not counted: you answered {a} of {t} questions. Answer all {t} questions to complete it.',
+  lvHint: 'Beginner is the default for Quick Quiz, Random Challenge and the Daily Challenge. Special Challenges, the Final Assessment and subject or chapter quizzes include advanced questions (DSCR, capital and profit adjustments) unless you pick a level.',
+  simCashNote: 'Equipment is paid once, at the start (basic tools ₹8,000 or machine ₹20,000). It is not charged again; monthly depreciation is only a profit entry, not cash. The selling price is fixed at ₹20 a packet.',
+  nameNote: 'Optional. Your name is used only on your scorecard on this device. It is not uploaded and is not included when you share your result.',
+  simIntro: 'You start with ₹50,000 of your own money. Choose your premises, equipment, marketing and credit, then run three months and see what happens to profit and cash. The selling price is fixed at ₹20 a packet, as in the book.'
+});
+Object.assign(UI.hi, {
+  prev: 'पिछला', noChange: 'उत्तर देने के बाद बदला नहीं जा सकता; पिछला प्रश्न दोबारा पढ़ने के लिए “पिछला” दबाएँ।',
+  mpLine: 'इस क्विज़ में अंक गिने जाते हैं: हर सही उत्तर पर 1 अंक। पॉइंट हर प्रश्न पर एक ही बार मिलते हैं और आपका स्तर बनाते हैं।',
+  faLine: 'अंतिम मूल्यांकन: अभ्यास से अलग है। इसमें अंक मिलते हैं, पॉइंट नहीं, इसलिए दोहराने पर कुछ अतिरिक्त नहीं मिलता।',
+  schemeNote: 'वर्तमान दिशानिर्देशों के अनुसार – कृपया स्थानीय स्तर पर सत्यापित करें।', schemeUpd: 'योजना की राशियाँ अंतिम बार अद्यतन:',
+  freshPractice: '+ नए अभ्यास-गणित', uniqueTried: 'आज़माए गए अलग प्रश्न',
+  chReady: 'सभी 41 अध्यायों में प्रश्न हैं। नीचे हर कुल संख्या पूरे अध्याय की है; दूसरी संख्या आपके चुने कठिनाई-स्तर की है।',
+  chAtLevel: 'इस स्तर पर', chNoLevel: 'इस स्तर पर कोई नहीं',
+  dailyTodo: 'आज पूरी नहीं हुई – गिनती में आने के लिए सभी प्रश्न हल करें', dailyPartial: 'दैनिक चुनौती गिनी नहीं गई: आपने {t} में से {a} प्रश्न हल किए। पूरी करने के लिए सभी {t} प्रश्न हल करें।',
+  lvHint: 'त्वरित क्विज़, रैंडम चुनौती और दैनिक चुनौती में शुरुआती स्तर पहले से चुना रहता है। विशेष चुनौतियों, अंतिम मूल्यांकन और विषय/अध्याय क्विज़ में, जब तक आप स्तर न चुनें, कठिन प्रश्न (DSCR, पूँजी और लाभ समायोजन) भी आते हैं।',
+  simCashNote: 'उपकरण का पैसा शुरू में एक ही बार दिया जाता है (साधारण औज़ार ₹8,000 या मशीन ₹20,000)। यह दोबारा नहीं कटता; मासिक मूल्यह्रास केवल लाभ की प्रविष्टि है, नकद नहीं। बिक्री मूल्य ₹20 प्रति पैकेट तय है।',
+  nameNote: 'वैकल्पिक। आपका नाम केवल इस डिवाइस पर आपके स्कोरकार्ड में दिखता है। यह अपलोड नहीं होता और परिणाम साझा करने पर शामिल नहीं होता।',
+  simIntro: 'आपके पास अपने ₹50,000 हैं। जगह, उपकरण, प्रचार और उधार चुनें, फिर तीन महीने चलाकर देखें कि लाभ और नकद का क्या होता है। बिक्री मूल्य पुस्तक की तरह ₹20 प्रति पैकेट तय है।'
+});
+Object.assign(UI.pa, {
+  prev: 'ਪਿਛਲਾ', noChange: 'ਜਵਾਬ ਦੇਣ ਤੋਂ ਬਾਅਦ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ; ਪਿਛਲਾ ਸਵਾਲ ਦੁਬਾਰਾ ਪੜ੍ਹਨ ਲਈ “ਪਿਛਲਾ” ਦਬਾਓ।',
+  mpLine: 'ਇਸ ਕੁਇਜ਼ ਵਿੱਚ ਅੰਕ ਗਿਣੇ ਜਾਂਦੇ ਹਨ: ਹਰ ਸਹੀ ਜਵਾਬ ’ਤੇ 1 ਅੰਕ। ਪੁਆਇੰਟ ਹਰ ਸਵਾਲ ’ਤੇ ਇੱਕ ਹੀ ਵਾਰ ਮਿਲਦੇ ਹਨ ਅਤੇ ਤੁਹਾਡਾ ਪੱਧਰ ਬਣਾਉਂਦੇ ਹਨ।',
+  faLine: 'ਅੰਤਿਮ ਮੁਲਾਂਕਣ: ਅਭਿਆਸ ਤੋਂ ਵੱਖਰਾ ਹੈ। ਇਸ ਵਿੱਚ ਅੰਕ ਮਿਲਦੇ ਹਨ, ਪੁਆਇੰਟ ਨਹੀਂ, ਇਸ ਲਈ ਦੁਹਰਾਉਣ ’ਤੇ ਕੁਝ ਵਾਧੂ ਨਹੀਂ ਮਿਲਦਾ।',
+  schemeNote: 'ਮੌਜੂਦਾ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ਾਂ ਅਨੁਸਾਰ – ਕਿਰਪਾ ਕਰਕੇ ਸਥਾਨਕ ਪੱਧਰ ’ਤੇ ਪੁਸ਼ਟੀ ਕਰੋ।', schemeUpd: 'ਸਕੀਮ ਦੀਆਂ ਰਕਮਾਂ ਆਖ਼ਰੀ ਵਾਰ ਅੱਪਡੇਟ:',
+  freshPractice: '+ ਨਵੇਂ ਅਭਿਆਸ-ਗਣਿਤ', uniqueTried: 'ਅਜ਼ਮਾਏ ਵੱਖਰੇ ਸਵਾਲ',
+  chReady: 'ਸਾਰੇ 41 ਅਧਿਆਵਾਂ ਵਿੱਚ ਸਵਾਲ ਹਨ। ਹੇਠਾਂ ਹਰ ਕੁੱਲ ਗਿਣਤੀ ਪੂਰੇ ਅਧਿਆਇ ਦੀ ਹੈ; ਦੂਜੀ ਗਿਣਤੀ ਤੁਹਾਡੇ ਚੁਣੇ ਮੁਸ਼ਕਲ-ਪੱਧਰ ਦੀ ਹੈ।',
+  chAtLevel: 'ਇਸ ਪੱਧਰ ’ਤੇ', chNoLevel: 'ਇਸ ਪੱਧਰ ’ਤੇ ਕੋਈ ਨਹੀਂ',
+  dailyTodo: 'ਅੱਜ ਪੂਰੀ ਨਹੀਂ ਹੋਈ – ਗਿਣਤੀ ਵਿੱਚ ਆਉਣ ਲਈ ਸਾਰੇ ਸਵਾਲ ਹੱਲ ਕਰੋ', dailyPartial: 'ਰੋਜ਼ਾਨਾ ਚੁਣੌਤੀ ਗਿਣੀ ਨਹੀਂ ਗਈ: ਤੁਸੀਂ {t} ਵਿੱਚੋਂ {a} ਸਵਾਲ ਹੱਲ ਕੀਤੇ। ਪੂਰੀ ਕਰਨ ਲਈ ਸਾਰੇ {t} ਸਵਾਲ ਹੱਲ ਕਰੋ।',
+  lvHint: 'ਤੇਜ਼ ਕੁਇਜ਼, ਬੇਤਰਤੀਬ ਚੁਣੌਤੀ ਅਤੇ ਰੋਜ਼ਾਨਾ ਚੁਣੌਤੀ ਵਿੱਚ ਸ਼ੁਰੂਆਤੀ ਪੱਧਰ ਪਹਿਲਾਂ ਤੋਂ ਚੁਣਿਆ ਹੁੰਦਾ ਹੈ। ਖ਼ਾਸ ਚੁਣੌਤੀਆਂ, ਅੰਤਿਮ ਮੁਲਾਂਕਣ ਅਤੇ ਵਿਸ਼ਾ/ਅਧਿਆਇ ਕੁਇਜ਼ ਵਿੱਚ, ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਪੱਧਰ ਨਾ ਚੁਣੋ, ਔਖੇ ਸਵਾਲ (DSCR, ਪੂੰਜੀ ਅਤੇ ਲਾਭ ਸਮਾਯੋਜਨ) ਵੀ ਆਉਂਦੇ ਹਨ।',
+  simCashNote: 'ਉਪਕਰਨ ਦੇ ਪੈਸੇ ਸ਼ੁਰੂ ਵਿੱਚ ਇੱਕ ਹੀ ਵਾਰ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ (ਸਾਧਾਰਨ ਸੰਦ ₹8,000 ਜਾਂ ਮਸ਼ੀਨ ₹20,000)। ਇਹ ਦੁਬਾਰਾ ਨਹੀਂ ਕੱਟਦੇ; ਮਾਸਿਕ ਘਿਸਾਈ ਸਿਰਫ਼ ਲਾਭ ਦੀ ਐਂਟਰੀ ਹੈ, ਨਕਦੀ ਨਹੀਂ। ਵਿਕਰੀ ਮੁੱਲ ₹20 ਪ੍ਰਤੀ ਪੈਕੇਟ ਤੈਅ ਹੈ।',
+  nameNote: 'ਵਿਕਲਪਿਕ। ਤੁਹਾਡਾ ਨਾਂ ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਤੁਹਾਡੇ ਸਕੋਰਕਾਰਡ ਵਿੱਚ ਦਿਸਦਾ ਹੈ। ਇਹ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ ਅਤੇ ਨਤੀਜਾ ਸਾਂਝਾ ਕਰਨ ’ਤੇ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦਾ।',
+  simIntro: 'ਤੁਸੀਂ ਆਪਣੇ ₹50,000 ਨਾਲ ਸ਼ੁਰੂ ਕਰਦੇ ਹੋ। ਆਪਣੀ ਜਗ੍ਹਾ, ਉਪਕਰਨ, ਮਾਰਕੀਟਿੰਗ ਅਤੇ ਉਧਾਰ ਚੁਣੋ, ਫਿਰ ਤਿੰਨ ਮਹੀਨੇ ਚਲਾਓ ਅਤੇ ਵੇਖੋ ਕਿ ਮੁਨਾਫ਼ੇ ਅਤੇ ਨਕਦੀ ਨਾਲ ਕੀ ਹੁੰਦਾ ਹੈ। ਵਿਕਰੀ ਮੁੱਲ ਕਿਤਾਬ ਵਾਂਗ ₹20 ਪ੍ਰਤੀ ਪੈਕੇਟ ਤੈਅ ਹੈ।'
+});
+/* scheme date follows the app language */
+Object.keys(SCHEME_DATE).forEach(l => { UI[l].schemeDate = SCHEME_DATE[l]; });
+
+/* Explanations rewritten in 2.8.0: each now says why the marked answer is correct (English, Hindi, Punjabi). */
+const FIX_E = {
+  'CH08-004': { en: 'The book treats a market study as simple work you can do yourself: watch, count and ask customers. Write the date and source of every important fact.', hi: 'पुस्तक बाज़ार-अध्ययन को सरल काम मानती है जो आप स्वयं कर सकते हैं: देखें, गिनें और ग्राहकों से पूछें। हर महत्वपूर्ण तथ्य की तारीख और स्रोत लिखें।', pa: 'ਕਿਤਾਬ ਬਾਜ਼ਾਰ-ਅਧਿਐਨ ਨੂੰ ਸੌਖਾ ਕੰਮ ਮੰਨਦੀ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪ ਕਰ ਸਕਦੇ ਹੋ: ਵੇਖੋ, ਗਿਣੋ ਅਤੇ ਗਾਹਕਾਂ ਨੂੰ ਪੁੱਛੋ। ਹਰ ਮਹੱਤਵਪੂਰਨ ਤੱਥ ਦੀ ਤਾਰੀਖ ਅਤੇ ਸਰੋਤ ਲਿਖੋ।' },
+  'CH10-001': { en: 'Contribution is what each unit earns after its direct cost is paid. It is the amount left to cover fixed costs and then give profit. Break-even is where total contribution equals fixed costs.', hi: 'योगदान वह राशि है जो हर इकाई पर प्रत्यक्ष लागत चुकाने के बाद बचती है। यही स्थायी लागत चुकाने और फिर लाभ देने के लिए बचती है। ब्रेक-ईवन वह है जहाँ कुल योगदान स्थायी लागत के बराबर हो जाता है।', pa: 'ਯੋਗਦਾਨ ਉਹ ਰਕਮ ਹੈ ਜੋ ਹਰ ਇਕਾਈ ’ਤੇ ਸਿੱਧੀ ਲਾਗਤ ਦੇਣ ਤੋਂ ਬਾਅਦ ਬਚਦੀ ਹੈ। ਇਹੀ ਸਥਿਰ ਲਾਗਤ ਦੇਣ ਅਤੇ ਫਿਰ ਲਾਭ ਦੇਣ ਲਈ ਬਚਦੀ ਹੈ। ਬਰੇਕ-ਈਵਨ ਉਹ ਹੈ ਜਿੱਥੇ ਕੁੱਲ ਯੋਗਦਾਨ ਸਥਿਰ ਲਾਗਤ ਦੇ ਬਰਾਬਰ ਹੋ ਜਾਂਦਾ ਹੈ।' },
+  'CH11-004': { en: 'The conservative case is the cautious one: slower customer growth, less capacity used and late payments. The base case rests on what customers actually said, and the optimistic case assumes better results.', hi: 'सतर्क (कंज़र्वेटिव) परिदृश्य वह है जिसमें ग्राहक धीरे बढ़ते हैं, क्षमता कम उपयोग होती है और भुगतान देर से आते हैं। आधार परिदृश्य ग्राहकों के वास्तविक कथन पर टिका है, और आशावादी परिदृश्य बेहतर नतीजे मानता है।', pa: 'ਸਾਵਧਾਨ (ਕੰਜ਼ਰਵੇਟਿਵ) ਦ੍ਰਿਸ਼ ਉਹ ਹੈ ਜਿਸ ਵਿੱਚ ਗਾਹਕ ਹੌਲੀ ਵਧਦੇ ਹਨ, ਸਮਰੱਥਾ ਘੱਟ ਵਰਤੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਭੁਗਤਾਨ ਦੇਰ ਨਾਲ ਆਉਂਦੇ ਹਨ। ਆਧਾਰ ਦ੍ਰਿਸ਼ ਗਾਹਕਾਂ ਦੀਆਂ ਅਸਲ ਗੱਲਾਂ ’ਤੇ ਟਿਕਿਆ ਹੈ, ਅਤੇ ਆਸ਼ਾਵਾਦੀ ਦ੍ਰਿਸ਼ ਬਿਹਤਰ ਨਤੀਜੇ ਮੰਨਦਾ ਹੈ।' },
+  'CH08-011': { en: 'A gap becomes an opportunity only when customers are actually seen buying. Meena watched counters for a week and talked to twenty families before she trusted the gap.', hi: 'कोई ख़ाली जगह तभी अवसर बनती है जब ग्राहक सचमुच ख़रीदते दिखें। मीना ने एक सप्ताह काउंटर देखे और बीस परिवारों से बात की, तब उस ख़ाली जगह पर भरोसा किया।', pa: 'ਕੋਈ ਖ਼ਾਲੀ ਥਾਂ ਤਾਂ ਹੀ ਮੌਕਾ ਬਣਦੀ ਹੈ ਜਦੋਂ ਗਾਹਕ ਸੱਚਮੁੱਚ ਖ਼ਰੀਦਦੇ ਦਿਸਣ। ਮੀਨਾ ਨੇ ਇੱਕ ਹਫ਼ਤਾ ਕਾਊਂਟਰ ਵੇਖੇ ਅਤੇ ਵੀਹ ਪਰਿਵਾਰਾਂ ਨਾਲ ਗੱਲ ਕੀਤੀ, ਫਿਰ ਉਸ ਖ਼ਾਲੀ ਥਾਂ ’ਤੇ ਭਰੋਸਾ ਕੀਤਾ।' },
+  'CH34-003': { en: 'A new product should be tried on a small scale first, so a mistake costs little. Stay close to your own skills and customers when you diversify.', hi: 'नया उत्पाद पहले छोटे स्तर पर आज़माना चाहिए, ताकि ग़लती होने पर नुक़सान कम हो। विविधीकरण करते समय अपनी कुशलता और ग्राहकों के निकट रहें।', pa: 'ਨਵੀਂ ਵਸਤੂ ਪਹਿਲਾਂ ਛੋਟੇ ਪੱਧਰ ’ਤੇ ਅਜ਼ਮਾਉਣੀ ਚਾਹੀਦੀ ਹੈ, ਤਾਂ ਜੋ ਗ਼ਲਤੀ ਹੋਣ ’ਤੇ ਨੁਕਸਾਨ ਘੱਟ ਹੋਵੇ। ਵਿਭਿੰਨਤਾ ਕਰਦੇ ਸਮੇਂ ਆਪਣੇ ਹੁਨਰ ਅਤੇ ਗਾਹਕਾਂ ਦੇ ਨੇੜੇ ਰਹੋ।' },
+  'CH40-002': { en: 'Lakhpati Didi is measured by household income, not by gross sales or the size of a loan. The programme counts it under its own assessment method.', hi: 'लखपति दीदी का माप घरेलू आय है, कुल बिक्री या ऋण की राशि नहीं। कार्यक्रम इसे अपनी आकलन पद्धति से गिनता है।', pa: 'ਲਖਪਤੀ ਦੀਦੀ ਦਾ ਮਾਪ ਘਰੇਲੂ ਆਮਦਨ ਹੈ, ਕੁੱਲ ਵਿਕਰੀ ਜਾਂ ਕਰਜ਼ੇ ਦੀ ਰਕਮ ਨਹੀਂ। ਪ੍ਰੋਗਰਾਮ ਇਸ ਨੂੰ ਆਪਣੀ ਮੁਲਾਂਕਣ ਵਿਧੀ ਨਾਲ ਗਿਣਦਾ ਹੈ।' },
+  'CH40-004': { en: 'The book reports that 3.76 crore women had reached the Lakhpati Didi level by June 2026, against a national target of 6 crore by March 2029. Check current figures from official sources.', hi: 'पुस्तक के अनुसार जून 2026 तक 3.76 करोड़ महिलाएँ लखपति दीदी स्तर पर पहुँच चुकी थीं, जबकि राष्ट्रीय लक्ष्य मार्च 2029 तक 6 करोड़ का है। वर्तमान आँकड़े आधिकारिक स्रोत से देखें।', pa: 'ਕਿਤਾਬ ਅਨੁਸਾਰ ਜੂਨ 2026 ਤੱਕ 3.76 ਕਰੋੜ ਔਰਤਾਂ ਲਖਪਤੀ ਦੀਦੀ ਪੱਧਰ ’ਤੇ ਪਹੁੰਚ ਚੁੱਕੀਆਂ ਸਨ, ਜਦਕਿ ਰਾਸ਼ਟਰੀ ਟੀਚਾ ਮਾਰਚ 2029 ਤੱਕ 6 ਕਰੋੜ ਦਾ ਹੈ। ਮੌਜੂਦਾ ਅੰਕੜੇ ਸਰਕਾਰੀ ਸਰੋਤ ਤੋਂ ਵੇਖੋ।' },
+  'CH40-016': { en: 'The key lesson treats Lakhpati Didi as steady net household income of at least ₹1 lakh a year, not as a loan, turnover or savings target. So improve what already works before you borrow.', hi: 'मुख्य सीख लखपति दीदी को कम से कम ₹1 लाख वार्षिक स्थिर शुद्ध घरेलू आय मानती है, न कि ऋण, कारोबार या बचत का लक्ष्य। इसलिए उधार लेने से पहले जो चल रहा है उसे सुधारें।', pa: 'ਮੁੱਖ ਸਿੱਖਿਆ ਲਖਪਤੀ ਦੀਦੀ ਨੂੰ ਘੱਟੋ-ਘੱਟ ₹1 ਲੱਖ ਸਾਲਾਨਾ ਸਥਿਰ ਸ਼ੁੱਧ ਘਰੇਲੂ ਆਮਦਨ ਮੰਨਦੀ ਹੈ, ਨਾ ਕਿ ਕਰਜ਼ੇ, ਕਾਰੋਬਾਰ ਜਾਂ ਬੱਚਤ ਦਾ ਟੀਚਾ। ਇਸ ਲਈ ਉਧਾਰ ਲੈਣ ਤੋਂ ਪਹਿਲਾਂ ਜੋ ਚੱਲ ਰਿਹਾ ਹੈ ਉਸ ਨੂੰ ਸੁਧਾਰੋ।' },
+  'CH17-012': { en: 'A Lakhpati Didi is an SHG woman whose household earns at least ₹1 lakh a year from sustained livelihoods. The book gives a national target of 6 crore such women by March 2029.', hi: 'लखपति दीदी वह SHG महिला है जिसका परिवार स्थायी आजीविकाओं से कम से कम ₹1 लाख वार्षिक कमाता है। पुस्तक मार्च 2029 तक ऐसी 6 करोड़ महिलाओं का राष्ट्रीय लक्ष्य बताती है।', pa: 'ਲਖਪਤੀ ਦੀਦੀ ਉਹ SHG ਔਰਤ ਹੈ ਜਿਸ ਦਾ ਪਰਿਵਾਰ ਸਥਾਈ ਰੋਜ਼ੀ-ਰੋਟੀ ਦੇ ਸਾਧਨਾਂ ਤੋਂ ਘੱਟੋ-ਘੱਟ ₹1 ਲੱਖ ਸਾਲਾਨਾ ਕਮਾਉਂਦਾ ਹੈ। ਕਿਤਾਬ ਮਾਰਚ 2029 ਤੱਕ ਅਜਿਹੀਆਂ 6 ਕਰੋੜ ਔਰਤਾਂ ਦਾ ਰਾਸ਼ਟਰੀ ਟੀਚਾ ਦੱਸਦੀ ਹੈ।' },
+  'CH35-005': { en: 'A small pilot, with real customers and real costs, shows problems that planning on paper does not. Visiting an existing enterprise and talking to customers adds to what you learn.', hi: 'असली ग्राहकों और असली लागत के साथ छोटा पायलट वे समस्याएँ दिखाता है जो काग़ज़ी योजना में नहीं दिखतीं। किसी मौजूदा उद्यम को देखना और ग्राहकों से बात करना सीख को और बढ़ाता है।', pa: 'ਅਸਲ ਗਾਹਕਾਂ ਅਤੇ ਅਸਲ ਲਾਗਤ ਨਾਲ ਛੋਟਾ ਪਾਇਲਟ ਉਹ ਸਮੱਸਿਆਵਾਂ ਦਿਖਾਉਂਦਾ ਹੈ ਜੋ ਕਾਗ਼ਜ਼ੀ ਯੋਜਨਾ ਵਿੱਚ ਨਹੀਂ ਦਿਸਦੀਆਂ। ਕਿਸੇ ਮੌਜੂਦਾ ਉੱਦਮ ਨੂੰ ਵੇਖਣਾ ਅਤੇ ਗਾਹਕਾਂ ਨਾਲ ਗੱਲ ਕਰਨਾ ਸਿੱਖਿਆ ਨੂੰ ਹੋਰ ਵਧਾਉਂਦਾ ਹੈ।' },
+  'CH24-012': { en: 'She lost 25 kg × ₹220.80 = ₹5,520 of chilli to damp. After setting off the ₹1,920 she saved, she is ₹3,600 worse off. A discount saves money only if the stock is used before it spoils.', hi: 'नमी से उसकी 25 किग्रा × ₹220.80 = ₹5,520 की मिर्च ख़राब हुई। बचाए गए ₹1,920 घटाने पर वह ₹3,600 घाटे में रही। छूट तभी बचाती है जब स्टॉक ख़राब होने से पहले इस्तेमाल हो।', pa: 'ਸਿੱਲ੍ਹ ਨਾਲ ਉਸ ਦੀ 25 ਕਿਲੋ × ₹220.80 = ₹5,520 ਦੀ ਮਿਰਚ ਖ਼ਰਾਬ ਹੋਈ। ਬਚਾਏ ₹1,920 ਘਟਾਉਣ ’ਤੇ ਉਹ ₹3,600 ਘਾਟੇ ਵਿੱਚ ਰਹੀ। ਛੋਟ ਤਾਂ ਹੀ ਬਚਾਉਂਦੀ ਹੈ ਜੇ ਭੰਡਾਰ ਖ਼ਰਾਬ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਵਰਤਿਆ ਜਾਵੇ।' }
+};
+BANK.forEach(q => { if (FIX_E[q.id]) q.e = FIX_E[q.id]; });
+/* One-time settings update for learners who used an earlier version: Beginner becomes the default unless they had already chosen a level. */
+if (!store.v280) { store.v280 = 1; if (!store.level) store.level = 1; store.lvlChosen = store.level > 1; try { saveStore(); } catch (e) { } }
+
+
+ if (!LANGS[store.lang]) store.lang = 'en';
 render();
 if (corruptNote) toast('Saved progress could not be read and was set aside. A fresh start was made.', 7000);
 function showUpdateBar(reg) {

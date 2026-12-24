@@ -4,6 +4,18 @@ An interactive, three-language (English / हिन्दी / ਪੰਜਾਬ�
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
 
+## What is new in 2.8.0
+
+- True/False: no tick or cross before answering; ✅/❌ appear only after the answer.
+- Counts: home, My Progress, subject cards and chapter lists now agree (1,668 unique questions; 1,235 chapter-linked, part of the same total; 50-question Final Assessment is separate; fresh practice sums are not counted). The "questions are being added" text shows only if a chapter is empty.
+- Government scheme questions show "As per current guidelines – please verify locally." and the home page shows "Scheme figures last updated" (edit `SCHEME_DATE` in the PART 9 block).
+- Beginner is the default for Quick Quiz, Random Challenge and the Daily Challenge. The Daily Challenge counts only when all questions are answered.
+- Previous button in quizzes; Home button asks the same confirmation as Exit.
+- Marks vs points line on the quiz screen; "1 mark" grammar; Final Assessment says repeats earn no points.
+- Simulation: setup shows how starting cash is worked out; intro states the price is fixed at ₹20.
+- Name is optional and is not included in shared text.
+- Eleven explanations rewritten (`FIX_E`), and every explanation now starts with the marked correct answer.
+
 ## Main features
 - 1,668 practice questions in 23 subjects: 1,235 chapter-mapped questions across all 41 book chapters (669 checked against book pages, plus 566 from the Question Bank PDF that are **not** page-checked) and 433 additional practice questions (business mathematics, accounting, practical situations, digital safety, SHG enterprises and case studies). Quick, subject-wise, chapter-wise, daily, mistake-review and special-challenge quizzes; bookmarks and a revision list.
 - **Final Assessment:** a fixed paper of 50 questions in eight areas with its own scorecard and best score; it does not change practice points or progress.
