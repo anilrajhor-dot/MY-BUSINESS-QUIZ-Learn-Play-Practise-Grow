@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MY BUSINESS QUIZ – Learn • Play • Practise • Grow</title>
+<title>MY BUSINESS MY FUTURE BOOK QUIZ – Learn • Play • Practise • Grow</title>
 <meta name="description" content="An interactive, three-language (English, Hindi and Punjabi) learning companion to the book My Business, My Future.">
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.json">
@@ -143,11 +143,11 @@ details>summary{cursor:pointer;font-weight:700;padding:6px 0}
 <div id="app"></div>
 <div id="modal"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<noscript><p style="padding:20px">Please enable JavaScript to use MY BUSINESS QUIZ.</p></noscript>
+<noscript><p style="padding:20px">Please enable JavaScript to use MY BUSINESS MY FUTURE BOOK QUIZ.</p></noscript>
 <script>
 'use strict';
 /* =====================================================================
-   MY BUSINESS QUIZ – Learn • Play • Practise • Grow
+   MY BUSINESS MY FUTURE BOOK QUIZ – Learn • Play • Practise • Grow
    An Interactive Learning Companion to "My Business, My Future"
    Single-file app: HTML5 + CSS3 + vanilla JavaScript. No server, no login.
 
@@ -310,7 +310,7 @@ const RULES = [
 /* ===================== PART 2 – UI TEXT ===================== */
 const UI = {};
 UI.en = {
-  appName: 'MY BUSINESS QUIZ', tagline: 'Learn • Play • Practise • Grow',
+  appName: 'MY BUSINESS MY FUTURE BOOK QUIZ', tagline: 'Learn • Play • Practise • Grow',
   subtitle: 'An Interactive Learning Companion to “My Business, My Future”',
   welcome: 'Welcome! 🙏',
   about: 'Practise business and accounting ideas through short quizzes. Listen to questions, answer by tapping or speaking, and learn from every mistake.',
@@ -363,7 +363,7 @@ UI.en = {
   fresh: 'Fresh practice question', ended: 'Quiz ended early', sec: 'sec', min: 'min', answeredN: 'answered', exitReview: 'Back to scorecard', anotherSet: 'Try a new set'
 };
 UI.hi = {
-  appName: 'MY BUSINESS QUIZ', tagline: 'सीखें • खेलें • अभ्यास करें • आगे बढ़ें',
+  appName: 'MY BUSINESS MY FUTURE BOOK QUIZ', tagline: 'सीखें • खेलें • अभ्यास करें • आगे बढ़ें',
   subtitle: 'पुस्तक “माय बिज़नेस, माय फ्यूचर” का इंटरैक्टिव अध्ययन साथी',
   welcome: 'स्वागत है! 🙏',
   about: 'छोटी क्विज़ के ज़रिए व्यवसाय और लेखांकन की अवधारणाओं का अभ्यास करें। प्रश्न सुनें, छूकर या बोलकर उत्तर दें और हर गलती से सीखें।',
@@ -6771,7 +6771,7 @@ function importFile(file) {
   fr.onerror = () => bad('cannot read');
   fr.onload = () => {
     let env; try { env = JSON.parse(fr.result); } catch (e) { return bad('not valid JSON'); }
-    if (!env || env.app !== 'mybusinessquiz' || typeof env.schema !== 'number') return bad('not a My Business Quiz progress file');
+    if (!env || env.app !== 'mybusinessquiz' || typeof env.schema !== 'number') return bad('not a My Business My Future Book Quiz progress file');
     if (env.schema > SCHEMA) return bad('file is from a newer version');
     const c = cleanStore(env.data); if (!c) return bad('progress data is damaged');
     const msg = T('importConfirm') + '\n' + T('importSummary') + ': ' + c.history.length + ' ' + T('totalQuizzes') + ', ' + Object.keys(c.qs).length + ' ' + T('questions') + ', ' + c.points + ' ' + T('points') + '.';
@@ -8463,7 +8463,7 @@ if (!store.v280) { store.v280 = 1; if (!store.level) store.level = 1; store.lvlC
    Certificate (PNG / print / share), 50:50 lifeline, optional timer, large-text mode, score graph,
    friend challenge link, Chapter Journey, weak-area practice, certificate gallery.
    Everything is stored on this device only. No question text or answer key was changed. */
-const APP_VER = '2.9.0';
+const APP_VER = '2.9.1';
 const APP_URL = 'https://anilrajhor-dot.github.io/MY-BUSINESS-QUIZ-Learn-Play-Practise-Grow/';
 const QR_ROWS = ["111111100110110100000001001111111", "100000101001100100001101001000001", "101110101110001011010001101011101", "101110100110000100011010001011101", "101110101001101111110001001011101", "100000101100110100110000001000001", "111111101010101010101010101111111", "000000001100101101101111100000000", "110100110011001111000111001110110", "111001001010111011111000111001001", "010010110110011000111110010011001", "010110001001111100100100011110011", "011010110001110000011101111001001", "111001011110101101101010101011111", "001000100001110001001011011111010", "001100000010010111110110101101010", "101001101110000100001110101010001", "010011011101111001010001100001100", "101101110010001010100100101001011", "010010011010101001110100101111000", "100111101101111111001110100101010", "001111010101110010111000011000101", "110100111100001001110110100001001", "011001000000110000010110101011011", "111011110101110001100000111110000", "000000001110001000001010100011001", "111111101101001001000000101010110", "100000100011110101100110100010001", "101110100100100000011010111110010", "101110101011101011010011101111111", "101110100010001000000011000110011", "100000101010001101001101110010000", "111111101011011010010110100001010"];
 const N29 = {
@@ -8472,21 +8472,21 @@ const N29 = {
     graphTitle: 'Score history', graphNote: 'Your last quizzes with 5 or more answers (oldest to newest). The dashed line is 60%.', graphNone: 'Finish two quizzes with 5 or more answers to see the graph.', graphAria: 'Line graph of your recent quiz scores',
     jTitle: 'Chapter Journey', jDesc: 'A badge for each of the 41 chapters', jIntro: 'A chapter badge is earned when you have tried at least 5 different questions of that chapter and your accuracy is 80% or more. Progress is counted from the questions you have answered on this device.', jEarned: 'chapter badges earned', jTried: 'tried', jAcc: 'accuracy', jMaster: 'Chapter badge earned', jGo: 'Practise', jNone: 'Not started', jOn: 'In progress', jQ: 'questions',
     weakGo: '🎯 Practise weak areas', weakD: 'A quiz of 10 questions from the topics where you scored below 60%.', weakNone: 'No weak area yet. A topic appears here after 5 answers with accuracy below 60%.', weakLbl: 'Weak-area practice',
-    fr: '🤝 Challenge a friend', frNone: 'This quiz has too few book questions to share.', frText: 'I scored {p}% in the MY BUSINESS QUIZ. Can you beat me? Same {n} questions:', frCopied: 'Challenge link copied.', frAsk: 'A friend has sent you a challenge: {n} questions. Score to beat: {p}%. Start now?', frYes: 'Start', frBeat: 'Friend’s score to beat', frYou: 'Your score', frLbl: 'Friend challenge', frWin: 'You beat your friend!', frTie: 'You matched your friend’s score.', frLose: 'Your friend is ahead. Try again!',
+    fr: '🤝 Challenge a friend', frNone: 'This quiz has too few book questions to share.', frText: 'I scored {p}% in the MY BUSINESS MY FUTURE BOOK QUIZ. Can you beat me? Same {n} questions:', frCopied: 'Challenge link copied.', frAsk: 'A friend has sent you a challenge: {n} questions. Score to beat: {p}%. Start now?', frYes: 'Start', frBeat: 'Friend’s score to beat', frYou: 'Your score', frLbl: 'Friend challenge', frWin: 'You beat your friend!', frTie: 'You matched your friend’s score.', frLose: 'Your friend is ahead. Try again!',
     helpAdd: ['New in 2.9.0: after a quiz with 5 or more answers, tap “Certificate” to make a certificate you can download, print or share.', 'In a quiz you can use “50:50” once to remove two wrong answers. Settings and Quiz Modes have an optional timer and a large-text mode.', 'Chapter Journey shows your progress in all 41 chapters. My Progress has a score graph and a button to practise weak areas. “Challenge a friend” sends the same questions as a link.'] },
   hi: { cert: '🎓 प्रमाणपत्र', certTitle: 'आपका प्रमाणपत्र', certName: 'आपका नाम (प्रमाणपत्र पर छपेगा)', certNote: 'आपका नाम केवल इसी फ़ोन पर लिखा जाता है। इसे कहीं अपलोड नहीं किया जाता।', certDl: '⬇ चित्र डाउनलोड करें (PNG)', certPrint: '🖨️ प्रिंट / PDF सहेजें', certShare: '📤 प्रमाणपत्र साझा करें', certNeed: 'प्रमाणपत्र के लिए कम से कम 5 प्रश्न हल करें।', certGal: 'मेरे प्रमाणपत्र', certGalD: 'इस डिवाइस पर बनाए गए प्रमाणपत्र', certNone: 'अभी कोई प्रमाणपत्र नहीं। 5 या अधिक उत्तरों वाली क्विज़ पूरी करके “प्रमाणपत्र” दबाएँ।', certOpen: 'खोलें', certDel: 'हटाएँ', certGalNote: 'केवल विवरण इसी डिवाइस पर सहेजा जाता है। खोलने पर चित्र दोबारा बनता है।', certDelQ: 'इस प्रमाणपत्र को इस डिवाइस से हटाएँ?', certAsk: 'पहले अपना नाम लिखें।', certShared: 'साझा किया गया।', certSaved: 'चित्र डाउनलोड हो गया।', close: '✖ बंद करें',
     life: '🪄 50:50', lifeUsed: '50:50 उपयोग हो गया', lifeNote: '50:50 दो गलत उत्तर हटा देता है। हर क्विज़ में इसे एक बार उपयोग कर सकते हैं। यह फ़ाइनल असेसमेंट में उपलब्ध नहीं है।', optTitle: 'क्विज़ विकल्प', timerTitle: 'हर प्रश्न के लिए टाइमर', timerOff: 'बंद', seniorTitle: 'बड़े अक्षर मोड', seniorD: 'हर स्क्रीन पर बड़े अक्षर और बटन', on: 'चालू', off: 'बंद', tmrUp: '⏰ समय पूरा – आप अब भी उत्तर दे सकते हैं। कोई अंक नहीं कटते।', optNote: 'टाइमर केवल समय दिखाता है। यह क्विज़ को रोकता नहीं और अंक नहीं काटता।',
     graphTitle: 'स्कोर का ग्राफ़', graphNote: '5 या अधिक उत्तरों वाली आपकी पिछली क्विज़ (पुरानी से नई)। बिंदीदार रेखा 60% है।', graphNone: 'ग्राफ़ देखने के लिए 5 या अधिक उत्तरों वाली दो क्विज़ पूरी करें।', graphAria: 'आपके हाल के क्विज़ स्कोर का रेखा-ग्राफ़',
     jTitle: 'अध्याय यात्रा', jDesc: 'सभी 41 अध्यायों के लिए बैज', jIntro: 'किसी अध्याय का बैज तब मिलता है जब आपने उस अध्याय के कम से कम 5 अलग प्रश्न हल किए हों और सटीकता 80% या अधिक हो। प्रगति इसी डिवाइस पर हल किए गए प्रश्नों से गिनी जाती है।', jEarned: 'अध्याय बैज मिले', jTried: 'हल किए', jAcc: 'सटीकता', jMaster: 'अध्याय बैज मिला', jGo: 'अभ्यास करें', jNone: 'शुरू नहीं', jOn: 'जारी', jQ: 'प्रश्न',
     weakGo: '🎯 कमज़ोर क्षेत्रों का अभ्यास', weakD: 'जिन विषयों में 60% से कम स्कोर रहा, उनके 10 प्रश्नों की क्विज़।', weakNone: 'अभी कोई कमज़ोर क्षेत्र नहीं। किसी विषय में 5 उत्तरों के बाद सटीकता 60% से कम हो तो वह यहाँ दिखता है।', weakLbl: 'कमज़ोर क्षेत्र अभ्यास',
-    fr: '🤝 दोस्त को चुनौती दें', frNone: 'इस क्विज़ में साझा करने लायक पुस्तक के प्रश्न बहुत कम हैं।', frText: 'मुझे MY BUSINESS QUIZ में {p}% मिले। क्या आप मुझे हरा सकते हैं? वही {n} प्रश्न:', frCopied: 'चुनौती का लिंक कॉपी हुआ।', frAsk: 'एक दोस्त ने आपको चुनौती भेजी है: {n} प्रश्न। हराने के लिए स्कोर: {p}%। अभी शुरू करें?', frYes: 'शुरू करें', frBeat: 'दोस्त का स्कोर', frYou: 'आपका स्कोर', frLbl: 'दोस्त की चुनौती', frWin: 'आपने दोस्त को हरा दिया!', frTie: 'आपका स्कोर दोस्त के बराबर रहा।', frLose: 'दोस्त आगे है। फिर कोशिश करें!',
+    fr: '🤝 दोस्त को चुनौती दें', frNone: 'इस क्विज़ में साझा करने लायक पुस्तक के प्रश्न बहुत कम हैं।', frText: 'मुझे MY BUSINESS MY FUTURE BOOK QUIZ में {p}% मिले। क्या आप मुझे हरा सकते हैं? वही {n} प्रश्न:', frCopied: 'चुनौती का लिंक कॉपी हुआ।', frAsk: 'एक दोस्त ने आपको चुनौती भेजी है: {n} प्रश्न। हराने के लिए स्कोर: {p}%। अभी शुरू करें?', frYes: 'शुरू करें', frBeat: 'दोस्त का स्कोर', frYou: 'आपका स्कोर', frLbl: 'दोस्त की चुनौती', frWin: 'आपने दोस्त को हरा दिया!', frTie: 'आपका स्कोर दोस्त के बराबर रहा।', frLose: 'दोस्त आगे है। फिर कोशिश करें!',
     helpAdd: ['2.9.0 में नया: 5 या अधिक उत्तरों वाली क्विज़ के बाद “प्रमाणपत्र” दबाकर प्रमाणपत्र बनाएँ, जिसे डाउनलोड, प्रिंट या साझा कर सकते हैं।', 'क्विज़ में “50:50” एक बार दबाकर दो गलत उत्तर हटाएँ। सेटिंग्स और क्विज़ मोड में वैकल्पिक टाइमर और बड़े अक्षर मोड हैं।', 'अध्याय यात्रा सभी 41 अध्यायों की प्रगति दिखाती है। मेरी प्रगति में स्कोर ग्राफ़ और कमज़ोर क्षेत्र अभ्यास का बटन है। “दोस्त को चुनौती दें” वही प्रश्न लिंक के रूप में भेजता है।'] },
   pa: { cert: '🎓 ਪ੍ਰਮਾਣ ਪੱਤਰ', certTitle: 'ਤੁਹਾਡਾ ਪ੍ਰਮਾਣ ਪੱਤਰ', certName: 'ਤੁਹਾਡਾ ਨਾਂ (ਪ੍ਰਮਾਣ ਪੱਤਰ ’ਤੇ ਛਪੇਗਾ)', certNote: 'ਤੁਹਾਡਾ ਨਾਂ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ। ਇਹ ਕਿਤੇ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ।', certDl: '⬇ ਤਸਵੀਰ ਡਾਊਨਲੋਡ ਕਰੋ (PNG)', certPrint: '🖨️ ਪ੍ਰਿੰਟ / PDF ਸੰਭਾਲੋ', certShare: '📤 ਪ੍ਰਮਾਣ ਪੱਤਰ ਸਾਂਝਾ ਕਰੋ', certNeed: 'ਪ੍ਰਮਾਣ ਪੱਤਰ ਲਈ ਘੱਟੋ-ਘੱਟ 5 ਸਵਾਲ ਹੱਲ ਕਰੋ।', certGal: 'ਮੇਰੇ ਪ੍ਰਮਾਣ ਪੱਤਰ', certGalD: 'ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਬਣਾਏ ਪ੍ਰਮਾਣ ਪੱਤਰ', certNone: 'ਹਾਲੇ ਕੋਈ ਪ੍ਰਮਾਣ ਪੱਤਰ ਨਹੀਂ। 5 ਜਾਂ ਵੱਧ ਜਵਾਬਾਂ ਵਾਲਾ ਕੁਇਜ਼ ਪੂਰਾ ਕਰ ਕੇ “ਪ੍ਰਮਾਣ ਪੱਤਰ” ਛੂਹੋ।', certOpen: 'ਖੋਲ੍ਹੋ', certDel: 'ਹਟਾਓ', certGalNote: 'ਸਿਰਫ਼ ਵੇਰਵੇ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ। ਖੋਲ੍ਹਣ ’ਤੇ ਤਸਵੀਰ ਦੁਬਾਰਾ ਬਣਦੀ ਹੈ।', certDelQ: 'ਇਸ ਪ੍ਰਮਾਣ ਪੱਤਰ ਨੂੰ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾਉਣਾ ਹੈ?', certAsk: 'ਪਹਿਲਾਂ ਆਪਣਾ ਨਾਂ ਲਿਖੋ।', certShared: 'ਸਾਂਝਾ ਕੀਤਾ ਗਿਆ।', certSaved: 'ਤਸਵੀਰ ਡਾਊਨਲੋਡ ਹੋ ਗਈ।', close: '✖ ਬੰਦ ਕਰੋ',
     life: '🪄 50:50', lifeUsed: '50:50 ਵਰਤਿਆ ਗਿਆ', lifeNote: '50:50 ਦੋ ਗਲਤ ਜਵਾਬ ਹਟਾ ਦਿੰਦਾ ਹੈ। ਹਰ ਕੁਇਜ਼ ਵਿੱਚ ਇਸਨੂੰ ਇੱਕ ਵਾਰ ਵਰਤ ਸਕਦੇ ਹੋ। ਇਹ ਫ਼ਾਈਨਲ ਅਸੈੱਸਮੈਂਟ ਵਿੱਚ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।', optTitle: 'ਕੁਇਜ਼ ਵਿਕਲਪ', timerTitle: 'ਹਰ ਸਵਾਲ ਲਈ ਟਾਈਮਰ', timerOff: 'ਬੰਦ', seniorTitle: 'ਵੱਡੇ ਅੱਖਰਾਂ ਵਾਲਾ ਮੋਡ', seniorD: 'ਹਰ ਸਕ੍ਰੀਨ ’ਤੇ ਵੱਡੇ ਅੱਖਰ ਅਤੇ ਬਟਨ', on: 'ਚਾਲੂ', off: 'ਬੰਦ', tmrUp: '⏰ ਸਮਾਂ ਪੂਰਾ – ਤੁਸੀਂ ਹਾਲੇ ਵੀ ਜਵਾਬ ਦੇ ਸਕਦੇ ਹੋ। ਕੋਈ ਅੰਕ ਨਹੀਂ ਕੱਟੇ ਜਾਂਦੇ।', optNote: 'ਟਾਈਮਰ ਸਿਰਫ਼ ਸਮਾਂ ਦਿਖਾਉਂਦਾ ਹੈ। ਇਹ ਕੁਇਜ਼ ਨਹੀਂ ਰੋਕਦਾ ਅਤੇ ਅੰਕ ਨਹੀਂ ਕੱਟਦਾ।',
     graphTitle: 'ਸਕੋਰ ਦਾ ਗ੍ਰਾਫ਼', graphNote: '5 ਜਾਂ ਵੱਧ ਜਵਾਬਾਂ ਵਾਲੇ ਤੁਹਾਡੇ ਪਿਛਲੇ ਕੁਇਜ਼ (ਪੁਰਾਣੇ ਤੋਂ ਨਵੇਂ)। ਬਿੰਦੀਦਾਰ ਲਕੀਰ 60% ਹੈ।', graphNone: 'ਗ੍ਰਾਫ਼ ਵੇਖਣ ਲਈ 5 ਜਾਂ ਵੱਧ ਜਵਾਬਾਂ ਵਾਲੇ ਦੋ ਕੁਇਜ਼ ਪੂਰੇ ਕਰੋ।', graphAria: 'ਤੁਹਾਡੇ ਹਾਲੀਆ ਕੁਇਜ਼ ਸਕੋਰਾਂ ਦਾ ਲਕੀਰ-ਗ੍ਰਾਫ਼',
     jTitle: 'ਅਧਿਆਇ ਸਫ਼ਰ', jDesc: 'ਸਾਰੇ 41 ਅਧਿਆਵਾਂ ਲਈ ਬੈਜ', jIntro: 'ਕਿਸੇ ਅਧਿਆਇ ਦਾ ਬੈਜ ਉਦੋਂ ਮਿਲਦਾ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਉਸ ਅਧਿਆਇ ਦੇ ਘੱਟੋ-ਘੱਟ 5 ਵੱਖਰੇ ਸਵਾਲ ਹੱਲ ਕੀਤੇ ਹੋਣ ਅਤੇ ਸ਼ੁੱਧਤਾ 80% ਜਾਂ ਵੱਧ ਹੋਵੇ। ਤਰੱਕੀ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਹੱਲ ਕੀਤੇ ਸਵਾਲਾਂ ਤੋਂ ਗਿਣੀ ਜਾਂਦੀ ਹੈ।', jEarned: 'ਅਧਿਆਇ ਬੈਜ ਮਿਲੇ', jTried: 'ਹੱਲ ਕੀਤੇ', jAcc: 'ਸ਼ੁੱਧਤਾ', jMaster: 'ਅਧਿਆਇ ਬੈਜ ਮਿਲਿਆ', jGo: 'ਅਭਿਆਸ ਕਰੋ', jNone: 'ਸ਼ੁਰੂ ਨਹੀਂ', jOn: 'ਜਾਰੀ', jQ: 'ਸਵਾਲ',
     weakGo: '🎯 ਕਮਜ਼ੋਰ ਖੇਤਰਾਂ ਦਾ ਅਭਿਆਸ', weakD: 'ਜਿਨ੍ਹਾਂ ਵਿਸ਼ਿਆਂ ਵਿੱਚ 60% ਤੋਂ ਘੱਟ ਸਕੋਰ ਰਿਹਾ, ਉਨ੍ਹਾਂ ਦੇ 10 ਸਵਾਲਾਂ ਦਾ ਕੁਇਜ਼।', weakNone: 'ਹਾਲੇ ਕੋਈ ਕਮਜ਼ੋਰ ਖੇਤਰ ਨਹੀਂ। ਕਿਸੇ ਵਿਸ਼ੇ ਵਿੱਚ 5 ਜਵਾਬਾਂ ਤੋਂ ਬਾਅਦ ਸ਼ੁੱਧਤਾ 60% ਤੋਂ ਘੱਟ ਹੋਵੇ ਤਾਂ ਉਹ ਇੱਥੇ ਦਿਸਦਾ ਹੈ।', weakLbl: 'ਕਮਜ਼ੋਰ ਖੇਤਰ ਅਭਿਆਸ',
-    fr: '🤝 ਦੋਸਤ ਨੂੰ ਚੁਣੌਤੀ ਦਿਓ', frNone: 'ਇਸ ਕੁਇਜ਼ ਵਿੱਚ ਸਾਂਝੇ ਕਰਨ ਲਈ ਕਿਤਾਬ ਦੇ ਸਵਾਲ ਬਹੁਤ ਘੱਟ ਹਨ।', frText: 'ਮੈਨੂੰ MY BUSINESS QUIZ ਵਿੱਚ {p}% ਮਿਲੇ। ਕੀ ਤੁਸੀਂ ਮੈਨੂੰ ਹਰਾ ਸਕਦੇ ਹੋ? ਉਹੀ {n} ਸਵਾਲ:', frCopied: 'ਚੁਣੌਤੀ ਦਾ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ।', frAsk: 'ਇੱਕ ਦੋਸਤ ਨੇ ਤੁਹਾਨੂੰ ਚੁਣੌਤੀ ਭੇਜੀ ਹੈ: {n} ਸਵਾਲ। ਹਰਾਉਣ ਲਈ ਸਕੋਰ: {p}%। ਹੁਣੇ ਸ਼ੁਰੂ ਕਰੀਏ?', frYes: 'ਸ਼ੁਰੂ ਕਰੋ', frBeat: 'ਦੋਸਤ ਦਾ ਸਕੋਰ', frYou: 'ਤੁਹਾਡਾ ਸਕੋਰ', frLbl: 'ਦੋਸਤ ਦੀ ਚੁਣੌਤੀ', frWin: 'ਤੁਸੀਂ ਦੋਸਤ ਨੂੰ ਹਰਾ ਦਿੱਤਾ!', frTie: 'ਤੁਹਾਡਾ ਸਕੋਰ ਦੋਸਤ ਦੇ ਬਰਾਬਰ ਰਿਹਾ।', frLose: 'ਦੋਸਤ ਅੱਗੇ ਹੈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ!',
+    fr: '🤝 ਦੋਸਤ ਨੂੰ ਚੁਣੌਤੀ ਦਿਓ', frNone: 'ਇਸ ਕੁਇਜ਼ ਵਿੱਚ ਸਾਂਝੇ ਕਰਨ ਲਈ ਕਿਤਾਬ ਦੇ ਸਵਾਲ ਬਹੁਤ ਘੱਟ ਹਨ।', frText: 'ਮੈਨੂੰ MY BUSINESS MY FUTURE BOOK QUIZ ਵਿੱਚ {p}% ਮਿਲੇ। ਕੀ ਤੁਸੀਂ ਮੈਨੂੰ ਹਰਾ ਸਕਦੇ ਹੋ? ਉਹੀ {n} ਸਵਾਲ:', frCopied: 'ਚੁਣੌਤੀ ਦਾ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ।', frAsk: 'ਇੱਕ ਦੋਸਤ ਨੇ ਤੁਹਾਨੂੰ ਚੁਣੌਤੀ ਭੇਜੀ ਹੈ: {n} ਸਵਾਲ। ਹਰਾਉਣ ਲਈ ਸਕੋਰ: {p}%। ਹੁਣੇ ਸ਼ੁਰੂ ਕਰੀਏ?', frYes: 'ਸ਼ੁਰੂ ਕਰੋ', frBeat: 'ਦੋਸਤ ਦਾ ਸਕੋਰ', frYou: 'ਤੁਹਾਡਾ ਸਕੋਰ', frLbl: 'ਦੋਸਤ ਦੀ ਚੁਣੌਤੀ', frWin: 'ਤੁਸੀਂ ਦੋਸਤ ਨੂੰ ਹਰਾ ਦਿੱਤਾ!', frTie: 'ਤੁਹਾਡਾ ਸਕੋਰ ਦੋਸਤ ਦੇ ਬਰਾਬਰ ਰਿਹਾ।', frLose: 'ਦੋਸਤ ਅੱਗੇ ਹੈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ!',
     helpAdd: ['2.9.0 ਵਿੱਚ ਨਵਾਂ: 5 ਜਾਂ ਵੱਧ ਜਵਾਬਾਂ ਵਾਲੇ ਕੁਇਜ਼ ਤੋਂ ਬਾਅਦ “ਪ੍ਰਮਾਣ ਪੱਤਰ” ਛੂਹ ਕੇ ਪ੍ਰਮਾਣ ਪੱਤਰ ਬਣਾਓ, ਜਿਸਨੂੰ ਡਾਊਨਲੋਡ, ਪ੍ਰਿੰਟ ਜਾਂ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ।', 'ਕੁਇਜ਼ ਵਿੱਚ “50:50” ਇੱਕ ਵਾਰ ਛੂਹ ਕੇ ਦੋ ਗਲਤ ਜਵਾਬ ਹਟਾਓ। ਸੈਟਿੰਗਾਂ ਅਤੇ ਕੁਇਜ਼ ਮੋਡ ਵਿੱਚ ਵਿਕਲਪਿਕ ਟਾਈਮਰ ਅਤੇ ਵੱਡੇ ਅੱਖਰਾਂ ਵਾਲਾ ਮੋਡ ਹਨ।', 'ਅਧਿਆਇ ਸਫ਼ਰ ਸਾਰੇ 41 ਅਧਿਆਵਾਂ ਦੀ ਤਰੱਕੀ ਦਿਖਾਉਂਦਾ ਹੈ। “ਮੇਰੀ ਤਰੱਕੀ” ਵਿੱਚ ਸਕੋਰ ਗ੍ਰਾਫ਼ ਅਤੇ ਕਮਜ਼ੋਰ ਖੇਤਰ ਅਭਿਆਸ ਦਾ ਬਟਨ ਹੈ। “ਦੋਸਤ ਨੂੰ ਚੁਣੌਤੀ ਦਿਓ” ਉਹੀ ਸਵਾਲ ਲਿੰਕ ਵਜੋਂ ਭੇਜਦਾ ਹੈ।'] }
 };
 Object.keys(N29).forEach(l => { const o = {}; Object.keys(N29[l]).forEach(k => { o['n_' + k] = N29[l][k]; }); UI[l] = Object.assign(UI[l] || {}, o); UI[l].help = (UI[l].help || []).concat(N29[l].helpAdd); });
@@ -8562,7 +8562,7 @@ function drawCert(info) {
   const x = cv.getContext('2d'), F = '"Noto Sans Devanagari","Noto Sans Gurmukhi","Segoe UI",system-ui,Arial,sans-serif', ach = info.kind === 'A';
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#fffdf6'); g.addColorStop(1, '#f3f9f7'); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.lineWidth = 14; x.strokeStyle = '#0f766e'; x.strokeRect(28, 28, W - 56, H - 56); x.lineWidth = 3; x.strokeStyle = '#b45309'; x.strokeRect(52, 52, W - 104, H - 104);
-  x.textAlign = 'center'; x.fillStyle = '#0f766e'; x.font = 'bold 40px ' + F; x.fillText('MY BUSINESS QUIZ', W / 2, 130);
+  x.textAlign = 'center'; x.fillStyle = '#0f766e'; x.font = 'bold 40px ' + F; x.fillText('MY BUSINESS MY FUTURE BOOK QUIZ', W / 2, 130);
   x.fillStyle = '#64748b'; x.font = '26px ' + F; x.fillText('Learn • Play • Practise • Grow', W / 2, 172);
   x.fillStyle = '#b45309'; x.font = 'bold 74px ' + F; x.fillText(ach ? C.achv : C.part, W / 2, 275);
   x.fillStyle = '#334155'; x.font = '32px ' + F; x.fillText(C.cert, W / 2, 345);
@@ -8608,7 +8608,7 @@ function refreshCert() { const img = $('certImg'); if (img && S.certInfo) { try 
 function certName() { const i = $('certName'), v = i ? i.value.trim().slice(0, 40) : (S.certInfo ? S.certInfo.name : ''); if (S.certInfo) { S.certInfo.name = v; store.name = v; const k = store.certs.findIndex(c => c.id === S.certInfo.id); if (k >= 0) store.certs[k].name = v; saveStore(); } return v; }
 document.addEventListener('change', e => { if (e.target && e.target.dataset && e.target.dataset.chg === 'certName') { certName(); refreshCert(); } });
 function certBlob(cb) { certName(); const cv = drawCert(S.certInfo); if (cv.toBlob) cv.toBlob(cb, 'image/png'); else cb(null); }
-function certFile() { return 'MyBusinessQuiz-Certificate-' + S.certInfo.id + '.png'; }
+function certFile() { return 'MyBusinessMyFutureBookQuiz-Certificate-' + S.certInfo.id + '.png'; }
 function dlBlob(b, name) { const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(u); a.remove(); }, 1500); }
 
 /* ---- Chapter Journey ---- */

@@ -1,8 +1,12 @@
-# MY BUSINESS QUIZ – Learn • Play • Practise • Grow
+# MY BUSINESS MY FUTURE BOOK QUIZ – Learn • Play • Practise • Grow
 
 An interactive, three-language (English / हिन्दी / ਪੰਜਾਬੀ) learning companion to the book *My Business, My Future*. It is a single-file web app (`index.html`) that works in the browser, can be installed on a phone, and works offline after the first online visit. No login, no server, no external libraries.
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
+
+## What is new in 2.9.1
+
+- The app is now named **MY BUSINESS MY FUTURE BOOK QUIZ** (title, header, home screen name, certificate, share text, saved-file name). Nothing else changed.
 
 ## What is new in 2.9.0
 
@@ -71,7 +75,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.9.0`) to a new number, for example `2.9.1`.
+2. In `sw.js` change `const VERSION` (now `2.9.1`) to a new number, for example `2.9.2`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language

@@ -1,6 +1,6 @@
 {
-  "name": "MY BUSINESS QUIZ – Learn • Play • Practise • Grow",
-  "short_name": "Business Quiz",
+  "name": "MY BUSINESS MY FUTURE BOOK QUIZ – Learn • Play • Practise • Grow",
+  "short_name": "Book Quiz",
   "description": "An interactive, three-language (English, Hindi and Punjabi) learning companion to the book My Business, My Future.",
   "start_url": "./index.html",
   "scope": "./",
