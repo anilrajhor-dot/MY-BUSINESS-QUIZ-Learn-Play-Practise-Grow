@@ -7019,7 +7019,7 @@ function simStart(setup) {
     month: 0, cash: SIM.cash0 - eq.cost - init * eq.unit + (fin ? SIM.finAmt : 0), stock: init, credit: [], finLoan: fin ? SIM.finAmt : 0, ml: 0, rows: [], start: SIM.cash0,
     opening: { cash0: SIM.cash0, equipment: eq.cost, initStock: init, initStockCost: init * eq.unit, loan: fin ? SIM.finAmt : 0 } };
 }
-/* One month, following the rules card of "You Are the Business Owner!" (book p. 311):
+/* One month, following the rules card of "You Are the Business Owner!" (book p. 307):
    sold = smallest of demand, capacity and stock; spoilage = 10% of unsold packets (whole packets, rounded down);
    after the month's sales, material equal to the packets sold is bought for cash. Pure function: the state passed in is not changed. */
 function simMonth(st, dec) {
@@ -7053,14 +7053,14 @@ function simSummary(st) {
 
 Object.assign(UI.en, {
   simReserveNote: 'This reserve is a warning line, not a lock. The game lets your cash fall below it; the month-end result will flag it as a warning, and you decide how to respond.', simKeepReserve: 'Keep this reserve aside when working out the most initial stock I can buy (optional)',
-  simSource: 'This is an illustrative learning game based on the rules card of “You Are the Business Owner!” (pages 311–314 of the book). The figures are assumed. It is not a forecast of what any real business will earn.',
+  simSource: 'This is an illustrative learning game based on the rules card of “You Are the Business Owner!” (pages 307–310 of the book). The figures are assumed. It is not a forecast of what any real business will earn.',
   simInitStock: 'Initial stock: packets’ worth of material bought before you start', simOpenStock: 'Opening stock', simBought: 'Material bought after sales (equal to packets sold)', simCloseStock: 'Closing stock', simSold: 'Packets sold', simCumProfit: 'Profit so far (cumulative)', simCumCash: 'Cash compared with your ₹50,000', simStartCash: 'Starting cash after equipment and initial stock', simMaxInit: 'You can afford at most', simEmergType: 'Treat the ₹6,000 emergency payment as', simEmergPers: 'Personal / family payment (default assumption): cash only, not a business expense', simEmergBus: 'A business repair: cash and a business expense that reduces profit', simStockRec: 'Stock reconciliation (packets)', simDrawNote: 'Drawings are personal withdrawals: cash out, never a business expense.',
   simRulesL: ['You start with ₹50,000 of your own money. Selling price is ₹20 per packet.', 'Material costs ₹12 per packet with basic tools (₹8,000) and ₹11 with a machine (₹20,000).', 'Premises: home room (no rent, capacity 500 packets a month) or rented shed (₹2,500 a month, capacity 1,000).', 'Starting cash = ₹50,000 − equipment − initial stock (+ any loan). Initial stock is material bought before you start.', 'Financed machine: borrow ₹15,000 and pay ₹1,100 a month for three months (₹950 repays the loan, ₹150 is interest). Interest is a cost; repaying the loan is not.', 'Marketing: none ₹0 (demand 300 packets), low ₹1,000 (450), high ₹3,000 (650) a month.', 'Selling to shops on credit adds 250 packets of demand a month; shops pay after 60 days.', 'Packets sold in a month = the smallest of demand, capacity and packets in stock.', 'After each month’s sales you buy material equal to the packets sold and pay cash.', 'At month-end, 10% of packets still unsold are thrown away; their material cost is a loss.', 'You take ₹3,000 a month for your household (drawings): not a business expense. Depreciation is ₹333 a month on tools or machine: a cost in profit, not paid in cash.', 'In month 2 you must pay ₹6,000 (a family illness or a repair). If you do not have the cash, you borrow from a moneylender and pay ₹1,000 as a fee.'],
   simAssumL: ['The book does not say whether the ₹6,000 is personal or a business expense. The default follows the book’s score sheet (cash paid, not in profit). You can choose to treat it as a business repair.', 'The book does not say how the moneylender amount is repaid. Here the amount borrowed stays outstanding, and the ₹1,000 fee is counted as a cost in profit.', 'A cash shortfall is tested at the end of the month, after all receipts and payments.', 'Cash sales are filled first up to the marketing demand; the extra credit demand is filled by credit sales to shops.', 'The financed-machine loan has ₹12,150 outstanding after three months (₹950 × 3 repaid). The book gives no further payments, so none are shown.', 'Spoilage is counted in whole packets, rounded down (for example 48.6 packets → 48), which reproduces the book’s three sample outcomes.']
 });
 Object.assign(UI.hi, {
   simReserveNote: 'यह रिज़र्व एक चेतावनी-रेखा है, ताला नहीं। खेल में आपका नकद इससे नीचे जा सकता है; महीने के अंत का परिणाम इसे चेतावनी के रूप में दिखाएगा और आगे का निर्णय आपका होगा।', simKeepReserve: 'प्रारंभिक स्टॉक की अधिकतम सीमा निकालते समय यह रिज़र्व अलग रखें (वैकल्पिक)',
-  simSource: 'यह पुस्तक के खेल “आप हैं व्यवसाय के मालिक!” (पृष्ठ 311–314) के नियम-कार्ड पर आधारित एक उदाहरण-रूप सीखने का खेल है। आँकड़े मान लिए गए हैं। यह किसी वास्तविक व्यवसाय की कमाई का पूर्वानुमान नहीं है।',
+  simSource: 'यह पुस्तक के खेल “आप हैं व्यवसाय के मालिक!” (पृष्ठ 307–310) के नियम-कार्ड पर आधारित एक उदाहरण-रूप सीखने का खेल है। आँकड़े मान लिए गए हैं। यह किसी वास्तविक व्यवसाय की कमाई का पूर्वानुमान नहीं है।',
   simInitStock: 'प्रारंभिक स्टॉक: शुरू करने से पहले खरीदी सामग्री (कितने पैकेट के बराबर)', simOpenStock: 'प्रारंभिक स्टॉक', simBought: 'बिक्री के बाद खरीदी सामग्री (बिके पैकेटों के बराबर)', simCloseStock: 'अंतिम स्टॉक', simSold: 'बिके पैकेट', simCumProfit: 'अब तक का लाभ (संचयी)', simCumCash: 'आपके ₹50,000 की तुलना में नकद', simStartCash: 'उपकरण और प्रारंभिक स्टॉक के बाद शुरुआती नकद', simMaxInit: 'आप अधिकतम खरीद सकते हैं', simEmergType: '₹6,000 के आपातकालीन भुगतान को माना जाए', simEmergPers: 'निजी / पारिवारिक भुगतान (मूल मान्यता): केवल नकद, व्यावसायिक खर्च नहीं', simEmergBus: 'व्यवसाय की मरम्मत: नकद और व्यावसायिक खर्च जो लाभ घटाता है', simStockRec: 'स्टॉक का मिलान (पैकेट)', simDrawNote: 'आहरण निजी निकासी है: नकद बाहर जाता है, व्यावसायिक खर्च कभी नहीं।',
   simRulesL: ['आपके पास अपने ₹50,000 हैं। बिक्री मूल्य ₹20 प्रति पैकेट है।', 'साधारण औज़ारों (₹8,000) से सामग्री ₹12 और मशीन (₹20,000) से ₹11 प्रति पैकेट पड़ती है।', 'जगह: घर का कमरा (कोई किराया नहीं, महीने में 500 पैकेट क्षमता) या किराये का शेड (₹2,500 महीना, क्षमता 1,000)।', 'शुरुआती नकद = ₹50,000 − उपकरण − प्रारंभिक स्टॉक (+ कोई ऋण)। प्रारंभिक स्टॉक शुरू करने से पहले खरीदी सामग्री है।', 'उधार की मशीन: ₹15,000 उधार लेकर तीन महीने ₹1,100 महीना चुकाएँ (₹950 ऋण चुकाता है, ₹150 ब्याज है)। ब्याज लागत है; ऋण चुकाना लागत नहीं है।', 'प्रचार: कोई नहीं ₹0 (माँग 300 पैकेट), कम ₹1,000 (450), अधिक ₹3,000 (650) प्रति माह।', 'दुकानों को उधार बेचने से हर महीने 250 पैकेट की माँग बढ़ती है; दुकानें 60 दिन बाद भुगतान करती हैं।', 'महीने में बिके पैकेट = माँग, क्षमता और स्टॉक में से सबसे कम।', 'हर महीने की बिक्री के बाद आप बिके पैकेटों के बराबर सामग्री नकद खरीदते हैं।', 'महीने के अंत में बिना बिके पैकेटों का 10% फेंक दिया जाता है; उनकी सामग्री लागत हानि है।', 'आप घर के लिए हर महीने ₹3,000 लेते हैं (आहरण): व्यावसायिक खर्च नहीं। औज़ार या मशीन पर मूल्यह्रास ₹333 महीना है: लाभ में लागत, नकद में भुगतान नहीं।', 'महीना 2 में आपको ₹6,000 चुकाने हैं (परिवार में बीमारी या मरम्मत)। नकद न हो तो साहूकार से उधार लेकर ₹1,000 फ़ीस देनी पड़ती है।'],
   simAssumL: ['पुस्तक यह नहीं बताती कि ₹6,000 निजी है या व्यावसायिक खर्च। मूल विकल्प पुस्तक की स्कोर शीट के अनुसार है (नकद भुगतान, लाभ में नहीं)। आप इसे व्यवसाय की मरम्मत मानना भी चुन सकते हैं।', 'पुस्तक यह नहीं बताती कि साहूकार का उधार कैसे चुकता है। यहाँ उधार की राशि बकाया रहती है और ₹1,000 की फ़ीस लाभ में लागत मानी गई है।', 'नकद की कमी महीने के अंत में, सभी प्राप्तियों और भुगतानों के बाद जाँची जाती है।', 'नकद बिक्री पहले प्रचार से बनी माँग तक पूरी की जाती है; उधार की अतिरिक्त माँग दुकानों को उधार बिक्री से पूरी होती है।', 'उधार की मशीन के ऋण में तीन महीने बाद ₹12,150 बकाया रहते हैं (₹950 × 3 चुकाए)। पुस्तक में आगे के भुगतान नहीं दिए गए, इसलिए नहीं दिखाए गए।', 'खराबी पूर्ण पैकेट में, नीचे की ओर पूर्णांकित की जाती है (जैसे 48.6 पैकेट → 48); इससे पुस्तक के तीनों उदाहरण-परिणाम ठीक मिलते हैं।']
@@ -7499,7 +7499,7 @@ Object.assign(ACT, {
 });
 /* ===================== PUNJABI (ਪੰਜਾਬੀ) – screen text. Missing keys fall back to English. Unreviewed by a native reader. ===================== */
 UI.pa = {
-  appName: 'ਮਾਈ ਬਿਜ਼ਨਸ ਕੁਇਜ਼', tagline: 'ਸਿੱਖੋ • ਖੇਡੋ • ਅਭਿਆਸ ਕਰੋ • ਅੱਗੇ ਵਧੋ',
+  appName: 'MY BUSINESS MY FUTURE BOOK QUIZ', tagline: 'ਸਿੱਖੋ • ਖੇਡੋ • ਅਭਿਆਸ ਕਰੋ • ਅੱਗੇ ਵਧੋ',
   subtitle: '“ਮਾਈ ਬਿਜ਼ਨਸ, ਮਾਈ ਫਿਊਚਰ” ਦਾ ਇੰਟਰਐਕਟਿਵ ਸਿੱਖਣ ਸਾਥੀ',
   welcome: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! 🙏',
   about: 'ਛੋਟੇ ਕੁਇਜ਼ਾਂ ਰਾਹੀਂ ਕਾਰੋਬਾਰ ਅਤੇ ਲੇਖਾਕਾਰੀ ਦੇ ਵਿਚਾਰਾਂ ਦਾ ਅਭਿਆਸ ਕਰੋ। ਸਵਾਲ ਸੁਣੋ, ਛੂਹ ਕੇ ਜਾਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦਿਓ, ਅਤੇ ਹਰ ਗਲਤੀ ਤੋਂ ਸਿੱਖੋ।',
@@ -7616,7 +7616,7 @@ UI.pa = {
   ccNote: 'ਇਹ ਐਪ ਸਿਰਫ਼ ਬਣਤਰ, ਹਿੰਦੀ ਪਾਠ, ਦੁਹਰਾਏ ਸ਼ਬਦ ਅਤੇ ਪੰਨੇ ਦਾ ਹਵਾਲਾ ਦਰਜ ਹੋਣ ਦੀ ਜਾਂਚ ਕਰਦੀ ਹੈ। ਇਹ ਇਹ ਸਾਬਤ ਨਹੀਂ ਕਰਦੀ ਕਿ ਕੋਈ ਜਵਾਬ ਸਹੀ ਹੈ। ਜਵਾਬ-ਕੁੰਜੀਆਂ, ਹਿਸਾਬ ਅਤੇ ਪੰਨੇ ਦੇ ਹਵਾਲੇ ਐਪ ਤੋਂ ਬਾਹਰ ਜਾਂਚੇ ਗਏ; ਕੀ ਜਾਂਚਿਆ ਗਿਆ ਅਤੇ ਕੀ ਨਹੀਂ, ਇਹ QUESTION_BANK_AUDIT.md ਵਿੱਚ ਵੇਖੋ।',
   simReserveNote: 'ਇਹ ਰਿਜ਼ਰਵ ਇੱਕ ਚੇਤਾਵਨੀ ਰੇਖਾ ਹੈ, ਤਾਲਾ ਨਹੀਂ। ਖੇਡ ਤੁਹਾਡੀ ਨਕਦੀ ਨੂੰ ਇਸ ਤੋਂ ਹੇਠਾਂ ਡਿੱਗਣ ਦਿੰਦੀ ਹੈ; ਮਹੀਨੇ ਦੇ ਅੰਤ ਦਾ ਨਤੀਜਾ ਇਸਨੂੰ ਚੇਤਾਵਨੀ ਵਜੋਂ ਦਿਖਾਏਗਾ, ਅਤੇ ਤੁਸੀਂ ਫ਼ੈਸਲਾ ਕਰੋਗੇ ਕਿ ਕੀ ਕਰਨਾ ਹੈ।',
   simKeepReserve: 'ਸਭ ਤੋਂ ਵੱਧ ਸ਼ੁਰੂਆਤੀ ਸਟਾਕ ਦਾ ਹਿਸਾਬ ਲਾਉਂਦੇ ਸਮੇਂ ਇਹ ਰਿਜ਼ਰਵ ਵੱਖਰਾ ਰੱਖੋ (ਵਿਕਲਪਿਕ)',
-  simSource: 'ਇਹ “ਤੁਸੀਂ ਕਾਰੋਬਾਰ ਦੇ ਮਾਲਕ ਹੋ!” ਦੇ ਨਿਯਮ-ਕਾਰਡ (ਕਿਤਾਬ ਦੇ ਪੰਨੇ 311–314) ’ਤੇ ਅਧਾਰਿਤ ਇੱਕ ਉਦਾਹਰਨ ਵਾਲੀ ਸਿੱਖਣ ਦੀ ਖੇਡ ਹੈ। ਅੰਕੜੇ ਮੰਨੇ ਹੋਏ ਹਨ। ਇਹ ਕਿਸੇ ਅਸਲ ਕਾਰੋਬਾਰ ਦੀ ਕਮਾਈ ਦਾ ਅਨੁਮਾਨ ਨਹੀਂ ਹੈ।',
+  simSource: 'ਇਹ “ਤੁਸੀਂ ਕਾਰੋਬਾਰ ਦੇ ਮਾਲਕ ਹੋ!” ਦੇ ਨਿਯਮ-ਕਾਰਡ (ਕਿਤਾਬ ਦੇ ਪੰਨੇ 307–310) ’ਤੇ ਅਧਾਰਿਤ ਇੱਕ ਉਦਾਹਰਨ ਵਾਲੀ ਸਿੱਖਣ ਦੀ ਖੇਡ ਹੈ। ਅੰਕੜੇ ਮੰਨੇ ਹੋਏ ਹਨ। ਇਹ ਕਿਸੇ ਅਸਲ ਕਾਰੋਬਾਰ ਦੀ ਕਮਾਈ ਦਾ ਅਨੁਮਾਨ ਨਹੀਂ ਹੈ।',
   simOpenStock: 'ਸ਼ੁਰੂਆਤੀ ਸਟਾਕ', simBought: 'ਵਿਕਰੀ ਤੋਂ ਬਾਅਦ ਖਰੀਦੀ ਸਮੱਗਰੀ (ਵਿਕੇ ਪੈਕਟਾਂ ਦੇ ਬਰਾਬਰ)', simCloseStock: 'ਅੰਤਿਮ ਸਟਾਕ', simSold: 'ਵਿਕੇ ਪੈਕਟ',
   simCumProfit: 'ਹੁਣ ਤੱਕ ਦਾ ਮੁਨਾਫ਼ਾ (ਕੁੱਲ)', simCumCash: 'ਤੁਹਾਡੇ ₹50,000 ਦੇ ਮੁਕਾਬਲੇ ਨਕਦੀ', simStartCash: 'ਉਪਕਰਨ ਅਤੇ ਸ਼ੁਰੂਆਤੀ ਸਟਾਕ ਤੋਂ ਬਾਅਦ ਸ਼ੁਰੂਆਤੀ ਨਕਦੀ', simMaxInit: 'ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ ਇੰਨਾ ਖ਼ਰੀਦ ਸਕਦੇ ਹੋ',
   simEmergType: '₹6,000 ਦੇ ਐਮਰਜੈਂਸੀ ਭੁਗਤਾਨ ਨੂੰ ਇਸ ਤਰ੍ਹਾਂ ਮੰਨੋ', simEmergPers: 'ਨਿੱਜੀ / ਪਰਿਵਾਰਕ ਭੁਗਤਾਨ (ਮੂਲ ਮੰਨਿਆ ਗਿਆ): ਸਿਰਫ਼ ਨਕਦੀ, ਵਪਾਰਕ ਖ਼ਰਚ ਨਹੀਂ',
@@ -8375,7 +8375,7 @@ loadStore(); if (!LANGS[store.lang]) store.lang = 'en';
 
 /* ===================== PART 9 – VERSION 2.8.0 CORRECTIONS ===================== */
 /* Scheme figures follow the book as printed (edition date below). Change SCHEME_DATE here when the scheme questions are next checked. */
-const SCHEME_DATE = { en: '2 December 2026', hi: '2 दिसंबर 2026', pa: '2 ਦਸੰਬਰ 2026' };
+const SCHEME_DATE = { en: '27 December 2026', hi: '27 दिसंबर 2026', pa: '27 ਦਸੰਬਰ 2026' };
 /* Difficulty: Beginner is the default for Quick Quiz, Random Challenge and Daily Challenge. Everything else uses all levels unless the learner picks a level. */
 function lvlAll() { return store.lvlChosen ? (store.level || 0) : 0; }
 const SCHEME_NAME = /DAY-?NRLM|\bNRLM\b|Revolving Fund|\bRF\b|\bCIF\b|SVANidhi|PMEGP|\bMudra\b|Shishu|Kishor|Tarun|PMJJBY|PMSBY|Jeevan Jyoti|Suraksha Bima|WEAF|CGTMSE|Stand-Up India|PMFME|TReDS|GeM|subvention|credit guarantee|Lakhpati|Vishwakarma|Atal Pension/i;
@@ -8453,6 +8453,67 @@ const FIX_E = {
   'CH24-012': { en: 'She lost 25 kg × ₹220.80 = ₹5,520 of chilli to damp. After setting off the ₹1,920 she saved, she is ₹3,600 worse off. A discount saves money only if the stock is used before it spoils.', hi: 'नमी से उसकी 25 किग्रा × ₹220.80 = ₹5,520 की मिर्च ख़राब हुई। बचाए गए ₹1,920 घटाने पर वह ₹3,600 घाटे में रही। छूट तभी बचाती है जब स्टॉक ख़राब होने से पहले इस्तेमाल हो।', pa: 'ਸਿੱਲ੍ਹ ਨਾਲ ਉਸ ਦੀ 25 ਕਿਲੋ × ₹220.80 = ₹5,520 ਦੀ ਮਿਰਚ ਖ਼ਰਾਬ ਹੋਈ। ਬਚਾਏ ₹1,920 ਘਟਾਉਣ ’ਤੇ ਉਹ ₹3,600 ਘਾਟੇ ਵਿੱਚ ਰਹੀ। ਛੋਟ ਤਾਂ ਹੀ ਬਚਾਉਂਦੀ ਹੈ ਜੇ ਭੰਡਾਰ ਖ਼ਰਾਬ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਵਰਤਿਆ ਜਾਵੇ।' }
 };
 BANK.forEach(q => { if (FIX_E[q.id]) q.e = FIX_E[q.id]; });
+
+/* ===================== PART 9B – VERSION 2.10.0: ALIGNED WITH THE FINAL EDITION OF THE BOOK =====================
+   Checked against My_Business_My_Future_Final_Edition.pdf (corrected, 27 December 2026).
+   1. Book page numbers: every chapter question and case-study question now points to the Final Edition page.
+   2. Answer and figure corrections where the app differed from the Final Edition (listed in FIX210).
+   3. Punjabi explanations: a stray " |" at the end of 1,411 explanations is removed. */
+const PG210 = {1:[14,13,14,14,14,14,14,14,15,16,15,15,15,15,15],2:[18,18,18,18,19,18,18,18,17,19,19,19,19,19,17],3:[22,22,24,22,22,22,21,21,23,23,23,22,22,23,22],4:[25,25,26,26,26,26,27,27,27,27,27,27,30,30,27],5:[32,32,32,32,32,32,33,33,33,33,34,34,34,35,35],6:[37,37,37,38,38,38,38,38,38,38,38,39,39,39,41],7:[44,44,44,44,44,45,45,45,45,45,45,46,45,46,46],8:[48,48,47,48,48,48,48,48,49,49,49,50,51,52,52],9:[54,54,53,54,54,54,54,56,56,56,57,57,57,58,58],10:[59,59,59,60,60,60,61,60,61,61,62,62,64,64,65],11:[67,67,68,68,68,68,68,68,68,69,69,69,69,69,68],12:[71,71,71,71,72,72,72,72,72,72,72,72,73,73,74],13:[76,76,80,76,77,77,77,77,78,78,79,79,80,84,91],14:[110,115,111,111,111,111,112,112,113,113,114,115,115,115,116],15:[118,118,118,118,118,119,119,119,119,120,120,120,121,120,119],16:[122,122,122,122,122,123,123,123,123,123,123,124,124,124,125],17:[126,126,126,127,127,128,128,128,128,129,129,129,130,131,132],18:[134,134,134,134,134,134,134,134,135,135,135,135,135,134,134],19:[137,137,138,138,138,138,139,139,139,140,140,141,141,141,142],20:[144,144,144,144,145,146,146,146,147,147,147,148,148,148,148,149,149,150,150,151,151,152],21:[155,156,156,156,156,156,156,157,157,157,158,157,158,159,157],22:[160,160,160,160,161,161,161,161,161,162,162,162,163,163,163],23:[165,165,165,166,166,166,166,167,167,166,166,166,167,168,168],24:[170,171,171,172,172,171,172,173,171,172,174,174,174,176,176],25:[177,177,177,177,178,178,178,178,178,178,178,179,180,181,181],26:[183,182,183,183,183,183,183,184,185,185,185,186,187,187,188,188],27:[191,191,191,192,192,196,198,198,198,199,200,200,202,203,203],28:[205,205,206,206,206,206,206,206,206,207,207,207,207,209,209],29:[211,211,211,212,212,212,213,213,213,213,213,213,214,214,214,215],30:[216,216,217,217,217,217,218,218,218,218,219,219,219,220,220,221,220,221],31:[222,223,223,223,223,223,224,224,224,226,226,226,227,228,227,228,229,229,230,230],32:[231,232,232,233,233,233,234,235,235,235,235,237,237,237,238,239,239,239,240,240,241,241,241],33:[243,243,243,243,244,244,245,245,245,245,245,245,246,246,246,247,247],34:[250,250,250,250,250,250,251,251,251,251,251,252,252,252,253,254,254,255,255,255,255,257,258,258,259],35:[261,261,261,261,262,262,262,262,262,262,262,263,263,263,263,263,263],36:[265,265,265,265,265,265,265,266,266,267,267,267,267,268,269,269,270,270,270],37:[271,272,272,272,272,272,272,273,273,273,273,273,273,273,274],38:[275,275,275,276,276,276,276,276,276,276,277,277,277,277,278,278,278,279,279,279],39:[281,281,281,281,282,282,282,282,282,282,282,283,283,283,283],40:[285,285,285,285,285,285,285,286,286,286,286,287,287,287,287,287],41:[288,288,289,289,289,289,289,290,290,290,292,292,292,292,292,292,292,292,293,293]};
+const CSPG210 = {'CS-001':295,'CS-002':295,'CS-003':295,'CS-004':295,'CS-005':295,'CS-006':295,'CS-007':295,'CS-008':296,'CS-009':296,'CS-010':296,'CS-011':296,'CS-012':296,'CS-013':296,'CS-014':296,'CS-015':297,'CS-016':297,'CS-017':297,'CS-018':297,'CS-019':298,'CS-020':297};
+BANK.forEach(q => {
+  const m = /^CH(\d\d)-(\d\d\d)$/.exec(q.id);
+  if (m) { const arr = PG210[+m[1]], p = arr && arr[+m[2] - 1]; if (p) { q.pg = p; q.src = 'My Business, My Future, Ch. ' + (+m[1]) + ', p. ' + p; } }
+  if (CSPG210[q.id] && q.src) q.src = q.src.replace(/p\. \d+/, 'p. ' + CSPG210[q.id]);
+});
+const FIX210 = {
+  'CH16-014': [['8,265', '8,262']],
+  'QB16-13': [['8,265', '8,262']],
+  'QB17-09': [['2,175', '2,174'], ['8,265', '8,262']],
+  'QB17-10': [['2,175', '2,174'], ['8,265', '8,262'], ['= ₹5,220', '≈ ₹5,220']],
+  'CH26-008': [['1,110', '810'], ['1,890', '2,190']],
+  'CH26-009': [['1,890', '2,190']],
+  'QB26-14': [['1,110', '810'], ['1,890', '2,190']]
+};
+const fix210 = (v, pairs) => {
+  if (v == null) return v;
+  if (typeof v === 'string') return pairs.reduce((s, [a, b]) => s.split(a).join(b), v);
+  if (Array.isArray(v)) return v.map(x => fix210(x, pairs));
+  if (typeof v === 'object') { const o = {}; Object.keys(v).forEach(k => { o[k] = fix210(v[k], pairs); }); return o; }
+  return v;
+};
+const SET210 = {
+  'CH26-008': {
+    q: { en: 'Gopal’s flour is ₹30,000 a month. A 5% discount on three months’ flour saves ₹4,500. He borrows the extra ₹55,500 at 12% a year; as it is used up over two months, the interest is about ₹810. Storage losses are ₹1,500. What is the net benefit?',
+         hi: 'गोपाल का आटा ₹30,000 प्रति माह है। तीन महीने के आटे पर 5% छूट से ₹4,500 बचते हैं। वह अतिरिक्त ₹55,500 12% वार्षिक पर उधार लेता है; यह पैसा दो महीनों में खप जाता है, इसलिए ब्याज लगभग ₹810 है। भंडारण हानि ₹1,500 है। शुद्ध लाभ कितना है?',
+         pa: 'ਗੋਪਾਲ ਦਾ ਆਟਾ ਮਹੀਨੇ ਦਾ ₹30,000 ਹੈ। ਤਿੰਨ ਮਹੀਨਿਆਂ ਦੇ ਆਟੇ ’ਤੇ 5% ਛੋਟ ਨਾਲ ₹4,500 ਦੀ ਬੱਚਤ ਹੁੰਦੀ ਹੈ। ਉਹ ਵਾਧੂ ₹55,500 12% ਸਾਲਾਨਾ ’ਤੇ ਉਧਾਰ ਲੈਂਦਾ ਹੈ; ਇਹ ਪੈਸਾ ਦੋ ਮਹੀਨਿਆਂ ਵਿੱਚ ਖਪ ਜਾਂਦਾ ਹੈ, ਇਸ ਲਈ ਵਿਆਜ ਲਗਭਗ ₹810 ਹੈ। ਭੰਡਾਰਨ ਦਾ ਨੁਕਸਾਨ ₹1,500 ਹੈ। ਸ਼ੁੱਧ ਲਾਭ ਕੀ ਹੈ?' }
+  },
+  'QB38-04': {
+    q: { en: 'Why should Chanda not write a made-up sales figure such as ₹30,000?', hi: 'चंदा को ₹30,000 जैसा गढ़ा हुआ बिक्री का आँकड़ा क्यों नहीं लिखना चाहिए?', pa: 'ਚੰਦਾ ਨੂੰ ₹30,000 ਵਰਗਾ ਮਨਘੜਤ ਵਿਕਰੀ ਦਾ ਅੰਕੜਾ ਕਿਉਂ ਨਹੀਂ ਲਿਖਣਾ ਚਾਹੀਦਾ?' },
+    opt: [2, { en: 'The figure must come from Reshma’s own records', hi: 'आँकड़ा रेशमा के अपने रिकॉर्ड से आना चाहिए', pa: 'ਅੰਕੜਾ ਰੇਸ਼ਮਾ ਦੇ ਆਪਣੇ ਰਿਕਾਰਡ ਤੋਂ ਆਉਣਾ ਚਾਹੀਦਾ ਹੈ' }]
+  },
+  'CH26-014': {
+    e: { en: 'EPF generally applies to establishments with 20 or more employees, and its wage ceiling is ₹25,000 a month from 17 September 2026. Confirm with EPFO or the labour office.',
+         hi: 'EPF आम तौर पर 20 या अधिक कर्मचारियों वाले प्रतिष्ठानों पर लागू होता है, और 17 सितंबर 2026 से इसकी वेतन सीमा ₹25,000 प्रति माह है। EPFO या श्रम कार्यालय से पुष्टि करें।',
+         pa: 'EPF ਆਮ ਤੌਰ ’ਤੇ 20 ਜਾਂ ਵੱਧ ਮੁਲਾਜ਼ਮਾਂ ਵਾਲੇ ਅਦਾਰਿਆਂ ’ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਅਤੇ 17 ਸਤੰਬਰ 2026 ਤੋਂ ਇਸ ਦੀ ਤਨਖ਼ਾਹ ਸੀਮਾ ₹25,000 ਪ੍ਰਤੀ ਮਹੀਨਾ ਹੈ। EPFO ਜਾਂ ਕਿਰਤ ਦਫ਼ਤਰ ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।' }
+  },
+  'CH41-008': {
+    e: { en: 'Under the RBI master circular for 2025-26 the rate is 7% a year on credit up to ₹3 lakh, and only while the account stays regular. Above ₹3 lakh and up to ₹5 lakh it is the lower of the bank’s MCLR and 10%. Ask the bank and the SRLM what applies now.',
+         hi: 'RBI के 2025-26 के मास्टर परिपत्र के अनुसार ₹3 लाख तक के ऋण पर दर 7% वार्षिक है, और यह तभी मिलती है जब खाता नियमित रहे। ₹3 लाख से ऊपर और ₹5 लाख तक दर बैंक के MCLR और 10% में से जो कम हो, वह है। अभी क्या लागू है, बैंक और SRLM से पूछें।',
+         pa: 'RBI ਦੇ 2025-26 ਦੇ ਮਾਸਟਰ ਸਰਕੂਲਰ ਅਨੁਸਾਰ ₹3 ਲੱਖ ਤੱਕ ਦੇ ਕਰਜ਼ੇ ’ਤੇ ਦਰ 7% ਸਾਲਾਨਾ ਹੈ, ਅਤੇ ਇਹ ਤਾਂ ਹੀ ਮਿਲਦੀ ਹੈ ਜੇ ਖਾਤਾ ਨਿਯਮਤ ਰਹੇ। ₹3 ਲੱਖ ਤੋਂ ਉੱਪਰ ਅਤੇ ₹5 ਲੱਖ ਤੱਕ ਦਰ ਬੈਂਕ ਦੇ MCLR ਅਤੇ 10% ਵਿੱਚੋਂ ਜੋ ਘੱਟ ਹੋਵੇ, ਉਹ ਹੈ। ਹੁਣ ਕੀ ਲਾਗੂ ਹੈ, ਬੈਂਕ ਅਤੇ SRLM ਤੋਂ ਪੁੱਛੋ।' }
+  }
+};
+BANK.forEach(q => {
+  const f = FIX210[q.id];
+  if (f) ['q', 'o', 'e', 'c', 'kw'].forEach(k => { if (q[k] != null) q[k] = fix210(q[k], f); });
+  const s = SET210[q.id];
+  if (s) {
+    if (s.q) q.q = Object.assign({}, q.q, s.q);
+    if (s.e) q.e = Object.assign({}, q.e, s.e);
+    if (s.opt && q.o) { const [i, t] = s.opt; Object.keys(t).forEach(l => { if (q.o[l]) { q.o[l] = q.o[l].slice(); q.o[l][i] = t[l]; } }); }
+  }
+  ['q', 'e', 'c'].forEach(k => { if (q[k] && typeof q[k].pa === 'string') q[k] = Object.assign({}, q[k], { pa: q[k].pa.replace(/\s*\|\s*$/, '') }); });
+});
 /* One-time settings update for learners who used an earlier version: Beginner becomes the default unless they had already chosen a level. */
 if (!store.v280) { store.v280 = 1; if (!store.level) store.level = 1; store.lvlChosen = store.level > 1; try { saveStore(); } catch (e) { } }
 
@@ -8463,7 +8524,7 @@ if (!store.v280) { store.v280 = 1; if (!store.level) store.level = 1; store.lvlC
    Certificate (PNG / print / share), 50:50 lifeline, optional timer, large-text mode, score graph,
    friend challenge link, Chapter Journey, weak-area practice, certificate gallery.
    Everything is stored on this device only. No question text or answer key was changed. */
-const APP_VER = '2.9.1';
+const APP_VER = '2.10.0';
 const APP_URL = 'https://anilrajhor-dot.github.io/MY-BUSINESS-QUIZ-Learn-Play-Practise-Grow/';
 const QR_ROWS = ["111111100110110100000001001111111", "100000101001100100001101001000001", "101110101110001011010001101011101", "101110100110000100011010001011101", "101110101001101111110001001011101", "100000101100110100110000001000001", "111111101010101010101010101111111", "000000001100101101101111100000000", "110100110011001111000111001110110", "111001001010111011111000111001001", "010010110110011000111110010011001", "010110001001111100100100011110011", "011010110001110000011101111001001", "111001011110101101101010101011111", "001000100001110001001011011111010", "001100000010010111110110101101010", "101001101110000100001110101010001", "010011011101111001010001100001100", "101101110010001010100100101001011", "010010011010101001110100101111000", "100111101101111111001110100101010", "001111010101110010111000011000101", "110100111100001001110110100001001", "011001000000110000010110101011011", "111011110101110001100000111110000", "000000001110001000001010100011001", "111111101101001001000000101010110", "100000100011110101100110100010001", "101110100100100000011010111110010", "101110101011101011010011101111111", "101110100010001000000011000110011", "100000101010001101001101110010000", "111111101011011010010110100001010"];
 const N29 = {
