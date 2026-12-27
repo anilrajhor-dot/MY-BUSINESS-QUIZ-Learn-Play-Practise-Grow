@@ -4,6 +4,24 @@ An interactive, three-language (English / हिन्दी / ਪੰਜਾਬ�
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
 
+## What is new in 2.9.0
+
+Features brought over from the "If a Banker Becomes a Doctor" quiz. No question, option, answer or explanation was changed (1,668 questions as before).
+
+- **Certificate:** after a quiz with 5 or more answers, tap "Certificate". Type your name (kept only on the phone), then download a PNG, print or save as PDF, or share the picture. Achievement certificate at 60% or more, otherwise Participation. It shows score, grade, quiz name, date, a certificate ID, a QR code to the live quiz, and the line that it is a free learning quiz and not a professional qualification. English, Hindi and Punjabi.
+- **My Certificates:** a list on the home screen of certificates made on this device (details only; the picture is redrawn when opened).
+- **50:50 lifeline:** once per quiz, removes two wrong options. Not available in the Final Assessment, True/False or matching questions.
+- **Optional timer:** off, 30, 60 or 90 seconds per question (Settings and Quiz Modes). It only shows time; it never stops the quiz or removes marks.
+- **Large-text mode:** bigger letters and buttons on every screen.
+- **Score graph** in My Progress (last 15 quizzes with 5 or more answers; dashed line at 60%).
+- **Chapter Journey:** a badge for each of the 41 chapters (at least 5 different questions tried and 80% accuracy).
+- **Practise weak areas:** a 10-question quiz from topics below 60% (needs 5 answers in the topic).
+- **Challenge a friend:** shares the same book questions as a link with your score to beat. No name is sent.
+- Confetti now also appears at 80% and above (it was 90%).
+- Fix: choosing "All levels" is now remembered after the app is reopened (it used to return to Beginner).
+- Not copied from the other app, because they need material that is not available here: "From the book" chapter summaries, book cover and order button, launch video, ECG and prescription-stamp theme.
+- The Punjabi text of the new features is unreviewed. Tested only in desktop Chrome at phone size; not tested on real phones.
+
 ## What is new in 2.8.0
 
 - True/False: no tick or cross before answering; ✅/❌ appear only after the answer.
@@ -53,7 +71,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.7.10`) to a new number, for example `2.7.11`.
+2. In `sw.js` change `const VERSION` (now `2.9.0`) to a new number, for example `2.9.1`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language

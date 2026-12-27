@@ -8358,6 +8358,19 @@ Object.assign(ACT, {
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'askQ') { e.preventDefault(); ACT.askGo(); } });
 
 /* ---- start-up and PWA update notice ---- */
+/* ---- storage of the new settings (kept on this device only) ---- */
+function xtra(o, s) {
+  if (!o || !s || typeof o !== 'object') return s;
+  const lab = l => (l && typeof l.en === 'string') ? { en: l.en.slice(0, 200), hi: String(l.hi || l.en).slice(0, 200), pa: l.pa ? String(l.pa).slice(0, 200) : undefined } : { en: 'Quiz', hi: 'क्विज़' };
+  s.senior = !!o.senior; if (o.v280) { s.v280 = 1; s.lvlChosen = !!o.lvlChosen; } s.timer = [0, 30, 60, 90].includes(o.timer) ? o.timer : 0;
+  s.certs = Array.isArray(o.certs) ? o.certs.filter(c => c && typeof c.id === 'string' && typeof c.pct === 'number').slice(0, 30).map(c => ({ id: c.id.slice(0, 24), d: +c.d || 0, pct: Math.max(0, Math.min(100, Math.round(c.pct))), marks: +c.marks || 0, max: +c.max || 0, total: +c.total || 0, kind: c.kind === 'A' ? 'A' : 'P', lbl: lab(c.lbl), name: String(c.name || '').slice(0, 40) })) : [];
+  return s;
+}
+const _cleanStore = cleanStore; cleanStore = function (o) { return xtra(o, _cleanStore(o)); };
+const _defaultStore = defaultStore; defaultStore = function () { const s = _defaultStore(); s.senior = false; s.timer = 0; s.certs = []; return s; };
+store.senior = false; store.timer = 0; store.certs = [];
+
+
 loadStore(); if (!LANGS[store.lang]) store.lang = 'en';
 
 /* ===================== PART 9 – VERSION 2.8.0 CORRECTIONS ===================== */
@@ -8445,6 +8458,269 @@ if (!store.v280) { store.v280 = 1; if (!store.level) store.level = 1; store.lvlC
 
 
  if (!LANGS[store.lang]) store.lang = 'en';
+
+/* ===================== PART 10 – VERSION 2.9.0: NEW LEARNER FEATURES =====================
+   Certificate (PNG / print / share), 50:50 lifeline, optional timer, large-text mode, score graph,
+   friend challenge link, Chapter Journey, weak-area practice, certificate gallery.
+   Everything is stored on this device only. No question text or answer key was changed. */
+const APP_VER = '2.9.0';
+const APP_URL = 'https://anilrajhor-dot.github.io/MY-BUSINESS-QUIZ-Learn-Play-Practise-Grow/';
+const QR_ROWS = ["111111100110110100000001001111111", "100000101001100100001101001000001", "101110101110001011010001101011101", "101110100110000100011010001011101", "101110101001101111110001001011101", "100000101100110100110000001000001", "111111101010101010101010101111111", "000000001100101101101111100000000", "110100110011001111000111001110110", "111001001010111011111000111001001", "010010110110011000111110010011001", "010110001001111100100100011110011", "011010110001110000011101111001001", "111001011110101101101010101011111", "001000100001110001001011011111010", "001100000010010111110110101101010", "101001101110000100001110101010001", "010011011101111001010001100001100", "101101110010001010100100101001011", "010010011010101001110100101111000", "100111101101111111001110100101010", "001111010101110010111000011000101", "110100111100001001110110100001001", "011001000000110000010110101011011", "111011110101110001100000111110000", "000000001110001000001010100011001", "111111101101001001000000101010110", "100000100011110101100110100010001", "101110100100100000011010111110010", "101110101011101011010011101111111", "101110100010001000000011000110011", "100000101010001101001101110010000", "111111101011011010010110100001010"];
+const N29 = {
+  en: { cert: '🎓 Certificate', certTitle: 'Your certificate', certName: 'Your name (printed on the certificate)', certNote: 'Your name is typed only on this phone. It is not uploaded anywhere.', certDl: '⬇ Download picture (PNG)', certPrint: '🖨️ Print / Save as PDF', certShare: '📤 Share certificate', certNeed: 'Answer at least 5 questions to get a certificate.', certGal: 'My Certificates', certGalD: 'Certificates you made on this device', certNone: 'No certificates yet. Finish a quiz with 5 or more answers and tap “Certificate”.', certOpen: 'Open', certDel: 'Remove', certGalNote: 'Only the details are saved on this device. The picture is drawn again when you open it.', certDelQ: 'Remove this certificate from this device?', certAsk: 'Type your name first.', certShared: 'Shared.', certSaved: 'Picture downloaded.', close: '✖ Close',
+    life: '🪄 50:50', lifeUsed: '50:50 used', lifeNote: '50:50 removes two wrong answers. You can use it once in each quiz. It is not available in the Final Assessment.', optTitle: 'Quiz options', timerTitle: 'Timer for each question', timerOff: 'Off', seniorTitle: 'Large-text mode', seniorD: 'Bigger letters and buttons on every screen', on: 'On', off: 'Off', tmrUp: '⏰ Time is up – you may still answer. No marks are lost.', optNote: 'The timer only shows the time. It never stops the quiz or takes marks away.',
+    graphTitle: 'Score history', graphNote: 'Your last quizzes with 5 or more answers (oldest to newest). The dashed line is 60%.', graphNone: 'Finish two quizzes with 5 or more answers to see the graph.', graphAria: 'Line graph of your recent quiz scores',
+    jTitle: 'Chapter Journey', jDesc: 'A badge for each of the 41 chapters', jIntro: 'A chapter badge is earned when you have tried at least 5 different questions of that chapter and your accuracy is 80% or more. Progress is counted from the questions you have answered on this device.', jEarned: 'chapter badges earned', jTried: 'tried', jAcc: 'accuracy', jMaster: 'Chapter badge earned', jGo: 'Practise', jNone: 'Not started', jOn: 'In progress', jQ: 'questions',
+    weakGo: '🎯 Practise weak areas', weakD: 'A quiz of 10 questions from the topics where you scored below 60%.', weakNone: 'No weak area yet. A topic appears here after 5 answers with accuracy below 60%.', weakLbl: 'Weak-area practice',
+    fr: '🤝 Challenge a friend', frNone: 'This quiz has too few book questions to share.', frText: 'I scored {p}% in the MY BUSINESS QUIZ. Can you beat me? Same {n} questions:', frCopied: 'Challenge link copied.', frAsk: 'A friend has sent you a challenge: {n} questions. Score to beat: {p}%. Start now?', frYes: 'Start', frBeat: 'Friend’s score to beat', frYou: 'Your score', frLbl: 'Friend challenge', frWin: 'You beat your friend!', frTie: 'You matched your friend’s score.', frLose: 'Your friend is ahead. Try again!',
+    helpAdd: ['New in 2.9.0: after a quiz with 5 or more answers, tap “Certificate” to make a certificate you can download, print or share.', 'In a quiz you can use “50:50” once to remove two wrong answers. Settings and Quiz Modes have an optional timer and a large-text mode.', 'Chapter Journey shows your progress in all 41 chapters. My Progress has a score graph and a button to practise weak areas. “Challenge a friend” sends the same questions as a link.'] },
+  hi: { cert: '🎓 प्रमाणपत्र', certTitle: 'आपका प्रमाणपत्र', certName: 'आपका नाम (प्रमाणपत्र पर छपेगा)', certNote: 'आपका नाम केवल इसी फ़ोन पर लिखा जाता है। इसे कहीं अपलोड नहीं किया जाता।', certDl: '⬇ चित्र डाउनलोड करें (PNG)', certPrint: '🖨️ प्रिंट / PDF सहेजें', certShare: '📤 प्रमाणपत्र साझा करें', certNeed: 'प्रमाणपत्र के लिए कम से कम 5 प्रश्न हल करें।', certGal: 'मेरे प्रमाणपत्र', certGalD: 'इस डिवाइस पर बनाए गए प्रमाणपत्र', certNone: 'अभी कोई प्रमाणपत्र नहीं। 5 या अधिक उत्तरों वाली क्विज़ पूरी करके “प्रमाणपत्र” दबाएँ।', certOpen: 'खोलें', certDel: 'हटाएँ', certGalNote: 'केवल विवरण इसी डिवाइस पर सहेजा जाता है। खोलने पर चित्र दोबारा बनता है।', certDelQ: 'इस प्रमाणपत्र को इस डिवाइस से हटाएँ?', certAsk: 'पहले अपना नाम लिखें।', certShared: 'साझा किया गया।', certSaved: 'चित्र डाउनलोड हो गया।', close: '✖ बंद करें',
+    life: '🪄 50:50', lifeUsed: '50:50 उपयोग हो गया', lifeNote: '50:50 दो गलत उत्तर हटा देता है। हर क्विज़ में इसे एक बार उपयोग कर सकते हैं। यह फ़ाइनल असेसमेंट में उपलब्ध नहीं है।', optTitle: 'क्विज़ विकल्प', timerTitle: 'हर प्रश्न के लिए टाइमर', timerOff: 'बंद', seniorTitle: 'बड़े अक्षर मोड', seniorD: 'हर स्क्रीन पर बड़े अक्षर और बटन', on: 'चालू', off: 'बंद', tmrUp: '⏰ समय पूरा – आप अब भी उत्तर दे सकते हैं। कोई अंक नहीं कटते।', optNote: 'टाइमर केवल समय दिखाता है। यह क्विज़ को रोकता नहीं और अंक नहीं काटता।',
+    graphTitle: 'स्कोर का ग्राफ़', graphNote: '5 या अधिक उत्तरों वाली आपकी पिछली क्विज़ (पुरानी से नई)। बिंदीदार रेखा 60% है।', graphNone: 'ग्राफ़ देखने के लिए 5 या अधिक उत्तरों वाली दो क्विज़ पूरी करें।', graphAria: 'आपके हाल के क्विज़ स्कोर का रेखा-ग्राफ़',
+    jTitle: 'अध्याय यात्रा', jDesc: 'सभी 41 अध्यायों के लिए बैज', jIntro: 'किसी अध्याय का बैज तब मिलता है जब आपने उस अध्याय के कम से कम 5 अलग प्रश्न हल किए हों और सटीकता 80% या अधिक हो। प्रगति इसी डिवाइस पर हल किए गए प्रश्नों से गिनी जाती है।', jEarned: 'अध्याय बैज मिले', jTried: 'हल किए', jAcc: 'सटीकता', jMaster: 'अध्याय बैज मिला', jGo: 'अभ्यास करें', jNone: 'शुरू नहीं', jOn: 'जारी', jQ: 'प्रश्न',
+    weakGo: '🎯 कमज़ोर क्षेत्रों का अभ्यास', weakD: 'जिन विषयों में 60% से कम स्कोर रहा, उनके 10 प्रश्नों की क्विज़।', weakNone: 'अभी कोई कमज़ोर क्षेत्र नहीं। किसी विषय में 5 उत्तरों के बाद सटीकता 60% से कम हो तो वह यहाँ दिखता है।', weakLbl: 'कमज़ोर क्षेत्र अभ्यास',
+    fr: '🤝 दोस्त को चुनौती दें', frNone: 'इस क्विज़ में साझा करने लायक पुस्तक के प्रश्न बहुत कम हैं।', frText: 'मुझे MY BUSINESS QUIZ में {p}% मिले। क्या आप मुझे हरा सकते हैं? वही {n} प्रश्न:', frCopied: 'चुनौती का लिंक कॉपी हुआ।', frAsk: 'एक दोस्त ने आपको चुनौती भेजी है: {n} प्रश्न। हराने के लिए स्कोर: {p}%। अभी शुरू करें?', frYes: 'शुरू करें', frBeat: 'दोस्त का स्कोर', frYou: 'आपका स्कोर', frLbl: 'दोस्त की चुनौती', frWin: 'आपने दोस्त को हरा दिया!', frTie: 'आपका स्कोर दोस्त के बराबर रहा।', frLose: 'दोस्त आगे है। फिर कोशिश करें!',
+    helpAdd: ['2.9.0 में नया: 5 या अधिक उत्तरों वाली क्विज़ के बाद “प्रमाणपत्र” दबाकर प्रमाणपत्र बनाएँ, जिसे डाउनलोड, प्रिंट या साझा कर सकते हैं।', 'क्विज़ में “50:50” एक बार दबाकर दो गलत उत्तर हटाएँ। सेटिंग्स और क्विज़ मोड में वैकल्पिक टाइमर और बड़े अक्षर मोड हैं।', 'अध्याय यात्रा सभी 41 अध्यायों की प्रगति दिखाती है। मेरी प्रगति में स्कोर ग्राफ़ और कमज़ोर क्षेत्र अभ्यास का बटन है। “दोस्त को चुनौती दें” वही प्रश्न लिंक के रूप में भेजता है।'] },
+  pa: { cert: '🎓 ਪ੍ਰਮਾਣ ਪੱਤਰ', certTitle: 'ਤੁਹਾਡਾ ਪ੍ਰਮਾਣ ਪੱਤਰ', certName: 'ਤੁਹਾਡਾ ਨਾਂ (ਪ੍ਰਮਾਣ ਪੱਤਰ ’ਤੇ ਛਪੇਗਾ)', certNote: 'ਤੁਹਾਡਾ ਨਾਂ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ। ਇਹ ਕਿਤੇ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ।', certDl: '⬇ ਤਸਵੀਰ ਡਾਊਨਲੋਡ ਕਰੋ (PNG)', certPrint: '🖨️ ਪ੍ਰਿੰਟ / PDF ਸੰਭਾਲੋ', certShare: '📤 ਪ੍ਰਮਾਣ ਪੱਤਰ ਸਾਂਝਾ ਕਰੋ', certNeed: 'ਪ੍ਰਮਾਣ ਪੱਤਰ ਲਈ ਘੱਟੋ-ਘੱਟ 5 ਸਵਾਲ ਹੱਲ ਕਰੋ।', certGal: 'ਮੇਰੇ ਪ੍ਰਮਾਣ ਪੱਤਰ', certGalD: 'ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਬਣਾਏ ਪ੍ਰਮਾਣ ਪੱਤਰ', certNone: 'ਹਾਲੇ ਕੋਈ ਪ੍ਰਮਾਣ ਪੱਤਰ ਨਹੀਂ। 5 ਜਾਂ ਵੱਧ ਜਵਾਬਾਂ ਵਾਲਾ ਕੁਇਜ਼ ਪੂਰਾ ਕਰ ਕੇ “ਪ੍ਰਮਾਣ ਪੱਤਰ” ਛੂਹੋ।', certOpen: 'ਖੋਲ੍ਹੋ', certDel: 'ਹਟਾਓ', certGalNote: 'ਸਿਰਫ਼ ਵੇਰਵੇ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ। ਖੋਲ੍ਹਣ ’ਤੇ ਤਸਵੀਰ ਦੁਬਾਰਾ ਬਣਦੀ ਹੈ।', certDelQ: 'ਇਸ ਪ੍ਰਮਾਣ ਪੱਤਰ ਨੂੰ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾਉਣਾ ਹੈ?', certAsk: 'ਪਹਿਲਾਂ ਆਪਣਾ ਨਾਂ ਲਿਖੋ।', certShared: 'ਸਾਂਝਾ ਕੀਤਾ ਗਿਆ।', certSaved: 'ਤਸਵੀਰ ਡਾਊਨਲੋਡ ਹੋ ਗਈ।', close: '✖ ਬੰਦ ਕਰੋ',
+    life: '🪄 50:50', lifeUsed: '50:50 ਵਰਤਿਆ ਗਿਆ', lifeNote: '50:50 ਦੋ ਗਲਤ ਜਵਾਬ ਹਟਾ ਦਿੰਦਾ ਹੈ। ਹਰ ਕੁਇਜ਼ ਵਿੱਚ ਇਸਨੂੰ ਇੱਕ ਵਾਰ ਵਰਤ ਸਕਦੇ ਹੋ। ਇਹ ਫ਼ਾਈਨਲ ਅਸੈੱਸਮੈਂਟ ਵਿੱਚ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।', optTitle: 'ਕੁਇਜ਼ ਵਿਕਲਪ', timerTitle: 'ਹਰ ਸਵਾਲ ਲਈ ਟਾਈਮਰ', timerOff: 'ਬੰਦ', seniorTitle: 'ਵੱਡੇ ਅੱਖਰਾਂ ਵਾਲਾ ਮੋਡ', seniorD: 'ਹਰ ਸਕ੍ਰੀਨ ’ਤੇ ਵੱਡੇ ਅੱਖਰ ਅਤੇ ਬਟਨ', on: 'ਚਾਲੂ', off: 'ਬੰਦ', tmrUp: '⏰ ਸਮਾਂ ਪੂਰਾ – ਤੁਸੀਂ ਹਾਲੇ ਵੀ ਜਵਾਬ ਦੇ ਸਕਦੇ ਹੋ। ਕੋਈ ਅੰਕ ਨਹੀਂ ਕੱਟੇ ਜਾਂਦੇ।', optNote: 'ਟਾਈਮਰ ਸਿਰਫ਼ ਸਮਾਂ ਦਿਖਾਉਂਦਾ ਹੈ। ਇਹ ਕੁਇਜ਼ ਨਹੀਂ ਰੋਕਦਾ ਅਤੇ ਅੰਕ ਨਹੀਂ ਕੱਟਦਾ।',
+    graphTitle: 'ਸਕੋਰ ਦਾ ਗ੍ਰਾਫ਼', graphNote: '5 ਜਾਂ ਵੱਧ ਜਵਾਬਾਂ ਵਾਲੇ ਤੁਹਾਡੇ ਪਿਛਲੇ ਕੁਇਜ਼ (ਪੁਰਾਣੇ ਤੋਂ ਨਵੇਂ)। ਬਿੰਦੀਦਾਰ ਲਕੀਰ 60% ਹੈ।', graphNone: 'ਗ੍ਰਾਫ਼ ਵੇਖਣ ਲਈ 5 ਜਾਂ ਵੱਧ ਜਵਾਬਾਂ ਵਾਲੇ ਦੋ ਕੁਇਜ਼ ਪੂਰੇ ਕਰੋ।', graphAria: 'ਤੁਹਾਡੇ ਹਾਲੀਆ ਕੁਇਜ਼ ਸਕੋਰਾਂ ਦਾ ਲਕੀਰ-ਗ੍ਰਾਫ਼',
+    jTitle: 'ਅਧਿਆਇ ਸਫ਼ਰ', jDesc: 'ਸਾਰੇ 41 ਅਧਿਆਵਾਂ ਲਈ ਬੈਜ', jIntro: 'ਕਿਸੇ ਅਧਿਆਇ ਦਾ ਬੈਜ ਉਦੋਂ ਮਿਲਦਾ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਉਸ ਅਧਿਆਇ ਦੇ ਘੱਟੋ-ਘੱਟ 5 ਵੱਖਰੇ ਸਵਾਲ ਹੱਲ ਕੀਤੇ ਹੋਣ ਅਤੇ ਸ਼ੁੱਧਤਾ 80% ਜਾਂ ਵੱਧ ਹੋਵੇ। ਤਰੱਕੀ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਹੱਲ ਕੀਤੇ ਸਵਾਲਾਂ ਤੋਂ ਗਿਣੀ ਜਾਂਦੀ ਹੈ।', jEarned: 'ਅਧਿਆਇ ਬੈਜ ਮਿਲੇ', jTried: 'ਹੱਲ ਕੀਤੇ', jAcc: 'ਸ਼ੁੱਧਤਾ', jMaster: 'ਅਧਿਆਇ ਬੈਜ ਮਿਲਿਆ', jGo: 'ਅਭਿਆਸ ਕਰੋ', jNone: 'ਸ਼ੁਰੂ ਨਹੀਂ', jOn: 'ਜਾਰੀ', jQ: 'ਸਵਾਲ',
+    weakGo: '🎯 ਕਮਜ਼ੋਰ ਖੇਤਰਾਂ ਦਾ ਅਭਿਆਸ', weakD: 'ਜਿਨ੍ਹਾਂ ਵਿਸ਼ਿਆਂ ਵਿੱਚ 60% ਤੋਂ ਘੱਟ ਸਕੋਰ ਰਿਹਾ, ਉਨ੍ਹਾਂ ਦੇ 10 ਸਵਾਲਾਂ ਦਾ ਕੁਇਜ਼।', weakNone: 'ਹਾਲੇ ਕੋਈ ਕਮਜ਼ੋਰ ਖੇਤਰ ਨਹੀਂ। ਕਿਸੇ ਵਿਸ਼ੇ ਵਿੱਚ 5 ਜਵਾਬਾਂ ਤੋਂ ਬਾਅਦ ਸ਼ੁੱਧਤਾ 60% ਤੋਂ ਘੱਟ ਹੋਵੇ ਤਾਂ ਉਹ ਇੱਥੇ ਦਿਸਦਾ ਹੈ।', weakLbl: 'ਕਮਜ਼ੋਰ ਖੇਤਰ ਅਭਿਆਸ',
+    fr: '🤝 ਦੋਸਤ ਨੂੰ ਚੁਣੌਤੀ ਦਿਓ', frNone: 'ਇਸ ਕੁਇਜ਼ ਵਿੱਚ ਸਾਂਝੇ ਕਰਨ ਲਈ ਕਿਤਾਬ ਦੇ ਸਵਾਲ ਬਹੁਤ ਘੱਟ ਹਨ।', frText: 'ਮੈਨੂੰ MY BUSINESS QUIZ ਵਿੱਚ {p}% ਮਿਲੇ। ਕੀ ਤੁਸੀਂ ਮੈਨੂੰ ਹਰਾ ਸਕਦੇ ਹੋ? ਉਹੀ {n} ਸਵਾਲ:', frCopied: 'ਚੁਣੌਤੀ ਦਾ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ।', frAsk: 'ਇੱਕ ਦੋਸਤ ਨੇ ਤੁਹਾਨੂੰ ਚੁਣੌਤੀ ਭੇਜੀ ਹੈ: {n} ਸਵਾਲ। ਹਰਾਉਣ ਲਈ ਸਕੋਰ: {p}%। ਹੁਣੇ ਸ਼ੁਰੂ ਕਰੀਏ?', frYes: 'ਸ਼ੁਰੂ ਕਰੋ', frBeat: 'ਦੋਸਤ ਦਾ ਸਕੋਰ', frYou: 'ਤੁਹਾਡਾ ਸਕੋਰ', frLbl: 'ਦੋਸਤ ਦੀ ਚੁਣੌਤੀ', frWin: 'ਤੁਸੀਂ ਦੋਸਤ ਨੂੰ ਹਰਾ ਦਿੱਤਾ!', frTie: 'ਤੁਹਾਡਾ ਸਕੋਰ ਦੋਸਤ ਦੇ ਬਰਾਬਰ ਰਿਹਾ।', frLose: 'ਦੋਸਤ ਅੱਗੇ ਹੈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ!',
+    helpAdd: ['2.9.0 ਵਿੱਚ ਨਵਾਂ: 5 ਜਾਂ ਵੱਧ ਜਵਾਬਾਂ ਵਾਲੇ ਕੁਇਜ਼ ਤੋਂ ਬਾਅਦ “ਪ੍ਰਮਾਣ ਪੱਤਰ” ਛੂਹ ਕੇ ਪ੍ਰਮਾਣ ਪੱਤਰ ਬਣਾਓ, ਜਿਸਨੂੰ ਡਾਊਨਲੋਡ, ਪ੍ਰਿੰਟ ਜਾਂ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ।', 'ਕੁਇਜ਼ ਵਿੱਚ “50:50” ਇੱਕ ਵਾਰ ਛੂਹ ਕੇ ਦੋ ਗਲਤ ਜਵਾਬ ਹਟਾਓ। ਸੈਟਿੰਗਾਂ ਅਤੇ ਕੁਇਜ਼ ਮੋਡ ਵਿੱਚ ਵਿਕਲਪਿਕ ਟਾਈਮਰ ਅਤੇ ਵੱਡੇ ਅੱਖਰਾਂ ਵਾਲਾ ਮੋਡ ਹਨ।', 'ਅਧਿਆਇ ਸਫ਼ਰ ਸਾਰੇ 41 ਅਧਿਆਵਾਂ ਦੀ ਤਰੱਕੀ ਦਿਖਾਉਂਦਾ ਹੈ। “ਮੇਰੀ ਤਰੱਕੀ” ਵਿੱਚ ਸਕੋਰ ਗ੍ਰਾਫ਼ ਅਤੇ ਕਮਜ਼ੋਰ ਖੇਤਰ ਅਭਿਆਸ ਦਾ ਬਟਨ ਹੈ। “ਦੋਸਤ ਨੂੰ ਚੁਣੌਤੀ ਦਿਓ” ਉਹੀ ਸਵਾਲ ਲਿੰਕ ਵਜੋਂ ਭੇਜਦਾ ਹੈ।'] }
+};
+Object.keys(N29).forEach(l => { const o = {}; Object.keys(N29[l]).forEach(k => { o['n_' + k] = N29[l][k]; }); UI[l] = Object.assign(UI[l] || {}, o); UI[l].help = (UI[l].help || []).concat(N29[l].helpAdd); });
+const CERT_TXT = {
+  en: { achv: 'Certificate of Achievement', part: 'Certificate of Participation', cert: 'This is to certify that', did: 'has taken the quiz based on the book “My Business, My Future” by Anil Sharma', score: 'Score', grade: 'Grade', quiz: 'Quiz', qs: 'Questions', date: 'Date', id: 'Certificate ID', scan: 'Scan to try the quiz', dev: 'Quiz developed by Anil Sharma, Former General Manager, Central Bank of India', disc: 'A free learning quiz. This is not a professional qualification or an official examination certificate.', noname: 'Learner', seal1: 'ACHIEVEMENT', seal2: 'PARTICIPATION' },
+  hi: { achv: 'उपलब्धि प्रमाणपत्र', part: 'सहभागिता प्रमाणपत्र', cert: 'प्रमाणित किया जाता है कि', did: 'ने अनिल शर्मा की पुस्तक “My Business, My Future” पर आधारित क्विज़ दी है', score: 'स्कोर', grade: 'ग्रेड', quiz: 'क्विज़', qs: 'प्रश्न', date: 'दिनांक', id: 'प्रमाणपत्र क्रमांक', scan: 'क्विज़ खेलने के लिए स्कैन करें', dev: 'क्विज़ विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया', disc: 'यह एक निःशुल्क अधिगम क्विज़ है। यह कोई व्यावसायिक योग्यता या आधिकारिक परीक्षा प्रमाणपत्र नहीं है।', noname: 'प्रतिभागी', seal1: 'उपलब्धि', seal2: 'सहभागिता' },
+  pa: { achv: 'ਪ੍ਰਾਪਤੀ ਪ੍ਰਮਾਣ ਪੱਤਰ', part: 'ਭਾਗੀਦਾਰੀ ਪ੍ਰਮਾਣ ਪੱਤਰ', cert: 'ਪ੍ਰਮਾਣਿਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਕਿ', did: 'ਨੇ ਅਨਿਲ ਸ਼ਰਮਾ ਦੀ ਕਿਤਾਬ “My Business, My Future” ’ਤੇ ਆਧਾਰਿਤ ਕੁਇਜ਼ ਦਿੱਤਾ ਹੈ', score: 'ਸਕੋਰ', grade: 'ਗ੍ਰੇਡ', quiz: 'ਕੁਇਜ਼', qs: 'ਸਵਾਲ', date: 'ਮਿਤੀ', id: 'ਪ੍ਰਮਾਣ ਪੱਤਰ ਨੰਬਰ', scan: 'ਕੁਇਜ਼ ਖੇਡਣ ਲਈ ਸਕੈਨ ਕਰੋ', dev: 'ਕੁਇਜ਼ ਵਿਕਾਸਕਾਰ: ਅਨਿਲ ਸ਼ਰਮਾ, ਸਾਬਕਾ ਜਨਰਲ ਮੈਨੇਜਰ, ਸੈਂਟਰਲ ਬੈਂਕ ਆਫ਼ ਇੰਡੀਆ', disc: 'ਇਹ ਇੱਕ ਮੁਫ਼ਤ ਸਿੱਖਣ ਵਾਲਾ ਕੁਇਜ਼ ਹੈ। ਇਹ ਕੋਈ ਪੇਸ਼ੇਵਰ ਯੋਗਤਾ ਜਾਂ ਸਰਕਾਰੀ ਪ੍ਰੀਖਿਆ ਦਾ ਪ੍ਰਮਾਣ ਪੱਤਰ ਨਹੀਂ ਹੈ।', noname: 'ਭਾਗੀਦਾਰ', seal1: 'ਪ੍ਰਾਪਤੀ', seal2: 'ਭਾਗੀਦਾਰੀ' }
+};
+const MON = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'], pa: ['ਜਨਵਰੀ', 'ਫ਼ਰਵਰੀ', 'ਮਾਰਚ', 'ਅਪ੍ਰੈਲ', 'ਮਈ', 'ਜੂਨ', 'ਜੁਲਾਈ', 'ਅਗਸਤ', 'ਸਤੰਬਰ', 'ਅਕਤੂਬਰ', 'ਨਵੰਬਰ', 'ਦਸੰਬਰ'] };
+const certDate = (ts, l) => { const d = new Date(ts); return d.getDate() + ' ' + (MON[l] || MON.en)[d.getMonth()] + ' ' + d.getFullYear(); };
+const gradeOf = p => p >= 90 ? 'A+' : p >= 80 ? 'A' : p >= 70 ? 'B+' : p >= 60 ? 'B' : '–';
+
+/* ---- styles ---- */
+(function () {
+  const st = document.createElement('style');
+  st.textContent = '.senior .qtxt{font-size:1.55rem;line-height:1.5}.senior .opt{font-size:1.3rem;min-height:72px}.senior .btn{font-size:1.15rem;min-height:54px}.senior .tile b{font-size:1.2rem}.senior p,.senior li,.senior td,.senior th{font-size:1.12rem}' +
+    '#certPrint{display:none}@media print{body.cert-print #app,body.cert-print #modal,body.cert-print #toast,body.cert-print #updBar{display:none!important}body.cert-print #certPrint{display:block}body.cert-print #certPrint img{width:100%;height:auto}}' +
+    '.opt.gone{display:none!important}.tmr{font-weight:700}.cg li{margin-bottom:6px}';
+  document.head.appendChild(st);
+})();
+
+/* ---- small helpers ---- */
+const N = k => T('n_' + k);
+function certId() { const d = new Date(), p = x => String(x).padStart(2, '0'); return 'MBQ-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+const CHMAP = {}; BANK.forEach(q => { if (q.chNo) CHMAP[q.id] = q.chNo; });
+const CHTOT = {}; BANK.forEach(q => { if (q.chNo) CHTOT[q.chNo] = (CHTOT[q.chNo] || 0) + 1; });
+const chName = n => { const t = chapterTitle(n); return t ? X(t) : ''; };
+function optsCard() {
+  const tm = [0, 30, 60, 90].map(v => `<button data-act="timerSet" data-v="${v}" aria-pressed="${store.timer === v}">${v ? v + ' s' : N('timerOff')}</button>`).join('');
+  return `<div class="card noprint"><h3>⚙ ${N('optTitle')}</h3><b>⏱ ${N('timerTitle')}</b><div class="choice" role="group" style="margin:8px 0">${tm}</div><p class="hint">${N('optNote')}</p>
+  <b>🔠 ${N('seniorTitle')}</b><div class="choice" style="margin:8px 0"><button data-act="senior" aria-pressed="${!!store.senior}">${store.senior ? N('on') : N('off')}</button></div><p class="hint">${N('seniorD')}. ${N('lifeNote')}</p></div>`;
+}
+
+/* ---- render hook: large-text mode, 50:50 button, timer ---- */
+const _render = render;
+render = function () {
+  _render();
+  document.body.classList.toggle('senior', !!store.senior);
+  if (store.senior && S.screen !== 'trainer') document.documentElement.style.fontSize = '125%';
+  if (S.screen === 'quiz' && S.quiz) decorateQuiz();
+};
+const _footer = footer; footer = function () { return _footer().replace(/<\/div>$/, ' · v' + APP_VER + '</div>'); };
+function lifeOK(qz) { const q = qz.list[qz.idx].q; return !qz.cfg.final && !(qz.life != null) && q.type !== 'match' && q.type !== 'tf' && document.querySelectorAll('.opt').length >= 4; }
+function decorateQuiz() {
+  const qz = S.quiz, i = qz.idx, a = qz.ans[i], tools = document.querySelector('.tools'); if (!tools) return;
+  qz.ff = qz.ff || {}; qz.tstart = qz.tstart || {}; if (!qz.tstart[i]) qz.tstart[i] = Date.now();
+  const q = qz.list[i].q, can = q.type !== 'match' && q.type !== 'tf' && document.querySelectorAll('.opt').length >= 4 && !qz.cfg.final;
+  let h = '';
+  if (can && !a) h += qz.life == null ? `<button class="btn sm acc" data-act="fifty" aria-label="${N('lifeNote')}">${N('life')}</button>` : `<button class="btn sm ghost" disabled>${N('lifeUsed')}</button>`;
+  if (store.timer && !a) h += `<span class="chip d tmr" id="tmr" role="timer"></span>`;
+  if (h) tools.insertAdjacentHTML('afterbegin', h);
+  if (!a && qz.ff[i]) qz.ff[i].forEach(k => { const b = document.querySelector('.opt[data-k="' + k + '"]'); if (b) b.classList.add('gone'); });
+  if (store.timer && !a) { tmrTick(); if (!tmrH) tmrH = setInterval(tmrTick, 1000); }
+}
+let tmrH = null;
+function tmrTick() {
+  const qz = S.quiz, el = $('tmr');
+  if (!el || S.screen !== 'quiz' || !qz || qz.ans[qz.idx]) { clearInterval(tmrH); tmrH = null; return; }
+  const left = store.timer - Math.floor((Date.now() - qz.tstart[qz.idx]) / 1000);
+  if (left > 0) { el.textContent = '⏱ ' + left + ' s'; el.style.cssText = ''; } else { el.textContent = N('tmrUp'); el.style.cssText = 'background:#fee2e2;color:#991b1b'; }
+}
+const _recordAnswer = recordAnswer;
+recordAnswer = function (ch) { const qz = S.quiz; if (qz && !qz.ans[qz.idx] && qz.ff && qz.ff[qz.idx] && qz.ff[qz.idx].indexOf(ch) >= 0) return; return _recordAnswer(ch); };
+
+/* ---- certificate ---- */
+function wrapLines(ctx, text, maxW) {
+  const words = String(text).split(/\s+/), lines = []; let cur = '';
+  words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+  if (cur) lines.push(cur); return lines;
+}
+function drawCert(info) {
+  const Lg = store.lang, C = CERT_TXT[Lg] || CERT_TXT.en, W = 1600, H = 1131, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'), F = '"Noto Sans Devanagari","Noto Sans Gurmukhi","Segoe UI",system-ui,Arial,sans-serif', ach = info.kind === 'A';
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#fffdf6'); g.addColorStop(1, '#f3f9f7'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.lineWidth = 14; x.strokeStyle = '#0f766e'; x.strokeRect(28, 28, W - 56, H - 56); x.lineWidth = 3; x.strokeStyle = '#b45309'; x.strokeRect(52, 52, W - 104, H - 104);
+  x.textAlign = 'center'; x.fillStyle = '#0f766e'; x.font = 'bold 40px ' + F; x.fillText('MY BUSINESS QUIZ', W / 2, 130);
+  x.fillStyle = '#64748b'; x.font = '26px ' + F; x.fillText('Learn • Play • Practise • Grow', W / 2, 172);
+  x.fillStyle = '#b45309'; x.font = 'bold 74px ' + F; x.fillText(ach ? C.achv : C.part, W / 2, 275);
+  x.fillStyle = '#334155'; x.font = '32px ' + F; x.fillText(C.cert, W / 2, 345);
+  const nm = info.name || C.noname; x.fillStyle = '#0f172a'; x.font = 'bold 78px ' + F; let fs = 78; while (x.measureText(nm).width > 1200 && fs > 36) { fs -= 4; x.font = 'bold ' + fs + 'px ' + F; } x.fillText(nm, W / 2, 440);
+  x.strokeStyle = '#0f766e'; x.lineWidth = 3; x.beginPath(); x.moveTo(W / 2 - 480, 462); x.lineTo(W / 2 + 480, 462); x.stroke();
+  x.fillStyle = '#334155'; x.font = '32px ' + F; wrapLines(x, C.did, 1150).forEach((l, i) => x.fillText(l, W / 2, 525 + i * 44));
+  const rows = [[C.quiz, tpick(info.lbl, Lg)], [C.score, info.pct + '%  (' + info.marks + '/' + info.max + ')'], [C.grade, gradeOf(info.pct)], [C.qs, String(info.total)], [C.date, certDate(info.d, Lg)]];
+  x.textAlign = 'left'; let y = 645;
+  rows.forEach(r => { x.fillStyle = '#64748b'; x.font = '28px ' + F; x.fillText(r[0] + ':', 360, y); x.fillStyle = '#0f172a'; x.font = 'bold 30px ' + F; let t = r[1]; while (x.measureText(t).width > 700 && t.length > 6) t = t.slice(0, -2); if (t !== r[1]) t += '…'; x.fillText(t, 580, y); y += 52; });
+  /* seal */
+  x.textAlign = 'center'; x.beginPath(); x.arc(250, 905, 105, 0, 7); x.fillStyle = ach ? '#b45309' : '#0f766e'; x.fill(); x.lineWidth = 5; x.strokeStyle = '#fde68a'; x.beginPath(); x.arc(250, 905, 92, 0, 7); x.stroke();
+  x.fillStyle = '#fff'; x.font = 'bold 60px ' + F; x.fillText(ach ? '★' : '✓', 250, 912); x.font = 'bold 19px ' + F; x.fillText(ach ? C.seal1 : C.seal2, 250, 950);
+  /* QR */
+  const n = QR_ROWS.length, sc = 6, q = 4, size = (n + 2 * q) * sc, qx = W - 150 - size, qy = 700; x.fillStyle = '#fff'; x.fillRect(qx, qy, size, size); x.strokeStyle = '#cbd5e1'; x.lineWidth = 2; x.strokeRect(qx, qy, size, size); x.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (QR_ROWS[r][c] === '1') x.fillRect(qx + (c + q) * sc, qy + (r + q) * sc, sc, sc);
+  x.fillStyle = '#334155'; x.font = '22px ' + F; x.fillText(C.scan, qx + size / 2, qy + size + 32);
+  x.fillStyle = '#0f172a'; x.font = 'bold 26px ' + F; x.fillText(C.id + ': ' + info.id, W / 2 + 20, 955);
+  x.fillStyle = '#334155'; x.font = '24px ' + F; wrapLines(x, C.dev, 1000).forEach((l, i) => x.fillText(l, W / 2 + 20, 1004 + i * 30));
+  x.fillStyle = '#64748b'; x.font = 'italic 21px ' + F; wrapLines(x, C.disc, 1250).forEach((l, i) => x.fillText(l, W / 2, 1066 + i * 26));
+  return cv;
+}
+function certInfoNow() {
+  const R = S.result, s = R.sum; R.certId = R.certId || certId();
+  return { id: R.certId, d: R.certD || (R.certD = Date.now()), pct: s.pct, marks: s.marks, max: s.max, total: s.total, kind: s.pct >= 60 ? 'A' : 'P', lbl: R.label, name: store.name };
+}
+function saveCert(info) {
+  const e = { id: info.id, d: info.d, pct: info.pct, marks: info.marks, max: info.max, total: info.total, kind: info.kind, lbl: info.lbl, name: info.name || '' };
+  const k = store.certs.findIndex(c => c.id === e.id); if (k >= 0) store.certs[k] = e; else store.certs.unshift(e);
+  store.certs = store.certs.slice(0, 30); saveStore();
+}
+function certHTML(info) {
+  return `<div class="overlay" data-act="closeModalBg"><div class="dlg" role="dialog" aria-modal="true" aria-label="${N('certTitle')}"><div class="top"><h2 style="margin:0">🎓 ${N('certTitle')}</h2><button class="btn sm" data-act="closeModal" id="mClose">${N('close')}</button></div>
+  <label class="hint">${N('certName')}<br><input type="text" id="certName" data-chg="certName" value="${esc(info.name || '')}" maxlength="40" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 12px"></label><p class="hint" style="margin:4px 0 10px">${N('certNote')}</p>
+  <img id="certImg" alt="${N('certTitle')}" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px">
+  <div class="grid" style="margin-top:12px"><button class="btn pri" data-act="certDl">${N('certDl')}</button><button class="btn ghost" data-act="certPrint">${N('certPrint')}</button><button class="btn acc" data-act="certShare">${N('certShare')}</button></div></div></div>`;
+}
+const _renderModal = renderModal;
+renderModal = function () {
+  if (S.modal === 'cert' && S.certInfo) { $('modal').innerHTML = certHTML(S.certInfo); refreshCert(); const c = $('mClose'); if (c) c.focus(); return; }
+  _renderModal();
+};
+function refreshCert() { const img = $('certImg'); if (img && S.certInfo) { try { img.src = drawCert(S.certInfo).toDataURL('image/png'); } catch (e) { toast('Could not draw the certificate on this browser.'); } } }
+function certName() { const i = $('certName'), v = i ? i.value.trim().slice(0, 40) : (S.certInfo ? S.certInfo.name : ''); if (S.certInfo) { S.certInfo.name = v; store.name = v; const k = store.certs.findIndex(c => c.id === S.certInfo.id); if (k >= 0) store.certs[k].name = v; saveStore(); } return v; }
+document.addEventListener('change', e => { if (e.target && e.target.dataset && e.target.dataset.chg === 'certName') { certName(); refreshCert(); } });
+function certBlob(cb) { certName(); const cv = drawCert(S.certInfo); if (cv.toBlob) cv.toBlob(cb, 'image/png'); else cb(null); }
+function certFile() { return 'MyBusinessQuiz-Certificate-' + S.certInfo.id + '.png'; }
+function dlBlob(b, name) { const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(u); a.remove(); }, 1500); }
+
+/* ---- Chapter Journey ---- */
+function chStats() {
+  const per = {}; Object.keys(store.qs).forEach(k => { const n = CHMAP[k]; if (!n) return; const x = store.qs[k]; if (!(x.a > 0)) return; const p = per[n] || (per[n] = { u: 0, a: 0, c: 0 }); p.u++; p.a += x.a; p.c += x.c; });
+  return per;
+}
+SCREENS.journey = function () {
+  const per = chStats(); let earned = 0;
+  const rows = CHAPTERS.map(c => {
+    const n = c.no, p = per[n] || { u: 0, a: 0, c: 0 }, t = CHTOT[n] || 0, acc = p.a ? Math.round(p.c / p.a * 100) : 0, ok = p.u >= 5 && acc >= 80; if (ok) earned++;
+    const ic = ok ? '🏅' : p.u ? '🚶' : '🔒', st = ok ? N('jMaster') : p.u ? N('jOn') : N('jNone');
+    return `<div class="card" style="padding:10px 12px;margin-bottom:8px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><b>${ic} ${store.lang === 'hi' ? 'अध्याय' : store.lang === 'pa' ? 'ਅਧਿਆਇ' : 'Ch.'} ${n}: ${esc(chName(n))}</b><div class="hint">${st} · ${p.u}/${t} ${N('jTried')}${p.a ? ' · ' + N('jAcc') + ' ' + acc + '%' : ''}</div>${bar(t ? p.u / t * 100 : 0, ok ? '' : 'w')}</div>${t ? `<button class="btn sm pri noprint" data-act="jgo" data-n="${n}">${N('jGo')}</button>` : ''}</div></div>`;
+  }).join('');
+  return `<button class="btn ghost sm noprint" data-act="home">${T('back')}</button><h2 style="margin-top:12px">🗺️ ${N('jTitle')}</h2><div class="card"><div class="row"><span class="chip d">🏅 ${earned}/${CHAPTERS.length} ${N('jEarned')}</span></div>${bar(earned / CHAPTERS.length * 100)}<p class="hint">${N('jIntro')}</p></div>${rows}`;
+};
+SCREENS.certs = function () {
+  const rows = store.certs.map((c, i) => `<div class="card" style="padding:10px 12px;margin-bottom:8px"><b>${c.kind === 'A' ? '🏅' : '📄'} ${esc(tpick(c.lbl, store.lang))}</b><div class="hint">${fmtDate(c.d)} · ${c.pct}% (${c.marks}/${c.max}) · ${esc(c.id)}${c.name ? ' · ' + esc(c.name) : ''}</div><div class="row noprint" style="margin-top:6px"><button class="btn sm pri" data-act="certOpenG" data-i="${i}">${N('certOpen')}</button><button class="btn sm ghost" data-act="certDelG" data-i="${i}">${N('certDel')}</button></div></div>`).join('');
+  return `<button class="btn ghost sm noprint" data-act="home">${T('back')}</button><h2 style="margin-top:12px">🎓 ${N('certGal')}</h2>${rows || `<div class="card"><p class="hint">${N('certNone')}</p></div>`}<p class="hint">${N('certGalNote')}</p>`;
+};
+
+/* ---- wrapped screens ---- */
+const _home = SCREENS.home;
+SCREENS.home = function () {
+  return _home().replace('<button class="tile" data-act="settings">', `<button class="tile" data-act="journey"><span class="ic">🗺️</span><span><b>${N('jTitle')}</b><small>${N('jDesc')}</small></span></button><button class="tile" data-act="certs"><span class="ic">🎓</span><span><b>${N('certGal')}</b><small>${N('certGalD')}</small></span></button><button class="tile" data-act="settings">`);
+};
+const _modes = SCREENS.modes; SCREENS.modes = function () { return _modes() + optsCard(); };
+const _settings = SCREENS.settings; SCREENS.settings = function () { return _settings() + optsCard(); };
+const _footerNote = null;
+function weakTopics() { const bt = aggBy(x => x.s + ':' + x.p); return Object.keys(bt).filter(k => bt[k].a >= 5 && bt[k].c / bt[k].a < 0.6); }
+const _progress = SCREENS.progress;
+SCREENS.progress = function () {
+  let h = _progress();
+  const hs = store.history.filter(x => x.att >= 5).slice(0, 15).reverse(); let g;
+  if (hs.length < 2) g = `<p class="hint">${N('graphNone')}</p>`;
+  else {
+    const W = 320, H = 150, px = 28, py = 12, w = W - px - 10, hh = H - py - 24, X0 = i => px + (hs.length === 1 ? 0 : i * w / (hs.length - 1)), Y0 = v => py + hh - v / 100 * hh;
+    const pts = hs.map((q, i) => X0(i).toFixed(1) + ',' + Y0(q.pct).toFixed(1)).join(' ');
+    g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${N('graphAria')}" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px"><g font-size="9" fill="#64748b">${[0, 25, 50, 75, 100].map(v => `<line x1="${px}" x2="${W - 10}" y1="${Y0(v)}" y2="${Y0(v)}" stroke="#e2e8f0"/><text x="2" y="${Y0(v) + 3}">${v}</text>`).join('')}</g><line x1="${px}" x2="${W - 10}" y1="${Y0(60)}" y2="${Y0(60)}" stroke="#b45309" stroke-dasharray="4 3"/><polyline points="${pts}" fill="none" stroke="#0f766e" stroke-width="2.5"/>${hs.map((q, i) => `<circle cx="${X0(i)}" cy="${Y0(q.pct)}" r="3.5" fill="${q.pct >= 60 ? '#0f766e' : '#dc2626'}"><title>${q.pct}%</title></circle>`).join('')}<text x="${W / 2}" y="${H - 6}" font-size="9" text-anchor="middle" fill="#64748b">${hs[0].pct}% → ${hs[hs.length - 1].pct}%</text></svg><p class="hint">${N('graphNote')}</p>`;
+  }
+  h = h.replace(`<div class="card"><h3>${T('recent')}</h3>`, `<div class="card"><h3>📈 ${N('graphTitle')}</h3>${g}</div><div class="card"><h3>${T('recent')}</h3>`);
+  const wk = weakTopics().length;
+  h = h.replace(`<div class="card"><h3>🔁 ${T('toRevise')}`, `<div class="card"><h3>${N('weakGo')}</h3><p class="hint">${wk ? N('weakD') : N('weakNone')}</p><button class="btn pri" data-act="weakGo" ${wk ? '' : 'disabled'}>${N('weakGo')}</button></div><div class="card"><h3>🔁 ${T('toRevise')}`);
+  return h;
+};
+const _result = SCREENS.result;
+SCREENS.result = function () {
+  let h = _result(); const R = S.result, qz = S.quiz; if (!R || !qz) return h; const s = R.sum, can = s.attempted >= 5;
+  const extra = `<button class="btn acc" data-act="cert" ${can ? '' : 'disabled'}>${N('cert')}</button><button class="btn ghost" data-act="friend">${N('fr')}</button>`;
+  h = h.replace('<button class="btn ghost" data-act="home">🏠', extra + '<button class="btn ghost" data-act="home">🏠');
+  if (!can) h = h.replace('<div class="hint noprint" id="ttsMsg"></div>', `<div class="hint noprint">${N('certNeed')}</div><div class="hint noprint" id="ttsMsg"></div>`);
+  if (qz.cfg && qz.cfg.beat != null) { const b = qz.cfg.beat, v = s.pct > b ? N('frWin') : s.pct === b ? N('frTie') : N('frLose'); h = h.replace('<div class="card" id="scorecard">', `<div class="card noprint"><b>🤝 ${N('frLbl')}</b><p>${N('frBeat')}: <b>${b}%</b> · ${N('frYou')}: <b>${s.pct}%</b></p><p class="ans-ok">${v}</p></div><div class="card" id="scorecard">`); }
+  if (s.pct >= 80 && s.pct < 90 && s.total >= 5 && !R.cf) { R.cf = 1; setTimeout(confetti, 300); }
+  return h;
+};
+
+/* ---- actions ---- */
+Object.assign(ACT, {
+  timerSet(b) { store.timer = +b.dataset.v; saveStore(); keepScroll(render); },
+  senior() { store.senior = !store.senior; saveStore(); keepScroll(render); },
+  fifty() {
+    const qz = S.quiz, i = qz.idx, inst = qz.list[i]; if (!lifeOK(qz) || qz.ans[i]) return;
+    const n = document.querySelectorAll('.opt').length, wrong = []; for (let k = 0; k < n; k++) if (k !== inst.ansPos) wrong.push(k);
+    for (let k = wrong.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); const t = wrong[k]; wrong[k] = wrong[j]; wrong[j] = t; }
+    qz.ff = qz.ff || {}; qz.ff[i] = wrong.slice(0, 2); qz.life = i; keepScroll(render);
+  },
+  cert() { if (!S.result || S.result.sum.attempted < 5) return toast(N('certNeed')); S.certInfo = certInfoNow(); saveCert(S.certInfo); openModal('cert'); },
+  certDl() { certBlob(b => { if (!b) return toast('Could not make the picture.'); dlBlob(b, certFile()); toast(N('certSaved')); }); },
+  certPrint() {
+    certName(); refreshCert(); const img = $('certImg'); if (!img || !img.src) return;
+    let d = $('certPrint'); if (!d) { d = document.createElement('div'); d.id = 'certPrint'; document.body.appendChild(d); }
+    d.innerHTML = '<img alt="" src="' + img.src + '">'; document.body.classList.add('cert-print');
+    const done = () => { document.body.classList.remove('cert-print'); d.innerHTML = ''; window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); setTimeout(() => window.print(), 80);
+  },
+  certShare() {
+    certBlob(b => {
+      if (!b) return toast('Could not make the picture.');
+      const f = (typeof File === 'function') ? new File([b], certFile(), { type: 'image/png' }) : null;
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: T('appName'), text: T('appName') + ' – ' + S.certInfo.pct + '% ' + APP_URL }).then(() => toast(N('certShared')), () => { });
+      else { dlBlob(b, certFile()); toast(N('certSaved')); }
+    });
+  },
+  journey() { go('journey'); }, certs() { go('certs'); },
+  jgo(b) { const n = +b.dataset.n; startQuiz({ mode: 'chapter', labelObjs: [L('Chapter ' + n + ': ' + chapterTitle(n).en, 'अध्याय ' + n + ': ' + chapterTitle(n).hi)], filter: { chNo: n, level: lvlAll() }, count: 10 }); },
+  certOpenG(b) { const c = store.certs[+b.dataset.i]; if (!c) return; S.certInfo = Object.assign({}, c); openModal('cert'); },
+  certDelG(b) { const i = +b.dataset.i; askConfirm(N('certDelQ'), () => { store.certs.splice(i, 1); saveStore(); keepScroll(render); }, N('certDel')); },
+  weakGo() {
+    const keys = weakTopics(); if (!keys.length) return toast(N('weakNone'));
+    const pool = BANK.filter(q => keys.indexOf(q.subject + ':' + q.part) >= 0 && !q.gen).map(q => ({ id: q.id, w: (store.wrong[q.id] ? 0 : (store.qs[q.id] ? 2 : 1)) + Math.random() }));
+    pool.sort((a, b) => a.w - b.w); const ids = pool.slice(0, 10).map(x => x.id); if (ids.length < 3) return toast(T('noQuestions'));
+    startQuiz({ mode: 'weak', labelObjs: [{ en: N('weakLbl'), hi: UI.hi.n_weakLbl, pa: UI.pa.n_weakLbl }], ids });
+  },
+  friend() {
+    const qz = S.quiz, R = S.result; if (!qz || !R) return;
+    const ids = qz.list.map(x => x.q.id).filter(id => !/^GEN-|^FA-/.test(id)).slice(0, 15); if (ids.length < 3) return toast(N('frNone'));
+    const base = /^https?:/.test(location.href) ? location.href.split('#')[0].split('?')[0] : APP_URL, url = base + '#ch=' + ids.join(',') + '&b=' + R.sum.pct;
+    const txt = N('frText').replace('{p}', R.sum.pct).replace('{n}', ids.length);
+    if (navigator.share) navigator.share({ title: T('appName'), text: txt, url }).catch(() => { });
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt + '\n' + url).then(() => toast(N('frCopied')), () => toast(url, 8000));
+    else toast(url, 8000);
+  }
+});
+/* a friend's challenge link: …/index.html#ch=ID1,ID2,…&b=SCORE */
+(function () {
+  let m = null; try { m = /^#ch=([A-Za-z0-9_,-]+)(?:&b=(\d{1,3}))?/.exec(location.hash); } catch (e) { }
+  if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+  const ids = m[1].split(',').filter(x => /^[A-Za-z0-9_-]{2,20}$/.test(x) && !/^GEN-|^FA-/.test(x) && resolveQ(x)).slice(0, 20), beat = m[2] != null ? Math.min(100, +m[2]) : null;
+  if (ids.length < 3) return;
+  setTimeout(() => askConfirm(N('frAsk').replace('{n}', ids.length).replace('{p}', beat == null ? '–' : beat), () => startQuiz({ mode: 'friend', labelObjs: [{ en: UI.en.n_frLbl, hi: UI.hi.n_frLbl, pa: UI.pa.n_frLbl }], ids, beat }), N('frYes')), 500);
+})();
+
 render();
 if (corruptNote) toast('Saved progress could not be read and was set aside. A fresh start was made.', 7000);
 function showUpdateBar(reg) {
