@@ -8513,6 +8513,42 @@ BANK.forEach(q => {
     if (s.opt && q.o) { const [i, t] = s.opt; Object.keys(t).forEach(l => { if (q.o[l]) { q.o[l] = q.o[l].slice(); q.o[l][i] = t[l]; } }); }
   }
   ['q', 'e', 'c'].forEach(k => { if (q[k] && typeof q[k].pa === 'string') q[k] = Object.assign({}, q[k], { pa: q[k].pa.replace(/\s*\|\s*$/, '') }); });
+
+/* ===================== PART 9C – VERSION 2.10.1: SECOND CHECK AGAINST THE BOOK'S WORD FILE (28 December 2026) =====================
+   QB38-04 and QB38-12 follow the Chapter 38 story: Chanda is the Vitta Sakhi and ₹30,000 is Reshma's monthly sales.
+   The DSCR formula card uses the book's exact wording (page 147). */
+const SET2101 = {
+  'QB38-12': {
+    q: { en: 'Chanda, the Vitta Sakhi, is tempted to write ₹30,000 as Reshma’s monthly sales because Reshma does not know the figure. What should she do instead?',
+         hi: 'वित्त सखी चंदा का मन करता है कि रेशमा की मासिक बिक्री ₹30,000 लिख दे, क्योंकि रेशमा को यह आँकड़ा पता नहीं है। उसे इसके बजाय क्या करना चाहिए?',
+         pa: 'ਵਿੱਤ ਸਖੀ ਚੰਦਾ ਦਾ ਮਨ ਕਰਦਾ ਹੈ ਕਿ ਰੇਸ਼ਮਾ ਦੀ ਮਹੀਨਾਵਾਰ ਵਿਕਰੀ ₹30,000 ਲਿਖ ਦੇਵੇ, ਕਿਉਂਕਿ ਰੇਸ਼ਮਾ ਨੂੰ ਇਹ ਅੰਕੜਾ ਪਤਾ ਨਹੀਂ। ਉਸ ਨੂੰ ਇਸ ਦੀ ਥਾਂ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?' },
+    o: { en: ['Write ₹30,000 anyway', 'Write double to be safe', 'Help Reshma keep a record and write the real figure', 'Leave the form blank for the bank to fill'],
+         hi: ['फिर भी ₹30,000 लिख दे', 'सुरक्षित रहने के लिए दोगुना लिखे', 'रेशमा को रिकॉर्ड रखने में मदद करे और असली आँकड़ा लिखे', 'फ़ॉर्म खाली छोड़ दे ताकि बैंक भरे'],
+         pa: ['ਫਿਰ ਵੀ ₹30,000 ਲਿਖ ਦੇਵੇ', 'ਸੁਰੱਖਿਅਤ ਰਹਿਣ ਲਈ ਦੁੱਗਣਾ ਲਿਖੇ', 'ਰੇਸ਼ਮਾ ਨੂੰ ਰਿਕਾਰਡ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰੇ ਅਤੇ ਅਸਲ ਅੰਕੜਾ ਲਿਖੇ', 'ਫ਼ਾਰਮ ਖਾਲੀ ਛੱਡ ਦੇਵੇ ਤਾਂ ਜੋ ਬੈਂਕ ਭਰੇ'] },
+    a: 2,
+    e: { en: 'An invented figure cannot be defended when the bank asks. In the book Chanda asks Reshma to keep a record for two weeks and writes the real figure later.',
+         hi: 'गढ़े हुए आँकड़े का बचाव तब नहीं हो पाता जब बैंक पूछता है। पुस्तक में चंदा रेशमा से दो सप्ताह रिकॉर्ड रखने को कहती है और असली आँकड़ा बाद में लिखती है।',
+         pa: 'ਬੈਂਕ ਦੇ ਪੁੱਛਣ ’ਤੇ ਘੜੇ ਹੋਏ ਅੰਕੜੇ ਦਾ ਬਚਾਅ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਕਿਤਾਬ ਵਿੱਚ ਚੰਦਾ ਰੇਸ਼ਮਾ ਨੂੰ ਦੋ ਹਫ਼ਤੇ ਰਿਕਾਰਡ ਰੱਖਣ ਲਈ ਕਹਿੰਦੀ ਹੈ ਅਤੇ ਅਸਲ ਅੰਕੜਾ ਬਾਅਦ ਵਿੱਚ ਲਿਖਦੀ ਹੈ।' }
+  },
+  'QB38-04': {
+    e: { en: 'An invented number cannot be defended when the bank asks. In the book Chanda asks Reshma to keep a record for two weeks and writes the real figure later.',
+         hi: 'गढ़ी संख्या का बचाव तब नहीं हो पाता जब बैंक पूछता है। पुस्तक में चंदा रेशमा से दो सप्ताह रिकॉर्ड रखने को कहती है और असली आँकड़ा बाद में लिखती है।',
+         pa: 'ਬੈਂਕ ਦੇ ਪੁੱਛਣ ’ਤੇ ਘੜੇ ਹੋਏ ਅੰਕੜੇ ਦਾ ਬਚਾਅ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਕਿਤਾਬ ਵਿੱਚ ਚੰਦਾ ਰੇਸ਼ਮਾ ਨੂੰ ਦੋ ਹਫ਼ਤੇ ਰਿਕਾਰਡ ਰੱਖਣ ਲਈ ਕਹਿੰਦੀ ਹੈ ਅਤੇ ਅਸਲ ਅੰਕੜਾ ਬਾਅਦ ਵਿੱਚ ਲਿਖਦੀ ਹੈ।' }
+  }
+};
+BANK.forEach(q => {
+  const s = SET2101[q.id]; if (!s) return;
+  if (s.q) q.q = Object.assign({}, q.q, s.q);
+  if (s.o && q.o) q.o = Object.assign({}, q.o, s.o);
+  if (s.a != null) q.a = s.a;
+  if (s.e) q.e = Object.assign({}, q.e, s.e);
+});
+(FORMULAS || []).forEach(f => {
+  if (f && f[0] && f[0].en === 'DSCR (book’s simplified method)') f[1] = {
+    en: '(Profit after Tax + Depreciation + Interest on term loans) ÷ (Principal + Interest due in the year)',
+    hi: '(कर पश्चात लाभ + मूल्यह्रास + सावधि ऋण पर ब्याज) ÷ (वर्ष में देय मूलधन + ब्याज)',
+    pa: '(ਟੈਕਸ ਤੋਂ ਬਾਅਦ ਲਾਭ + ਘਿਸਾਈ + ਮਿਆਦੀ ਕਰਜ਼ੇ ’ਤੇ ਵਿਆਜ) ÷ (ਸਾਲ ਵਿੱਚ ਬਣਦਾ ਮੂਲ + ਵਿਆਜ)' };
+});
 });
 /* One-time settings update for learners who used an earlier version: Beginner becomes the default unless they had already chosen a level. */
 if (!store.v280) { store.v280 = 1; if (!store.level) store.level = 1; store.lvlChosen = store.level > 1; try { saveStore(); } catch (e) { } }
@@ -8524,7 +8560,7 @@ if (!store.v280) { store.v280 = 1; if (!store.level) store.level = 1; store.lvlC
    Certificate (PNG / print / share), 50:50 lifeline, optional timer, large-text mode, score graph,
    friend challenge link, Chapter Journey, weak-area practice, certificate gallery.
    Everything is stored on this device only. No question text or answer key was changed. */
-const APP_VER = '2.10.0';
+const APP_VER = '2.10.1';
 const APP_URL = 'https://anilrajhor-dot.github.io/MY-BUSINESS-QUIZ-Learn-Play-Practise-Grow/';
 const QR_ROWS = ["111111100110110100000001001111111", "100000101001100100001101001000001", "101110101110001011010001101011101", "101110100110000100011010001011101", "101110101001101111110001001011101", "100000101100110100110000001000001", "111111101010101010101010101111111", "000000001100101101101111100000000", "110100110011001111000111001110110", "111001001010111011111000111001001", "010010110110011000111110010011001", "010110001001111100100100011110011", "011010110001110000011101111001001", "111001011110101101101010101011111", "001000100001110001001011011111010", "001100000010010111110110101101010", "101001101110000100001110101010001", "010011011101111001010001100001100", "101101110010001010100100101001011", "010010011010101001110100101111000", "100111101101111111001110100101010", "001111010101110010111000011000101", "110100111100001001110110100001001", "011001000000110000010110101011011", "111011110101110001100000111110000", "000000001110001000001010100011001", "111111101101001001000000101010110", "100000100011110101100110100010001", "101110100100100000011010111110010", "101110101011101011010011101111111", "101110100010001000000011000110011", "100000101010001101001101110010000", "111111101011011010010110100001010"];
 const N29 = {
