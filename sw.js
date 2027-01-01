@@ -1,14 +1,14 @@
 /* Service worker for MY BUSINESS MY FUTURE BOOK QUIZ – keep this file in the same folder as index.html.
    IMPORTANT: whenever index.html or any other file changes, change the VERSION below.
    A new version makes phones download the new files and show "A new version is available". */
-const VERSION = '2.13.0';
+const VERSION = '2.13.1';
 const PREFIX = 'mybusinessquiz-';
 const CACHE = PREFIX + 'v' + VERSION;
 const CORE = ['./', './index.html'];                                                  /* must be cached, or installation fails and is retried */
 const OPTIONAL = ['./manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];   /* cached when present */
 const SCOPE = new URL('./', self.registration.scope).pathname;
 const APP_PATHS = new Set(CORE.concat(OPTIONAL).map(u => new URL(u, self.registration.scope).pathname));   /* only these belong to the app */
-const OFFLINE_HTML = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title><body style="font-family:sans-serif;padding:24px;max-width:520px;margin:auto"><h2>You are offline</h2><p>This page was not saved on this device yet. Please connect to the internet once and open the app again. After that it works without internet.</p><h2>आप ऑफ़लाइन हैं</h2><p>यह पेज इस डिवाइस पर अभी सहेजा नहीं गया है। कृपया एक बार इंटरनेट से जुड़कर ऐप खोलें। उसके बाद यह बिना इंटरनेट चलेगा।</p><h2>ਤੁਸੀਂ ਆਫ਼ਲਾਈਨ ਹੋ</h2><p>ਇਹ ਪੰਨਾ ਅਜੇ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵਾਰ ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੁੜ ਕੇ ਐਪ ਖੋਲ੍ਹੋ। ਉਸ ਤੋਂ ਬਾਅਦ ਇਹ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲੇਗੀ।</p></body>';
+const OFFLINE_HTML = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title><body style="font-family:sans-serif;padding:24px;max-width:520px;margin:auto"><h2>You are offline</h2><p>This page was not saved on this device yet. Please connect to the internet once and open the app again. After that it works without internet.</p><h2>आप ऑफ़लाइन हैं</h2><p>यह पेज इस डिवाइस पर अभी सहेजा नहीं गया है। कृपया एक बार इंटरनेट से जुड़कर ऐप खोलें। उसके बाद यह बिना इंटरनेट चलेगा।</p></body>';
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
