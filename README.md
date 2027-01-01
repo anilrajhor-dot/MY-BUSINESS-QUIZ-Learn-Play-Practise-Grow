@@ -4,6 +4,61 @@ An interactive, three-language (English / हिन्दी / ਪੰਜਾਬ�
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
 
+## What is new in 2.13.0
+
+Full audit of 2.12.0 against the book's Revision 2.2 (1 January 2027, 437 pages), in which repeated passages were removed. All features and saved progress are kept.
+
+- **Repeated questions removed:** 229 questions asked the same thing as another question, with the same figures and the same answer. They are removed and the fuller question stays. A saved list or a challenge link that names a removed question now opens the one that stays. Now 1,570 questions; the 50-question Final Assessment is unchanged.
+- **Page numbers:** every chapter question now gives its Revision 2.2 page. Case studies move back 4 pages, and the business game is on pages 348–351. Where a question pointed to a passage that was a repeat, it now points to the copy that stays in the book.
+- **Corrections:** a question on Tara's day that did not match the book is removed; the flour question (Chapter 24), the overhead explanation (Chapter 10) and the explanations of the TReDS, IELA and online-order questions now match the book; page references in Chapters 13, 14, 17 and 24; "his" for Mohan, Naresh and Harpreet; expense labels that match the figures; ₹1,67,500 grouping; minus signs written as −₹1,000; seven ratio questions had an impossible choice such as 80000.00, now replaced by a believable wrong ratio; "payment request" in place of "collect request", as in the book; Kamala in place of Meena in Chapter 35.
+- **Fairer questions:** in 148 questions the right choice was several times longer than the others, so it could be guessed. The wrong choices are rewritten as believable mistakes of similar length, in English, Hindi and Punjabi. 16 chapter True/False questions are rewritten as true statements, so "False" is no longer right in almost every case (now 22 True, 25 False).
+- **Chapter 20:** the woman in the banker's-questions example is now Suman, because the book's Sarla (Sarla's Business Journey) is a different woman.
+
+## What is new in 2.12.0
+
+Aligned with the book's Revision 2.0 (1 January 2027, 441 pages), which adds five boxes to every chapter. Builds on 2.11.0 (audit of 28 December), which also goes live with this version.
+
+- **131 new chapter questions** from the new boxes, in English, Hindi and Punjabi: one on The Banker’s Eye, one on the Practical Problem and one on The Chapter at a Glance or Do This Today for every chapter, plus one on The Business Owner’s Decision Point in Chapters 6, 10, 14, 24, 27, 32, 34 and 36. Every figure checked; the right answers are spread over A to D.
+- **Page numbers:** every chapter and case-study question now gives the Revision 2.0 page. The business game is on pages 352–355.
+- **Names:** the book now gives each invented woman her own name, and the questions follow it: Ch 4 Sujata, Ch 8 Reena, Ch 13 Neena, Ch 20 Sarala, Ch 27 Deena, Ch 29 Sudha.
+- Now 1,799 questions; the 50-question Final Assessment is unchanged; Ask the Book stays off.
+
+## What is new in 2.11.0
+
+Full audit of the live 2.10.1 app (28 December 2026): every screen and mode tested in English, Hindi and Punjabi, the question bank checked, and offline use, phone layout and accessibility reviewed. All features and saved progress are kept.
+
+- **Final Assessment:** in 35 of the 50 questions the right answer was clearly the longest option, so it could be guessed without knowing the answer. The wrong options are rewritten as believable mistakes of similar length, in all three languages. Questions, right answers and explanations are unchanged.
+- **Punjabi workings:** 242 calculation questions showed no Punjabi working line; it is now filled in.
+- **Read aloud:** Pause and Resume now work on Android phones too, and long passages are read sentence by sentence, so the voice no longer stops half-way on some browsers.
+- **Screen readers and keyboards:** after Next, Previous or an answer, focus moves to the new question or to the feedback, so the change is announced.
+- **Narrow phones:** long Hindi and Punjabi words wrap instead of pushing tables and options off the screen.
+- **Faster start:** the 2.10.1 corrections were being applied once for every question at start-up; they now run once.
+- **Offline page:** the message shown before the app is saved on a phone now includes Punjabi (`sw.js`).
+- Still 1,668 questions and the 50-question Final Assessment; Ask the Book stays off.
+
+## What is new in 2.10.1
+
+Second check against the book's Word file (My_Business_My_Future_Final_Edition.docx, 28 December 2026). The live site was running 2.10.0.
+
+- **QB38-12:** the question made Chanda the applicant; in the book she is the Vitta Sakhi and ₹30,000 is Reshma's monthly sales. Rewritten in English, Hindi and Punjabi; answer: "Help Reshma keep a record and write the real figure".
+- **QB38-04:** explanation now says what Chanda does in the book (two weeks of records, then the real figure).
+- **Formula card, DSCR:** now uses the book's exact wording (page 147): (Profit after Tax + Depreciation + Interest on term loans) ÷ (Principal + Interest due in the year).
+- No other question changed. Still 1,668 questions and the 50-question Final Assessment; Ask the Book stays off.
+
+## What is new in 2.10.0
+
+Checked question by question against the corrected Final Edition of the book (My_Business_My_Future_Final_Edition.pdf, 27 December 2026). Still 1,668 questions and the 50-question Final Assessment; all features kept; Ask the Book stays switched off.
+
+- **Book page references:** 654 of the 669 chapter questions pointed to pages of an earlier edition. All now point to the Final Edition page. The 20 case-study questions now point to pages 295–298, and the business game note now says pages 307–310 (English, Hindi, Punjabi).
+- **Pooja's PMEGP EMI:** ₹8,265 corrected to ₹8,262, and ₹2,175 per lakh to ₹2,174, as in the book (CH16-014, QB16-13, QB17-09, QB17-10).
+- **Gopal's flour discount:** interest corrected from ₹1,110 to ₹810 and the net benefit from ₹1,890 to ₹2,190, as in the book (CH26-008, CH26-009, QB26-14).
+- **Chanda and Reshma (QB38-04):** garbled question rewritten: "Why should Chanda not write a made-up sales figure such as ₹30,000?"; answer: "The figure must come from Reshma’s own records".
+- **EPF question (CH26-014):** the explanation talked about ESI; it now explains EPF (20 or more employees, ₹25,000 wage ceiling from 17 September 2026).
+- **Interest subvention (CH41-008):** explanation now says 7% applies on credit up to ₹3 lakh, and above ₹3 lakh up to ₹5 lakh the rate is the lower of MCLR and 10%.
+- **Punjabi:** a stray " |" at the end of 1,411 Punjabi explanations is removed; the app name in Punjabi now reads MY BUSINESS MY FUTURE BOOK QUIZ, as in English and Hindi.
+- "Scheme figures last updated" now shows 27 December 2026.
+- Tested in a headless browser (jsdom): three languages, a 10-question quiz, scoring, saving and reloading progress, read-aloud calls. Not tested on real phones.
+
 ## What is new in 2.9.1
 
 - The app is now named **MY BUSINESS MY FUTURE BOOK QUIZ** (title, header, home screen name, certificate, share text, saved-file name). Nothing else changed.
