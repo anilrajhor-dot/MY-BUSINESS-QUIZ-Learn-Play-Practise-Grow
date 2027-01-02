@@ -4,6 +4,25 @@ An interactive, three-language (English / हिन्दी / ਪੰਜਾਬ�
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India · anilrajhor@gmail.com
 
+## What is new in 2.13.2
+
+Complete audit of 2.13.1 (2 January 2027): the question bank, every screen and mode in English, Hindi and Punjabi, spoken answers, scoring, offline use and the phone layout. No feature is removed and saved progress is kept.
+
+- **Punjabi practice questions:** the 19 number-practice question types (sales, margins, break-even, interest, DSCR and others) showed English text when Punjabi was chosen. They now show Punjabi questions, choices, workings and explanations, and Hindi workings.
+- **Spoken answers in Punjabi:** the app now understands Punjabi words such as ਵਿਕਲਪ, ਪਹਿਲਾ, ਦੋ, ਸਹੀ and ਗਲਤ when you answer by voice.
+- **Read aloud in Punjabi:** on phones with no Punjabi voice, the app now reads Punjabi with the Hindi voice and says so once, instead of staying silent.
+- **Fairer questions:** in 83 more questions the right choice was much longer than the others, so it could be guessed. The wrong choices are rewritten as believable mistakes of similar length, in all three languages. Questions and right answers are unchanged.
+- **Hindi spelling:** 34 words that were split in two in the Question Bank questions (such as काग़ज़, अकेले, स्वरोज़गार, मैन्युफैक्चरिंग) are joined.
+- **Clearer questions:** five questions that leaned on a story the learner could not see (CH06-011, CH41-014, CH41-016, QB22-08, QB22-09) now say what they need; "1 year(s)" and "month(s)" now read "1 year", "2 years" and so on in 12 questions.
+- **Financial Detective:** six new mistake-spotting questions (BM-301 to BM-306), so the challenge has 12 instead of 6. Now 1,576 questions.
+- **Fixes:** the quiz no longer shows an error if it is finished twice or after you leave it; on iPhone the Next button, pop-ups, footer and messages stay clear of the home bar and the notch; the Final Assessment areas and chapter-quiz titles now show in Punjabi.
+- **Book pages:** the page numbers added in 2.13.1 are kept. The Word file of Revision 2.3 still carries the Revision 2.2 page numbers, so they could not be checked against the 454-page book.
+- Tested in a headless browser (jsdom) in all three languages, including 3,000 random taps per language. Not tested on a real iPhone or Android phone.
+
+## What is new in 2.13.1
+
+Aligned with the book's Revision 2.3 (454 pages): page numbers for the chapter questions, the Banker's Eye lines, and the new names Meghna (Chapter 35), Hansa (Chapter 38) and Ambika (Chapter 41). The business game is on pages 365–368.
+
 ## What is new in 2.13.0
 
 Full audit of 2.12.0 against the book's Revision 2.2 (1 January 2027, 437 pages), in which repeated passages were removed. All features and saved progress are kept.
@@ -94,7 +113,7 @@ Features brought over from the "If a Banker Becomes a Doctor" quiz. No question,
 - Eleven explanations rewritten (`FIX_E`), and every explanation now starts with the marked correct answer.
 
 ## Main features
-- 1,668 practice questions in 23 subjects: 1,235 chapter-mapped questions across all 41 book chapters (669 checked against book pages, plus 566 from the Question Bank PDF that are **not** page-checked) and 433 additional practice questions (business mathematics, accounting, practical situations, digital safety, SHG enterprises and case studies). Quick, subject-wise, chapter-wise, daily, mistake-review and special-challenge quizzes; bookmarks and a revision list.
+- 1,576 practice questions in 23 subjects: 1,177 chapter-mapped questions across all 41 book chapters (785 chapter questions with a book page, plus 392 from the Question Bank PDF that are **not** page-checked) and 399 additional practice questions (business mathematics, accounting, practical situations, digital safety, SHG enterprises and case studies). Quick, subject-wise, chapter-wise, daily, mistake-review and special-challenge quizzes; bookmarks and a revision list.
 - **Final Assessment:** a fixed paper of 50 questions in eight areas with its own scorecard and best score; it does not change practice points or progress.
 - **Business Diagnosis:** 15 original warning-sign situations (assumed figures, not from the book).
 - **Business Simulation:** three months of running a snack-packet unit, with an optional protected cash reserve.
@@ -130,7 +149,7 @@ In the browser’s local storage on the same device, under the key `mybusinessqu
 
 ## Update the app and the service worker
 1. Edit `index.html` (or any app file).
-2. In `sw.js` change `const VERSION` (now `2.9.1`) to a new number, for example `2.9.2`.
+2. In `sw.js` change `const VERSION` (now `2.13.2`) to a new number, for example `2.13.3`.
 3. Upload the changed files. Phones download the new copy, show the update bar, and the old cache of this app is deleted after the update. Without a new version number, phones may keep showing the old copy.
 
 ## Add questions or a language
